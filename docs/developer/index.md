@@ -12,11 +12,11 @@ plugin is a thin layer on top of it.
 - [Using the converter as a library](library.md): convert a pack from your own code.
 - [Building and testing](building.md): toolchain, Gradle tasks, CI and conventions.
 
-The converter repository also keeps two internal references:
+The [converter repository](https://github.com/PortalMCTool/converter) also keeps two internal references:
 
-- `AGENTS.md`: a dense, up-to-date summary of every module and decision, written for contributors and coding
+- [`AGENTS.md`](https://github.com/PortalMCTool/converter/blob/main/AGENTS.md): a dense, up-to-date summary of every module and decision, written for contributors and coding
   agents.
-- `docs/conversion.md`: how the conversion differs from the older Furnace converter it replaces, with the
+- [`docs/conversion.md`](https://github.com/PortalMCTool/converter/blob/main/docs/conversion.md): how the conversion differs from the older Furnace converter it replaces, with the
   Java and Bedrock facts behind each choice.
 
 Portal is licensed under the GPL-3.0-or-later. New source files carry

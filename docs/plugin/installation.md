@@ -27,7 +27,7 @@ textures, so the server needs internet access once per Minecraft version (it is 
 
 ## Get the jar
 
-Download `Portal-<version>.jar` from the project's GitHub releases.
+Download `Portal-<version>.jar` from the [releases of the converter repository](https://github.com/PortalMCTool/converter/releases).
 
 The build also produces `pack-converter-plugin-paper-<version>.jar`: that one is **not** the plugin, do not
 put it in `plugins/`.

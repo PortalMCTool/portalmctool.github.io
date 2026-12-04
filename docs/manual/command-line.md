@@ -5,7 +5,7 @@ icon: lucide/square-terminal
 
 # Command line
 
-The converter repository has a Gradle task, `convertPack`, that converts a pack the way the plugin does and
+The [converter repository](https://github.com/PortalMCTool/converter) has a Gradle task, `convertPack`, that converts a pack the way the plugin does and
 then checks the result.
 
 ## Requirements
@@ -17,7 +17,7 @@ then checks the result.
 
 ## Run it
 
-Run from the root of the converter repository. Relative paths are resolved from there.
+Clone it first (`git clone https://github.com/PortalMCTool/converter.git`), then run from its root. Relative paths are resolved from there.
 
 === "Windows (PowerShell)"
 

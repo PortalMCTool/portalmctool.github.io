@@ -34,4 +34,4 @@ flowchart TD
 Every lookup of a model or texture tries the pack first and vanilla second, like the game.
 
 For the full technical reference, including every deliberate difference from the older Furnace converter,
-see `docs/conversion.md` in the converter repository.
+see [`docs/conversion.md`](https://github.com/PortalMCTool/converter/blob/main/docs/conversion.md) in the [converter repository](https://github.com/PortalMCTool/converter).

@@ -29,6 +29,9 @@ flowchart LR
 
 Blocks, armor, GUI and sounds are not converted yet. See [Content](content/index.md) for the full list.
 
+[:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/converter){ .md-button }
+[:lucide-download: Releases](https://github.com/PortalMCTool/converter/releases){ .md-button }
+
 ## Choose your way
 
 <div class="grid cards" markdown>

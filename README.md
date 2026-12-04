@@ -30,7 +30,8 @@ again when they change.
 `.github/workflows/docs.yml` builds every push and pull request and deploys pushes to `main`. In the
 repository settings, set **Pages > Source** to **GitHub Actions** once.
 
-When the converter repository is public, set `repo_url`, `repo_name` and `edit_uri` in `zensical.toml`.
+The header links to the converter repository, https://github.com/PortalMCTool/converter (`repo_url` in
+`zensical.toml`); "Edit this page" opens the page in this repository (`edit_uri`).
 
 ## Keeping it right
 

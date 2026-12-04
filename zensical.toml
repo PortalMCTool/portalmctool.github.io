@@ -8,10 +8,10 @@ site_description = "Convert a Minecraft Java resource pack for Bedrock players o
 copyright = "Portal is licensed under the GPL-3.0-or-later"
 strict = true
 
-# Set once the converter repository is public (edit_uri points at this repository's pages).
-# repo_url = "https://github.com/PortalMCTool/<converter repo>"
-# repo_name = "PortalMCTool/<converter repo>"
-# edit_uri = "https://github.com/PortalMCTool/portalmctool.github.io/edit/main/docs/"
+# The header links to the converter; "Edit this page" goes to this repository, where the pages live.
+repo_url = "https://github.com/PortalMCTool/converter"
+repo_name = "PortalMCTool/converter"
+edit_uri = "https://github.com/PortalMCTool/portalmctool.github.io/edit/main/docs/"
 
 # Page titles and sidebar icons come from each page's front matter (title, icon).
 # A section's index.md is its overview page (navigation.indexes) and gives the section its icon.
@@ -51,6 +51,7 @@ extra_css = ["assets/extra.css"]
 [project.theme]
 language = "en"
 features = [
+  "content.action.edit",
   "content.code.annotate",
   "content.code.copy",
   "content.code.select",
@@ -67,6 +68,11 @@ features = [
 
 [project.theme.icon]
 logo = "lucide/door-open"
+repo = "fontawesome/brands/github"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/PortalMCTool"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"

@@ -6,7 +6,7 @@ icon: lucide/package
 # Using the converter as a library
 
 The artifacts are not on a public Maven repository yet. Publish them to your local Maven repository from
-the converter checkout:
+a checkout of the [converter repository](https://github.com/PortalMCTool/converter):
 
 ```powershell
 .\gradlew.bat publishToMavenLocal

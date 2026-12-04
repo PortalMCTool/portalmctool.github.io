@@ -39,7 +39,7 @@ result to Geyser yourself.
 
 | | [:lucide-square-terminal: Command line](command-line.md) | [:simple-githubactions: GitHub Actions](github-actions.md) |
 |---|---|---|
-| Needs | JDK 25 and a checkout of the converter | A GitHub account and a fork of the converter |
+| Needs | JDK 25 and a checkout of the [converter](https://github.com/PortalMCTool/converter) | A GitHub account and a [fork of the converter](https://github.com/PortalMCTool/converter/fork) |
 | Input | A zip or folder on your machine | A direct link to a zip |
 | Output | `output_test/convert/` | The artifact `bedrock-pack` of the run |
 | Extra checks | Checks that every file the pack refers to exists | Same |

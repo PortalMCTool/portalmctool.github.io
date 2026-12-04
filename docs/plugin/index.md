@@ -25,8 +25,8 @@ Follow the pages in order the first time:
 
 ## Quick start
 
-1. Put `Portal-<version>.jar` and the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or
-   Floodgate, and start the server once.
+1. Put `Portal-<version>.jar` (from the [releases](https://github.com/PortalMCTool/converter/releases)) and
+   the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or Floodgate, and start the server once.
 2. Copy your pack to `plugins/Portal/pack.zip` and set it in `plugins/Portal/config.yml`:
 
     ```yaml
