@@ -1,0 +1,60 @@
+# Install
+
+## Requirements
+
+| What | Version | Notes |
+|---|---|---|
+| Server | Paper 1.21.x | Built against Paper 1.21.11 and tried there. Folia is not supported. |
+| Java | 21 or newer | The jar is compiled for Java 21. |
+| [PacketEvents](https://github.com/retrooper/packetevents/releases) | 2.14.0 | **Required.** Install the plugin jar for Spigot/Paper from its GitHub releases. |
+| Geyser-Spigot and/or Floodgate | any recent | Optional, but without one of them nobody counts as a Bedrock player and no text is rewritten. |
+
+!!! note "Which PacketEvents jar"
+
+    Use the plugin jar from the PacketEvents GitHub releases. The `packetevents-spigot` artifact on the
+    CodeMC Maven repository is a thin library jar without the API and does not load as a plugin.
+
+Portal must run on the server where Geyser-Spigot or Floodgate knows the players (a Paper backend). It does
+not run on a proxy such as Velocity or BungeeCord.
+
+The first conversion downloads the vanilla Minecraft client jar from Mojang to read vanilla models and
+textures, so the server needs internet access once per Minecraft version (it is cached afterwards).
+
+## Get the jar
+
+Download `Portal-<version>.jar` from the project's GitHub releases.
+
+The build also produces `pack-converter-plugin-paper-<version>.jar`: that one is **not** the plugin, do not
+put it in `plugins/`.
+
+To build it yourself, see [Building and testing](../developer/building.md):
+
+```powershell
+.\gradlew.bat :plugin-paper:shadowJar
+# plugin-paper/build/libs/Portal-<version>.jar
+```
+
+## Install
+
+1. Put `Portal-<version>.jar` and the PacketEvents jar in `plugins/`.
+2. Start the server. Portal creates `plugins/Portal/config.yml`.
+3. Set `pack.source` (see [Configuration](configuration.md)), then run `/portal reload` and
+   `/portal convert`.
+
+## Files Portal creates
+
+```text
+plugins/Portal/
+├── config.yml
+├── output/                 # the result of the last conversion
+│   ├── <pack name>.mcpack  # the Bedrock resource pack
+│   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
+│   ├── font_remap.json     # characters to replace for Bedrock players (when needed)
+│   ├── diagnostics.txt     # every message of the conversion
+│   └── pack/               # the unpacked Bedrock pack
+├── cache/                  # vanilla assets, one <version>.zip per Minecraft version
+└── download/pack.zip       # the pack, when pack.source is a link
+```
+
+The `.mcpack` is named after `convert.name` in lower case, with `_` for spaces and other characters:
+`Portal Pack` gives `portal_pack.mcpack`.

@@ -1,0 +1,83 @@
+# Items
+
+## How Bedrock shows a custom item
+
+Bedrock has no Java-style item models. With Geyser, a custom item is:
+
+- a **Bedrock item** that stands in for a **vanilla Java item** (for example `minecraft:paper`), chosen when
+  the Java item matches some conditions (its `custom_model_data`, its damage, whether it is being used...);
+- an **attachable**: the 3D model shown in the hand, with its textures and animations;
+- an **icon** for the inventory.
+
+The conditions and the vanilla item are in the Geyser item mapping (`items_mapping.json`, format 2). The
+models, textures and icons are in the Bedrock pack.
+
+## Which items are found
+
+Portal reads both generations of Java custom items:
+
+1.21.4 and later: item definitions
+:   Files `assets/<namespace>/items/<path>.json`. The item id is `<namespace>:<path>`. A definition is a tree
+    (conditions, selects, range dispatches) that ends in models; Portal walks it and turns each reachable model
+    into a variant with the conditions Geyser understands.
+
+Before 1.21.4: `custom_model_data` overrides
+:   `overrides` in `assets/minecraft/models/item/<vanilla item>.json`. Each `custom_model_data` number becomes
+    one Geyser item. A pack may have both: if `assets/minecraft/items/<item>.json` exists, the overrides of
+    that item are ignored, as in the game.
+
+`pack.mcmeta` overlays are applied first, for the format of your server (or `--format`).
+
+## Choosing the vanilla item
+
+- Overrides already belong to a vanilla item (the model file they are in).
+- Definitions in the `minecraft` namespace for a vanilla item (`assets/minecraft/items/diamond_sword.json`)
+  use that item.
+- Any other definition (`assets/example/items/ruby.json`) has no vanilla item. It uses `convert.vanilla-item`
+  (default `paper`) or its entry in `convert.map`, and is skipped otherwise.
+
+Pick the vanilla item the server really gives players for that custom item (check your item plugin's
+configuration): Geyser can only swap in the custom item when the player holds that vanilla item.
+
+## What converts
+
+- 3D models (elements, rotations including the 1.21.11 `x`/`y`/`z` angles and `rescale`) and flat sprites
+  (with all their layers).
+- Animated textures (`.mcmeta`), including per-frame durations.
+- Hand and head positions from the model's `display` settings.
+- Using states: the "using" model of an item (eating, drawing a bow, blocking with a shield) and the stages
+  of `use_duration` (a bow's pull). Crossbows also get their arrow and rocket charged models.
+- Conditions Geyser can test:
+
+    | Kind | Properties |
+    |---|---|
+    | `condition` | `custom_model_data`, `broken`, `damaged`, `has_component`, `fishing_rod/cast` |
+    | `select` | `custom_model_data`, `charge_type`, `trim_material`, `context_dimension` |
+    | `range_dispatch` | `custom_model_data`, `bundle/fullness`, `damage`, `count` |
+
+    `using_item` and `use_duration` become the using states above. Branches that need anything else are
+    dropped with a warning; the rest of the item still converts.
+
+A select with several values in one case becomes one variant per value, because Geyser's match tests a
+single value.
+
+### Differences from Java to know about
+
+- **`custom_model_data` is matched exactly.** Java picks the last override whose number is reached
+  (`>=`), so a pack that lists only 1, 10 and 20 shows the "10" model for 15. Geyser matches the number
+  exactly, so 15 has no custom item on Bedrock. Packs that list every number they use are not affected.
+- Overrides with only a `damage` condition cannot be a Geyser legacy item and are skipped.
+- An item variant is converted whole or not at all: if its model fails, it is not mapped.
+
+## Namespaces left out
+
+Server packs often contain items nobody holds. ModelEngine puts every bone of its entity models in the
+`modelengine` namespace, and ItemsAdder registers each bone twice: as a definition under
+`assets/modelengine/items/` and as a `custom_model_data` of `leather_horse_armor`. On one sample pack that
+was 427 of 447 items.
+
+`convert.exclude` (or `--exclude`) removes a namespace in both places: definitions with that namespace and
+variants whose model is in it. By default `modelengine` is excluded; on that sample it took the output from
+1002 variants and 4.1 MB down to 148 variants and 1.1 MB.
+
+Use `[]` (plugin) or `--exclude none` (command line) to keep everything.

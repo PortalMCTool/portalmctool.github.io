@@ -1,0 +1,108 @@
+[project]
+# The organisation site https://portalmctool.github.io/ serves this documentation under /docs/:
+# the pages are built into site/docs/ and the workflow adds root/ (a redirect) at the top of site/.
+site_url = "https://portalmctool.github.io/docs/"
+site_dir = "site/docs"
+site_name = "Portal"
+site_description = "Convert a Minecraft Java resource pack for Bedrock players on Geyser, and show its emoji and fonts to them."
+copyright = "Portal is licensed under the GPL-3.0-or-later"
+strict = true
+
+# Set once the converter repository is public (edit_uri points at this repository's pages).
+# repo_url = "https://github.com/PortalMCTool/<converter repo>"
+# repo_name = "PortalMCTool/<converter repo>"
+# edit_uri = "https://github.com/PortalMCTool/portalmctool.github.io/edit/main/docs/"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Server admins" = [
+    "server/index.md",
+    "server/install.md",
+    "server/configuration.md",
+    "server/commands.md",
+    "server/geyser.md",
+    "server/troubleshooting.md",
+  ] },
+  { "Converting a pack" = [
+    "convert/index.md",
+    "convert/command-line.md",
+    "convert/github-actions.md",
+    "convert/diagnostics.md",
+  ] },
+  { "How it works" = [
+    "concepts/index.md",
+    "concepts/items.md",
+    "concepts/fonts.md",
+    "concepts/icons.md",
+  ] },
+  { "Limitations" = "limitations.md" },
+  { "Developers" = [
+    "developer/index.md",
+    "developer/architecture.md",
+    "developer/library.md",
+    "developer/building.md",
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true

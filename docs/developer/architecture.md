@@ -1,0 +1,64 @@
+# Architecture
+
+## Modules
+
+| Module | Artifact | What it holds |
+|---|---|---|
+| `types` | `pack-converter-types` | Data records: Java models and overrides, the 1.21.4+ item definition tree, Geyser predicates, `pack.mcmeta` and texture `.mcmeta`, and a configured Gson (`PortalGson`). |
+| `icon-render` | `pack-converter-icon-render` | A software renderer that draws a model as a Java inventory slot would (`IconRenderer`). No window, deterministic, thread-safe. |
+| `core` | `pack-converter-core` | The converter: reading packs, vanilla assets, models and textures, building items, writing the Bedrock pack, fonts, `.mcpack`. |
+| `plugin-paper` | not published | The Paper plugin `Portal`: config, `/portal`, Geyser install, text rewriting with PacketEvents. Ships as `Portal-<version>.jar`. |
+
+```mermaid
+flowchart LR
+    types -- api --> icon-render
+    types -- api --> core
+    icon-render -- implementation --> core
+    core -- implementation --> plugin-paper
+```
+
+`icon-render` is internal to `core`: the plugin must not depend on it directly. `paper-api` and PacketEvents
+are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bundled.
+
+## `core` packages
+
+| Package | Role |
+|---|---|
+| `dev.portal.core` | `Diagnostics`: every problem is recorded here instead of thrown. |
+| `.pack` | `JavaPack` opens a zip or folder and merges overlays; `PackFormats` maps formats to versions. |
+| `.vanilla` | `MojangAssets` downloads, verifies and caches the client jar's assets; `VanillaAssets`. |
+| `.assets` | `Assets`: pack first, vanilla second. |
+| `.scan` | `PackScanner` finds definitions and legacy overrides, `ScanResult`. |
+| `.build` | `ItemBuilder` turns sources into `ItemData` (`DefinitionFlattener`, `LegacyFlattener`); `NamespaceFilter`. |
+| `.model` | `ModelResolver` follows parents; `ModelLoader` loads textures. |
+| `.texture` | `TextureLoader`, atlases, layer composition, animation. |
+| `.font` | `FontConverter`: glyph sheets and `FontRemap`. |
+| `.write` | `BedrockConverter` writes the pack and mapping; `McpackWriter` zips it. |
+
+## Principles
+
+- **Bad input never aborts.** A broken file is a warning in `Diagnostics` and is skipped. Only a missing or
+  invalid `pack.mcmeta` throws (`PackException`).
+- **Follow the game, not the old converter.** Model merging, animation frames, atlas renames, icon placement
+  and lighting follow the decompiled Java client. The old Furnace converter is a reference only.
+- **Whole or nothing per variant.** A variant is converted in memory first and written only if every state
+  converts.
+- **Blocking calls stay off the server thread.** Downloads, image decoding and file writes block; the plugin
+  runs them on its own thread.
+- **Reproducible output.** The `.mcpack` has entries in name order with a fixed timestamp. Only the manifest
+  UUIDs change per run, on purpose (Bedrock caches packs by UUID).
+
+## The plugin
+
+```text
+dev.portal.plugin            PortalPlugin, PortalConfig (checked config.yml)
+dev.portal.plugin.convert    PackFetcher, ConvertService, ConvertReport, GeyserInstaller, ServerFormats
+dev.portal.plugin.font       FontRemapTable, ComponentRewriter
+dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, BedrockDetector
+dev.portal.plugin.command    PortalCommand
+```
+
+`convert` has no Bukkit types, so it is tested without a server. The packet listener checks the packet
+type and whether the player is on Bedrock (Floodgate, then Geyser, through reflection) before decoding
+anything, so Java players cost one lookup per handled packet. The font table is a 65,536-bit set per font;
+text with no listed character is returned as the same instance.
