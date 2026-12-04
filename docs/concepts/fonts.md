@@ -69,6 +69,13 @@ client:
 Rank badges are often a 64 × 14 texture drawn 7 pixels tall: two texture pixels per screen pixel. Java
 shows the extra detail; Bedrock cannot on a free sheet. `scaling` decides what to do:
 
+<figure markdown>
+  ![Rank badges ADMIN, MVP, VIP, TEAM, STAFF and PLAYER drawn four ways: as Java draws them, then with pixel, smooth and sharp scaling](../assets/images/font-scaling.png)
+  <figcaption>The same rank badges from a server pack: as Java draws them, then converted with `pixel`,
+  `smooth` and `sharp`. `pixel` matches Java; `smooth` blurs the letters; `sharp` keeps every texture pixel
+  and draws them twice as big.</figcaption>
+</figure>
+
 `pixel` (default)
 :   One real colour per pixel, chosen so that strokes of a pixel font are not cut. Badges drawn as an
     enlarged pixel font come out exactly as the original font. Detail that is finer than a pixel is lost;
