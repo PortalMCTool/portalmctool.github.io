@@ -1,3 +1,8 @@
+---
+title: Command line
+icon: lucide/square-terminal
+---
+
 # Command line
 
 The converter repository has a Gradle task, `convertPack`, that converts a pack the way the plugin does and
@@ -44,7 +49,7 @@ Run from the root of the converter repository. Relative paths are resolved from 
 | `--exclude <ns,ns>` | `modelengine` | Namespaces to leave out. Replaces the default; `none` keeps everything. Repeatable. |
 | `--no-fonts` | | Do not convert fonts. |
 | `--no-remap` | | Convert only the glyphs that can stay at their own character. |
-| `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Emoji and fonts](../concepts/fonts.md#sharp-textures). |
+| `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Emoji and fonts](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
 
 Items outside the `minecraft` namespace are skipped unless `--vanilla` or `--map` gives them a vanilla item.

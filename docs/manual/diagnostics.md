@@ -1,4 +1,9 @@
-# Reading the diagnostics
+---
+title: Reading diagnostics
+icon: lucide/file-search
+---
+
+# Reading diagnostics
 
 A problem in the pack never stops a conversion: the file or item is skipped and a message is written to
 `diagnostics.txt`. Only a missing or invalid `pack.mcmeta` stops it.
@@ -48,7 +53,7 @@ No visible icon / falls back to the first texture
     first texture is used as the icon.
 
 Glyph lost texels / left out / did not fit
-:   See [Emoji and fonts](../concepts/fonts.md). Menu backgrounds and very large pictures in fonts are left out
+:   See [Emoji and fonts](../content/fonts.md). Menu backgrounds and very large pictures in fonts are left out
     on purpose.
 
 ## Warnings worth acting on

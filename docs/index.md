@@ -1,3 +1,8 @@
+---
+title: Getting started
+icon: lucide/rocket
+---
+
 # Portal
 
 Portal turns a **Minecraft Java Edition resource pack** into what **Bedrock players** need on a
@@ -17,55 +22,64 @@ flowchart LR
 
 ## What it converts
 
-- **Custom items**: 1.21.4+ item definitions (`assets/<namespace>/items/*.json`) and older
-  `custom_model_data` overrides, including 3D models, animated textures and the bow, crossbow, shield and
-  fishing rod states. Each 3D item gets an inventory icon drawn the way a Java inventory slot draws it.
-- **Emoji and fonts**: the bitmap glyphs of every font in the pack become Bedrock glyph sheets. Glyphs
-  that Bedrock cannot show at their own character are moved to free characters, and the plugin swaps those
-  characters in the text it sends to Bedrock players.
+- **Custom items**: 1.21.4+ item definitions and older `custom_model_data` overrides, with 3D models,
+  animated textures and inventory icons drawn like a Java inventory slot.
+- **Emoji and fonts**: the bitmap glyphs of every font become Bedrock glyph sheets, and the plugin swaps the
+  characters Bedrock players receive so they show the right picture.
 
-It does not convert blocks, entities, armor, sounds or GUI backgrounds. See [Limitations](limitations.md).
+Blocks, armor, GUI and sounds are not converted yet. See [Content](content/index.md) for the full list.
 
-## Where to start
+## Choose your way
 
 <div class="grid cards" markdown>
 
--   **I run a server**
+-   :lucide-plug:{ .lg .middle } **Plugin** (recommended)
 
     ---
 
-    Install the Paper plugin, point it at your pack and let it install the result into Geyser.
+    Install Portal on your Paper server. It converts the pack, installs it into Geyser and rewrites text so
+    emoji and fonts work.
 
-    [Server admins](server/index.md)
+    [:lucide-arrow-right: Install the plugin](plugin/index.md)
 
--   **I only want the converted files**
-
-    ---
-
-    Convert a pack from the command line or on GitHub Actions, without a server.
-
-    [Converting a pack](convert/index.md)
-
--   **I want to know why something looks different**
+-   :lucide-wrench:{ .lg .middle } **Manual convert**
 
     ---
 
-    How items, fonts and icons are mapped from Java to Bedrock.
+    Convert a pack on your computer or on GitHub Actions, then copy the files to Geyser yourself. Fonts and
+    emoji still need the plugin.
 
-    [How it works](concepts/index.md)
+    [:lucide-arrow-right: Convert by hand](manual/index.md)
 
--   **I want to build on it**
+-   :lucide-layers:{ .lg .middle } **Content**
+
+    ---
+
+    What is converted, how items, fonts and icons map from Java to Bedrock, and why they can look different.
+
+    [:lucide-arrow-right: See what converts](content/index.md)
+
+-   :lucide-code:{ .lg .middle } **Developer**
 
     ---
 
     Modules, the converter as a library, building and testing.
 
-    [Developers](developer/index.md)
+    [:lucide-arrow-right: Build on Portal](developer/index.md)
 
 </div>
+
+## Quick start with the plugin
+
+1. Put `Portal-<version>.jar` and the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or
+   Floodgate, and start the server once.
+2. Copy your pack to `plugins/Portal/pack.zip` and set `pack.source: "pack.zip"` in
+   `plugins/Portal/config.yml`.
+3. Run `/portal reload`, then `/portal convert`.
+4. Run `/geyser reload` so Geyser loads the new pack.
 
 !!! warning "Early software"
 
     Portal is at version `0.1.0-SNAPSHOT`. The output is checked for structure (every file a pack refers
     to exists), but it has **not yet been loaded in a real Bedrock client**, and the text rewriting has not
-    yet seen a real Bedrock player. Expect rough edges and please report what you see.
+    yet seen a real Bedrock player. See [Limitations](limitations.md).

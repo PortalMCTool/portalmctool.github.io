@@ -1,3 +1,8 @@
+---
+title: GitHub Actions
+icon: simple/githubactions
+---
+
 # GitHub Actions
 
 The converter repository has a manual workflow, **Convert**, that downloads a pack, converts it and gives

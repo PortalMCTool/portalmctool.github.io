@@ -18,7 +18,12 @@ uv run zensical serve   # preview at http://localhost:8000, reloads on change
 uv run zensical build   # writes site/docs/; strict, so a broken link or anchor fails the build
 ```
 
-Pages are in `docs/`, the menu is `nav` in `zensical.toml`.
+Pages are in `docs/`, the menu is `nav` in `zensical.toml`. Each page sets its sidebar title and icon in
+its front matter (`title:`, `icon: lucide/<name>`); a section takes the icon of its `index.md`. Icons inside
+pages use `:lucide-<name>:`, and the status colours `{ .ok }`, `{ .partial }`, `{ .no }` are in
+`docs/assets/extra.css`. Images live in `docs/assets/images/`: `font-scaling.png` is the converter's
+`output_test/font_compare.png` and `icon-sheet.png` its `output_test/sheet.png` (`:core:renderIcon`); copy them
+again when they change.
 
 ## Publish
 
@@ -35,9 +40,9 @@ change, update the matching page:
 
 | Converter source | Page |
 |---|---|
-| `plugin-paper/src/main/resources/config.yml`, `PortalConfig` | `docs/server/configuration.md` |
-| `PortalCommand`, `ConvertService` | `docs/server/commands.md` |
-| `GeyserInstaller` | `docs/server/geyser.md` |
-| `core/src/test/.../ConvertPack.java` | `docs/convert/command-line.md` |
-| `.github/workflows/ci.yml` | `docs/convert/github-actions.md` |
-| `AGENTS.md` "Known gaps", "Not done" | `docs/limitations.md` |
+| `plugin-paper/src/main/resources/config.yml`, `PortalConfig` | `docs/plugin/configuration.md` |
+| `PortalCommand`, `ConvertService` | `docs/plugin/usage.md` |
+| `GeyserInstaller` | `docs/plugin/geyser.md` |
+| `core/src/test/.../ConvertPack.java` | `docs/manual/command-line.md` |
+| `.github/workflows/ci.yml` | `docs/manual/github-actions.md` |
+| `AGENTS.md` "Known gaps", "Not done" | `docs/limitations.md`, `docs/content/index.md` (status table) |

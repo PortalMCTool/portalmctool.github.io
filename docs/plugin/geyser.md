@@ -1,3 +1,8 @@
+---
+title: Geyser
+icon: lucide/link
+---
+
 # Geyser
 
 Geyser reads custom items from two places:

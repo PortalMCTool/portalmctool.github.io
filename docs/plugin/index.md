@@ -1,4 +1,9 @@
-# Server admins
+---
+title: Plugin
+icon: lucide/plug
+---
+
+# Plugin
 
 The Paper plugin **Portal** does the whole job on your server:
 
@@ -10,11 +15,13 @@ The Paper plugin **Portal** does the whole job on your server:
 
 Follow the pages in order the first time:
 
-1. [Install](install.md): what you need and where the jars go.
-2. [Configuration](configuration.md): every setting in `config.yml`.
-3. [Commands](commands.md): `/portal convert`, `reload` and `status`.
-4. [Geyser](geyser.md): what is copied where, and how Geyser picks it up.
-5. [Troubleshooting](troubleshooting.md): when something does not work.
+| | Page | |
+|---|---|---|
+| :lucide-download: | [Installation](installation.md) | What you need and where the jars go. |
+| :lucide-terminal: | [Usage](usage.md) | `/portal convert`, `reload` and `status`. |
+| :lucide-settings: | [Configuration](configuration.md) | Every setting in `config.yml`. |
+| :lucide-link: | [Geyser](geyser.md) | What is copied where, and how Geyser picks it up. |
+| :lucide-life-buoy: | [Troubleshooting](troubleshooting.md) | When something does not work. |
 
 ## Quick start
 
@@ -29,3 +36,5 @@ Follow the pages in order the first time:
 
 3. Run `/portal reload`, then `/portal convert`, and wait for the report in chat.
 4. Run `/geyser reload` (or restart) so Geyser loads the new pack and mapping.
+
+Can't install a plugin? See [Manual convert](../manual/index.md) for what you lose.

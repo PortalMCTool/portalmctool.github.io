@@ -1,3 +1,8 @@
+---
+title: Limitations
+icon: lucide/triangle-alert
+---
+
 # Limitations
 
 Portal is early software. This page lists what is not done, and what is done but not yet verified.
@@ -17,6 +22,14 @@ Portal is early software. This page lists what is not done, and what is done but
     - The rotation of elements turned around the Y axis follows Blockbench's Bedrock export; if such parts
       look mirrored on Bedrock, please report it.
 
+## Planned
+
+These are intended but not started; there is no date.
+
+- **Hooks for item plugins** (ItemsAdder, Nexo, Oraxen...) in the plugin: read which vanilla item each custom
+  item is given as, instead of setting `convert.vanilla-item` / `convert.map` by hand. Today every pack is read
+  as a plain resource pack. A [manual conversion](manual/index.md) will not have these hooks.
+
 ## Not converted
 
 - Blocks, entities, armor, elytra, sounds, languages, shaders and GUI textures. Only items, fonts and the
@@ -30,10 +43,10 @@ Portal is early software. This page lists what is not done, and what is done but
 ## Behaves differently from Java
 
 - `custom_model_data` is matched exactly on Bedrock, Java matches the last value reached. See
-  [Items](concepts/items.md#differences-from-java-to-know-about).
+  [Items](content/items.md#differences-from-java-to-know-about).
 - Overrides that use only `damage` are skipped.
 - Glyphs sit 1 pixel to the right; whole lines cannot be shifted up or down; texture detail finer than a
-  screen pixel is lost with `pixel` scaling. See [Emoji and fonts](concepts/fonts.md).
+  screen pixel is lost with `pixel` scaling. See [Emoji and fonts](content/fonts.md).
 - 3D icons are clipped to the slot like on Java, so models placed far from the centre fall back to a texture.
 
 ## Server side

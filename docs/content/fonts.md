@@ -1,4 +1,9 @@
-# Emoji and fonts
+---
+title: Fonts & Emoji
+icon: lucide/smile
+---
+
+# Fonts & Emoji
 
 Packs use fonts to add emoji, rank badges and icons to chat, titles, scoreboards and item names. Bedrock
 can show them too, but its text works very differently, so Portal needs the server's help.

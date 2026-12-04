@@ -1,0 +1,53 @@
+---
+title: Manual convert
+icon: lucide/wrench
+---
+
+# Manual convert
+
+You can convert a pack without installing the plugin, on your computer or on GitHub Actions, and copy the
+result to Geyser yourself.
+
+!!! warning "Some features only work with the plugin"
+
+    A manual conversion only produces files. It cannot change what the server sends, so:
+
+    - **Fonts and emoji still need the plugin.** Glyphs that Bedrock cannot show at their own character are
+      moved to other characters (`font_remap.json`). Only the plugin, running on the server, swaps those
+      characters in the text sent to Bedrock players. Without it they see Bedrock's own symbols instead of
+      your emoji.
+    - **Nothing is installed or reloaded for you.** Copy the files into Geyser and reload it after every
+      conversion.
+    - **No automatic re-conversion** when the pack changes.
+    - **Hooks for item plugins** (ItemsAdder, Nexo, Oraxen...) are planned for the plugin and will not be
+      available here. Today the pack is read as a plain resource pack in both cases: give items outside the
+      `minecraft` namespace a vanilla item with `--vanilla` or `--map`.
+
+## Plugin or manual
+
+| | Plugin | Manual |
+|---|:---:|:---:|
+| Items, models, textures, icons | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
+| Glyphs that keep their character (`U+E200`–`U+F8FF` in the default font) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
+| Moved glyphs (other fonts, other characters) | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } needs the plugin |
+| Install into Geyser | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } copy by hand |
+| Download the pack from a link | :lucide-circle-check:{ .ok } | GitHub Actions only |
+| Item plugin hooks (ItemsAdder, Nexo...) | :lucide-clock:{ .partial } planned | :lucide-circle-x:{ .no } |
+| Needs | A Paper server | JDK 25, or a GitHub account |
+
+## Two ways
+
+| | [:lucide-square-terminal: Command line](command-line.md) | [:simple-githubactions: GitHub Actions](github-actions.md) |
+|---|---|---|
+| Needs | JDK 25 and a checkout of the converter | A GitHub account and a fork of the converter |
+| Input | A zip or folder on your machine | A direct link to a zip |
+| Output | `output_test/convert/` | The artifact `bedrock-pack` of the run |
+| Extra checks | Checks that every file the pack refers to exists | Same |
+
+Both give you:
+
+- `<pack name>.mcpack`: copy it to Geyser's `packs/` folder.
+- `items_mapping.json`: copy it to Geyser's `custom_mappings/` folder.
+- `diagnostics.txt`: every message. See [Reading diagnostics](diagnostics.md).
+
+Then restart Geyser (or run `/geyser reload`).

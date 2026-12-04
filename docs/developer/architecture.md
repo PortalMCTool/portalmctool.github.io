@@ -1,3 +1,8 @@
+---
+title: Architecture
+icon: lucide/blocks
+---
+
 # Architecture
 
 ## Modules

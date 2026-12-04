@@ -1,4 +1,9 @@
-# Commands
+---
+title: Usage
+icon: lucide/terminal
+---
+
+# Usage
 
 All commands need the permission `portal.admin` (operators have it by default). `/portal` alone is the same
 as `/portal status`.
@@ -34,7 +39,7 @@ Installed packs/portal_pack.mcpack and custom_mappings/portal_items.json in plug
 ```
 
 Up to five warnings or errors are shown in chat; all of them are in `diagnostics.txt`. See
-[Reading the diagnostics](../convert/diagnostics.md).
+[Reading the diagnostics](../manual/diagnostics.md).
 
 !!! important "Geyser does not reload by itself"
 

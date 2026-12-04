@@ -1,4 +1,9 @@
-# Install
+---
+title: Installation
+icon: lucide/download
+---
+
+# Installation
 
 ## Requirements
 

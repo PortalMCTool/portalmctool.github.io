@@ -1,3 +1,8 @@
+---
+title: Configuration
+icon: lucide/settings
+---
+
 # Configuration
 
 Everything is in `plugins/Portal/config.yml`. Run `/portal reload` after a change, and `/portal convert`
@@ -65,7 +70,7 @@ download:
 `exclude`
 :   Namespaces left out of the conversion. The default, `modelengine`, removes the bones of ModelEngine
     entity models: hundreds of items nobody holds, which make the pack several times bigger. Use `[]` to
-    convert everything. See [Items](../concepts/items.md#namespaces-left-out).
+    convert everything. See [Items](../content/items.md#namespaces-left-out).
 
 `vanilla-item`
 :   On Bedrock, a custom item replaces a vanilla item. Items from 1.21.4+ packs outside the `minecraft`
@@ -92,7 +97,7 @@ download:
 
 ### `convert.fonts`
 
-See [Emoji and fonts](../concepts/fonts.md) for what these do.
+See [Emoji and fonts](../content/fonts.md) for what these do.
 
 `enabled`
 :   Turn the pack's fonts into Bedrock glyph sheets.
@@ -125,7 +130,7 @@ See [Emoji and fonts](../concepts/fonts.md) for what these do.
 `rewrite`
 :   Rewrite the text sent to Bedrock players with the font remap (chat, titles, boss bars, scoreboards,
     tab list, containers, item names and lore, entity names). Players are recognised through Floodgate or
-    Geyser; Java players are never touched. See [Emoji and fonts](../concepts/fonts.md#what-the-server-rewrites).
+    Geyser; Java players are never touched. See [Emoji and fonts](../content/fonts.md#what-the-server-rewrites).
 
 ## `download`
 

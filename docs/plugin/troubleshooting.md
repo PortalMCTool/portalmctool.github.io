@@ -1,3 +1,8 @@
+---
+title: Troubleshooting
+icon: lucide/life-buoy
+---
+
 # Troubleshooting
 
 Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
@@ -5,7 +10,7 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
 ## The plugin does not load
 
 - **The console reports a missing dependency `packetevents`**: install the PacketEvents plugin jar (see
-  [Install](install.md)).
+  [Install](installation.md)).
 - **Unsupported class file version**: the server runs Java older than 21.
 
 ## The conversion fails
@@ -44,7 +49,7 @@ Downloading vanilla assets fails
 2. Is the item in `diagnostics.txt`? Search for its id. Common reasons:
     - "no vanilla item": set `convert.vanilla-item` or add the item to `convert.map`.
     - It is in an excluded namespace (`convert.exclude`).
-    - Its model uses something Bedrock or Geyser cannot express (see [Reading the diagnostics](../convert/diagnostics.md)).
+    - Its model uses something Bedrock or Geyser cannot express (see [Reading the diagnostics](../manual/diagnostics.md)).
 3. Is `custom_mappings/portal_items.json` in Geyser's folder? If `geyser.install` is off, copy it yourself.
 
 ## Emoji show as other symbols or boxes on Bedrock

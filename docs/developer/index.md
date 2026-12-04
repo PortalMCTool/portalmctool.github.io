@@ -1,4 +1,9 @@
-# Developers
+---
+title: Developer
+icon: lucide/code
+---
+
+# Developer
 
 Portal is a Gradle project in Java. The converter is a plain library with no server dependency; the Paper
 plugin is a thin layer on top of it.

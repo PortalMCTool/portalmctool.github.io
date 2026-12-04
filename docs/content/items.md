@@ -1,3 +1,8 @@
+---
+title: Items
+icon: lucide/sword
+---
+
 # Items
 
 ## How Bedrock shows a custom item

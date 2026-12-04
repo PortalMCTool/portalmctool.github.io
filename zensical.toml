@@ -13,36 +13,40 @@ strict = true
 # repo_name = "PortalMCTool/<converter repo>"
 # edit_uri = "https://github.com/PortalMCTool/portalmctool.github.io/edit/main/docs/"
 
+# Page titles and sidebar icons come from each page's front matter (title, icon).
+# A section's index.md is its overview page (navigation.indexes) and gives the section its icon.
 nav = [
-  { "Home" = "index.md" },
-  { "Server admins" = [
-    "server/index.md",
-    "server/install.md",
-    "server/configuration.md",
-    "server/commands.md",
-    "server/geyser.md",
-    "server/troubleshooting.md",
+  "index.md",
+  { "Plugin" = [
+    "plugin/index.md",
+    "plugin/installation.md",
+    "plugin/usage.md",
+    "plugin/configuration.md",
+    "plugin/geyser.md",
+    "plugin/troubleshooting.md",
   ] },
-  { "Converting a pack" = [
-    "convert/index.md",
-    "convert/command-line.md",
-    "convert/github-actions.md",
-    "convert/diagnostics.md",
+  { "Manual convert" = [
+    "manual/index.md",
+    "manual/command-line.md",
+    "manual/github-actions.md",
+    "manual/diagnostics.md",
   ] },
-  { "How it works" = [
-    "concepts/index.md",
-    "concepts/items.md",
-    "concepts/fonts.md",
-    "concepts/icons.md",
+  { "Content" = [
+    "content/index.md",
+    "content/items.md",
+    "content/fonts.md",
+    "content/icons.md",
   ] },
-  { "Limitations" = "limitations.md" },
-  { "Developers" = [
+  "limitations.md",
+  { "Developer" = [
     "developer/index.md",
     "developer/architecture.md",
     "developer/library.md",
     "developer/building.md",
   ] },
 ]
+
+extra_css = ["assets/extra.css"]
 
 [project.theme]
 language = "en"
@@ -56,11 +60,13 @@ features = [
   "navigation.footer",
   "navigation.indexes",
   "navigation.path",
-  "navigation.sections",
   "navigation.top",
   "navigation.tracking",
   "search.highlight",
 ]
+
+[project.theme.icon]
+logo = "lucide/door-open"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
