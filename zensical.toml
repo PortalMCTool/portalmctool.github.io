@@ -9,8 +9,8 @@ copyright = "Portal is licensed under the GPL-3.0-or-later"
 strict = true
 
 # The header links to the converter; "Edit this page" goes to this repository, where the pages live.
-repo_url = "https://github.com/PortalMCTool/converter"
-repo_name = "PortalMCTool/converter"
+repo_url = "https://github.com/PortalMCTool/Portal"
+repo_name = "PortalMCTool/Portal"
 edit_uri = "https://github.com/PortalMCTool/portalmctool.github.io/edit/main/docs/"
 
 # Page titles and sidebar icons come from each page's front matter (title, icon).
