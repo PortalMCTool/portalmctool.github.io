@@ -15,7 +15,7 @@ What Portal converts today, and how far:
 | :lucide-panels-top-left: | GUI | :lucide-circle-alert:{ .partial } Partly | Only glyphs drawn in fonts. Menus and container backgrounds are left out. |
 | :lucide-box: | Blocks | :lucide-circle-x:{ .no } Not yet | |
 | :lucide-shield: | Armor, elytra, trims | :lucide-circle-x:{ .no } Not yet | Armor trim sprites (`paletted_permutations`) use a placeholder on items. |
-| :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"exclude": ["modelengine"]` in a [content config](config.md). |
+| :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `modelengine` in `items.exclude` of a [content config](config.md). |
 | :lucide-volume-2: | Sounds, languages, shaders | :lucide-circle-x:{ .no } Not yet | |
 
 ## The pipeline

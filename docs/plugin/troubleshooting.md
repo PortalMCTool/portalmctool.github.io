@@ -57,7 +57,7 @@ The wrong Minecraft version or overlays are used
 
 "Nothing could be converted"
 :   The pack has no item or font that can be mapped. Check the messages: an item outside the `minecraft`
-    namespace whose vanilla item in the content config is wrong is skipped, and the `exclude` of the content
+    namespace whose vanilla item in the content config is wrong is skipped, and `items.exclude` of the content
     config may leave out the items you wanted.
 
 ## Items are missing on Bedrock
@@ -66,7 +66,7 @@ The wrong Minecraft version or overlays are used
 2. Is the item in `diagnostics.txt`? Search for its id. Common reasons:
     - "is not a vanilla item": fix `vanilla_item` of that item in the content config, or `--vanilla-item`.
     - It is in a namespace the content config excludes.
-    - An `items` entry "matches no item of the pack": the id is not the file under `assets/<namespace>/items/`.
+    - "items.map.<id> matches no item of the pack": the id is not the file under `assets/<namespace>/items/`.
     - Its model uses something Bedrock or Geyser cannot express (see [Reading the diagnostics](../manual/diagnostics.md)).
 3. Is `custom_mappings/portal_items.json` in Geyser's folder? If `geyser.install` is off, copy it yourself.
 

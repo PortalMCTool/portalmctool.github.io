@@ -59,7 +59,7 @@ By default the Minecraft version is the one of the `pack_format` in the pack's `
 are read for that format. A pack that declares no known format uses the latest release, with a warning.
 
 The options `--map` and `--exclude` of earlier versions are gone: put them in a content config
-(`items.<id>.vanilla_item` and `exclude`).
+(`items.map.<id>.vanilla_item` and `items.exclude`).
 ## Output
 
 ```text
@@ -79,7 +79,7 @@ pack      my_pack.zip (reading overlays for format 75)
 vanilla   1.21.11 [1.21.11 (pack_format 75 of pack.mcmeta)]
 config    portal.json of the pack; excludes modelengine
 found     30 item definitions, 2 vanilla items with overrides
-excluded  modelengine (427 definitions, 427 variants); the exclude of portal.json changes this
+excluded  modelengine (427 definitions, 427 variants); items.exclude of portal.json changes this
 built     30 items
 converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5321 ms
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)

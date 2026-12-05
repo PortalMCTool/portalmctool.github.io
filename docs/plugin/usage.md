@@ -68,10 +68,10 @@ The conversion runs on its own thread; the server keeps running. Only one runs a
 6. The `.mcpack` is written and, when `geyser.install` is on, copied into Geyser's folders.
 7. The new font remap is applied to Bedrock players at once.
 
-The report looks like this (numbers from an ItemsAdder pack with `"exclude": ["modelengine"]`):
+The report looks like this (numbers from an ItemsAdder pack with `modelengine` in `items.exclude`):
 
 ```text
-Converted 18 items (148 variants, 0 skipped), 427 left out by the exclude of the content config in 12.3 s
+Converted 18 items (148 variants, 0 skipped), 427 left out by items.exclude of the content config in 12.3 s
 Minecraft 1.21.4 (pack_format 46 of pack.mcmeta); content config itemsadder
 Fonts: 4 glyphs on 1 pages, 7 characters replaced and 0 dropped for Bedrock players
 Messages: 0 errors, 35 warnings, all in plugins/Portal/output/diagnostics.txt

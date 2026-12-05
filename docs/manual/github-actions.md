@@ -28,7 +28,7 @@ you the result as a download. Nothing needs to be installed.
 | `icon_size` | `128` | Inventory icon size, 16 to 1024. |
 
 These are the same as the [command line options](command-line.md#options). The font options are not
-available here. The `exclude` input of earlier versions is gone: put `exclude` in the content config.
+available here. The `exclude` input of earlier versions is gone: put the namespaces in `items.exclude` of the content config.
 ## Result
 
 The artifact `bedrock-pack` (kept for 14 days) contains:

@@ -68,7 +68,7 @@ diagnostics.all().forEach(System.out::println); // (7)!
    reported.
 4. Leaving out a namespace takes two calls: the scan skips its definitions, the filter drops variants whose
    model is in it. `PackScanner.scan(pack)` excludes nothing.
-5. Gives each item its vanilla item: the config's `items` entry, else the item's own, else the default you pass
+5. Gives each item its vanilla item: the config's `items.map` entry (`ContentConfig.items()`), else the item's own, else the default you pass
    (`"paper"` here). An item left without one is skipped by the writer.
 6. When nothing converts, nothing is written and `McpackWriter` would refuse the folder.
 7. Messages look like `[WARNING] location: message`.

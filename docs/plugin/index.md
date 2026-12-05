@@ -35,8 +35,10 @@ Follow the pages in order the first time:
     ```json
     {
       "format_version": 1,
-      "exclude": ["modelengine"],
-      "items": { "example:ruby": { "vanilla_item": "diamond" } }
+      "items": {
+        "exclude": ["modelengine"],
+        "map": { "example:ruby": { "vanilla_item": "diamond" } }
+      }
     }
     ```
 
