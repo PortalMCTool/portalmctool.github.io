@@ -76,6 +76,7 @@ diagnostics.all().forEach(System.out::println); // (7)!
 All of these calls block (network, image decoding, file writes). Run them off a server's main thread.
 `PackFetcher` (in `dev.portal.core.pack`) downloads a pack from an https link, with the same share-link
 handling as the plugin.
+
 ## Output
 
 ```text

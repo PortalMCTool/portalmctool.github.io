@@ -43,7 +43,8 @@ Everything that can change from one conversion to the next is given here, not ke
     `pack.mcmeta`. The server's own version is not used, so a server with ViaVersion converts for the pack.
 
 Options can come in any order, before or after the pack, as `--option value` or `--option=value`. Each may be
-given once. Tab completion offers the options, the files in `content_configs/` and vanilla item names.
+given once. Tab completion offers the options, the files in `content_configs/`, vanilla item names and the known
+Minecraft versions.
 
 ### Examples
 
@@ -121,4 +122,4 @@ Text rewriting for Bedrock players: on
 ```
 
 Before the first conversion since start, the third line shows the usage of `/portal convert` instead.
-"Text rewriting: off" means `text.rewrite` is `false` or PacketEvents was not ready; the console says which.
+"Text rewriting for Bedrock players: off" means `text.rewrite` is `false` or PacketEvents was not ready; the console says which.

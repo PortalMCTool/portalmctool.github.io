@@ -53,7 +53,7 @@ No visible icon / falls back to the first texture
     first texture is used as the icon.
 
 Glyph lost texels / left out / did not fit
-:   See [Emoji and fonts](../content/fonts.md). Menu backgrounds and very large pictures in fonts are left out
+:   See [Fonts & Emoji](../content/fonts.md). Menu backgrounds and very large pictures in fonts are left out
     on purpose.
 
 "... is a vanilla sound that Geyser plays with a built-in Bedrock sound ..."

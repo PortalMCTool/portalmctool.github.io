@@ -21,12 +21,13 @@ own table first, and that decides what Portal has to write:
 
 | The pack's sound | What Geyser does | What Portal writes |
 |---|---|---|
-| A **new sound**, unknown to Geyser (`example:boom`) | Plays it under its Java name. | A Bedrock sound with that name. For a new sound in the `minecraft` namespace, without `minecraft:`. |
+| A **new sound**, unknown to Geyser (`myserver:boom`) | Plays it under its Java name. | A Bedrock sound with that name. A new sound in the `minecraft` namespace loses the prefix: `minecraft:custom.radio` becomes `custom.radio`. |
 | A **vanilla sound** Geyser maps to a Bedrock sound (`block.glass.break`) | Plays the Bedrock sound (`random.glass`). | The Bedrock sound (`random.glass`) with the pack's audio. |
-| A **vanilla sound** the Bedrock client plays by itself (74 of them) | Tells the client to play its own sound. | Nothing: a pack cannot change it. A warning names it. |
+| A **vanilla sound** the Bedrock client plays by itself (74 of them in the current table) | Tells the client to play its own sound. | Nothing: a pack cannot change it. A warning names it. |
 
-Portal ships a copy of Geyser's table. It is refreshed automatically when Geyser changes it, and the
-[command line](../manual/command-line.md#output) prints which copy was used.
+Portal ships a copy of Geyser's table. A weekly job proposes an update when Geyser changes it, and each
+release includes the copy of its time. The [command line](../manual/command-line.md#output) prints which
+copy was used.
 
 ## What is kept
 
@@ -45,8 +46,8 @@ the Bedrock pack. Each file is copied once, however many sounds use it.
 
 ## Limitations
 
-- **Some vanilla sounds cannot be replaced.** Geyser has the Bedrock client play 74 vanilla sounds by itself;
-  no resource pack can change those. Each one the pack changes is a warning.
+- **Some vanilla sounds cannot be replaced.** Geyser has the Bedrock client play some vanilla sounds by
+  itself (see the table above); no resource pack can change those. Each one the pack changes is a warning.
 - **One Bedrock sound, several vanilla sounds.** Geyser plays several vanilla sounds as the same Bedrock
   sound (`block.glass.step` and `block.stone.step` both play `step.stone`). Replacing one replaces it for all
   of them; an info in `diagnostics.txt` lists the others. If the pack changes two of them in different ways,
@@ -57,18 +58,5 @@ the Bedrock pack. Each file is copied once, however many sounds use it.
 - **Subtitles** are not converted. The category is a guess from the name.
 - Missing files, names with spaces or `..`, and values the game would reject are skipped with a warning.
 - **Not tried in a Bedrock client yet.** In particular, it is not known yet whether Bedrock plays a sound
-  whose name has a namespace (`example:boom`). See [Trying it](#trying-it).
-
-## Trying it
-
-A [command line](../manual/command-line.md) conversion writes `sound_test.txt` next to the result, with two
-commands for each sound (up to 100):
-
-```text
-/playsound example:boom @s
-/playsound example:boom master @s
-```
-
-Run the first one in a Bedrock world that has the pack, and the second on your server with Geyser. If
-Bedrock plays none of the names with a namespace, please
-[open an issue](https://github.com/PortalMCTool/Portal/issues).
+  whose name has a namespace (for example `myserver:boom`). If one does not play, please
+  [open an issue](https://github.com/PortalMCTool/Portal/issues).

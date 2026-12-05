@@ -69,8 +69,6 @@ output_test/convert/
 ├── portal_pack.mcpack   # for Geyser's packs/
 ├── items_mapping.json   # for Geyser's custom_mappings/
 ├── font_remap.json      # when fonts were moved (needs the plugin)
-├── font_test.txt        # tellraw commands to see the moved glyphs in a Bedrock world
-├── sound_test.txt       # playsound commands to hear the converted sounds (when the pack has sounds)
 ├── diagnostics.txt      # every message
 └── pack/                # the unpacked Bedrock pack
 ```
@@ -86,7 +84,6 @@ excluded  modelengine (212 definitions, 212 variants); items.exclude of portal.j
 built     30 items
 converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5321 ms
 sounds    24 definitions, 31 audio files (2.3 MB), names from GeyserMC/mappings@6e7d6c5573
-try       output_test/convert/sound_test.txt
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)
 mapping   output_test/convert/items_mapping.json
 check     every geometry, texture, animation and render controller exists
@@ -98,8 +95,6 @@ It also lists the first 25 warnings, and the files whose path inside the pack is
 (those can fail on Windows Bedrock clients).
 
 The `sounds` line says which copy of Geyser's sound table named the sounds (see
-[Sounds](../content/sounds.md#how-a-sound-reaches-a-bedrock-player)). `sound_test.txt` has, for each sound
-(up to 100), a `/playsound` command to run in a Bedrock world with the pack and one to run on a server with
-Geyser. See [Trying it](../content/sounds.md#trying-it).
+[Sounds](../content/sounds.md#how-a-sound-reaches-a-bedrock-player)).
 
 The exit code is `1` when the pack, the content config or an option cannot be used, or the check fails.

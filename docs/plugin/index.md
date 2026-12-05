@@ -9,7 +9,7 @@ The Paper plugin **Portal** does the whole job on your server:
 
 1. It fetches the Java resource pack you name (a file, a folder or an https link).
 2. It converts it in the background when you run `/portal convert`, so the server keeps running.
-3. It copies the Bedrock pack and the item mapping into Geyser's folders.
+3. It copies the Bedrock pack (items, fonts, sounds) and the item mapping into Geyser's folders.
 4. It rewrites chat, titles, scoreboards, item names and other text sent to Bedrock players, so the
    converted emoji show up. Java players are never touched.
 

@@ -18,6 +18,8 @@ warning is written to the console.
 
 ## Default file
 
+The file Portal creates, with its comments left out:
+
 ```yaml
 convert:
   name: "Portal Pack"
@@ -58,7 +60,7 @@ download:
 
 `sounds`
 :   Turn the pack's `sounds.json` into Bedrock sounds and copy the audio files into the pack. A new sound
-    plays on Bedrock under the name the server uses (`example:boom`); a changed vanilla sound replaces the
+    plays on Bedrock under the name the server uses (`myserver:boom`); a changed vanilla sound replaces the
     Bedrock sound Geyser plays for it. `false` leaves every sound out, which also makes the pack smaller.
     See [Sounds](../content/sounds.md).
 

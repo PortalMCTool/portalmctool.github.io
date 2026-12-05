@@ -36,7 +36,7 @@ The artifact `bedrock-pack` (kept for 14 days) contains:
 
 - `<pack name>.mcpack`: for Geyser's `packs/`.
 - `items_mapping.json`: for Geyser's `custom_mappings/`.
-- `diagnostics.txt`: every message. See [Reading the diagnostics](diagnostics.md).
+- `diagnostics.txt`: every message. See [Reading diagnostics](diagnostics.md).
 - `report.txt`: the console summary.
 
 !!! note "Private links"

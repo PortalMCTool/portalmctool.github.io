@@ -67,7 +67,7 @@ The wrong Minecraft version or overlays are used
     - "is not a vanilla item": fix `vanilla_item` of that item in the content config, or `--vanilla-item`.
     - It is in a namespace the content config excludes.
     - "items.map.<id> matches no item of the pack": the id is not the file under `assets/<namespace>/items/`.
-    - Its model uses something Bedrock or Geyser cannot express (see [Reading the diagnostics](../manual/diagnostics.md)).
+    - Its model uses something Bedrock or Geyser cannot express (see [Reading diagnostics](../manual/diagnostics.md)).
 3. Is `custom_mappings/portal_items.json` in Geyser's folder? If `geyser.install` is off, copy it yourself.
 
 ## Emoji show as other symbols or boxes on Bedrock
@@ -88,8 +88,8 @@ The wrong Minecraft version or overlays are used
     - "does not exist": the audio file is missing from the pack.
     - "already defines with other sounds": the pack changes two vanilla sounds that Geyser plays as the same
       Bedrock sound, and only the first is kept.
-- A new sound with a namespace (`example:boom`) has not been tried in a Bedrock client yet. See
-  [Sounds](../content/sounds.md#trying-it).
+- A new sound with a namespace (`myserver:boom`) is not confirmed to play on Bedrock yet. See the
+  [sound limitations](../content/sounds.md#limitations).
 
 ## Bedrock players see an old version of the pack
 
