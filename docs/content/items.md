@@ -83,11 +83,11 @@ single value.
 
 Server packs often contain items nobody holds. ModelEngine puts every bone of its entity models in the
 `modelengine` namespace, and ItemsAdder registers each bone twice: as a definition under
-`assets/modelengine/items/` and as a `custom_model_data` of `leather_horse_armor`. On one sample pack that
-was 427 of 447 items.
+`assets/modelengine/items/` and as a `custom_model_data` of `leather_horse_armor`. Its internal player-model
+parts sit in `_iainternal` in the same way.
 
-`items.exclude` of a [content config](config.md) removes a namespace in both places: definitions with that
-namespace and variants whose model is in it. On that sample, `"items": { "exclude": ["modelengine"] }` took the output
-from 1002 variants and 4.1 MB down to 148 variants and 1.1 MB.
+`items.exclude` of a [content config](config.md) removes a namespace in both places: the definitions with
+that namespace, and the variants of other items whose model is in it. Those items then neither become items
+of the Bedrock pack nor stay in the Geyser mapping.
 
 Nothing is excluded unless a content config says so.

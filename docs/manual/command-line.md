@@ -58,8 +58,9 @@ paths are resolved from there. The arguments are those of the plugin's
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
 are read for that format. A pack that declares no known format uses the latest release, with a warning.
 
-The options `--map` and `--exclude` of earlier versions are gone: put them in a content config
-(`items.map.<id>.vanilla_item` and `items.exclude`).
+Mapping and exclusion are set in a content config (`items.map.<id>.vanilla_item` and `items.exclude`), not on
+the command line.
+
 ## Output
 
 ```text
@@ -72,14 +73,14 @@ output_test/convert/
 └── pack/                # the unpacked Bedrock pack
 ```
 
-The console shows a summary (the numbers depend on the pack):
+The console shows a summary; the numbers below are an example and depend on the pack:
 
 ```text
 pack      my_pack.zip (reading overlays for format 75)
 vanilla   1.21.11 [1.21.11 (pack_format 75 of pack.mcmeta)]
 config    portal.json of the pack; excludes modelengine
 found     30 item definitions, 2 vanilla items with overrides
-excluded  modelengine (427 definitions, 427 variants); items.exclude of portal.json changes this
+excluded  modelengine (212 definitions, 212 variants); items.exclude of portal.json changes this
 built     30 items
 converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5321 ms
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)

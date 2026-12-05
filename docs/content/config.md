@@ -40,12 +40,13 @@ The report of each conversion says which one was used.
 
 !!! warning "Nothing is excluded by default"
 
-    Earlier versions left the `modelengine` namespace out on their own. Now only a config does that. A pack
-    with ModelEngine models and no config converts every bone: on one ItemsAdder pack that was 1002 variants
-    and 4.1 MB instead of 148 variants and 1.1 MB. Add `"modelengine"` to `items.exclude` to keep it small:
+    A conversion leaves nothing out on its own: every item of the pack is converted, whatever its namespace.
+    If the pack holds a namespace whose items players never hold, list it in `items.exclude`, otherwise every
+    item of it becomes an item of the Bedrock pack and an entry in the Geyser mapping. ModelEngine keeps the
+    bones of its entity models under `modelengine`, and ItemsAdder its player-model parts under `_iainternal`.
 
     ```json
-    { "format_version": 1, "items": { "exclude": ["modelengine"] } }
+    { "format_version": 1, "items": { "exclude": ["modelengine", "_iainternal"] } }
     ```
 
 ## Keys
@@ -73,13 +74,6 @@ Both `items.exclude` and `items.map` are optional.
     overrides: `minecraft:<model file name>`, for example `minecraft:paper`. All the overrides of that item
     follow its entry together; a single `custom_model_data` value cannot be left out or mapped on its own.
 
-!!! note "Files written for an earlier version"
-
-    Earlier files had `exclude` at the top and the item ids directly under `items`. These are not read any
-    more and nothing converts them: an `exclude` at the top is reported as `Unknown key 'exclude'`, and an
-    item id directly under `items` as `Unknown key 'items.<id>'`. Move them to `items.exclude` and
-    `items.map`.
-
 ## Choosing the vanilla item
 
 For each item, the first that applies wins:
@@ -100,7 +94,7 @@ A config never stops a conversion over a single bad value; it reports it in `dia
 
 | Problem | Message in `diagnostics.txt` |
 |---|---|
-| A key other than `format_version` and `items` at the top (for example an old `exclude`) | `Unknown key '<key>' is ignored` |
+| A key other than `format_version` and `items` at the top (for example `exclude` at the top) | `Unknown key '<key>' is ignored` |
 | `items` is not an object | `'items' must be an object with 'exclude' and 'map'; ignored` |
 | A key other than `exclude` and `map` inside `items` | `Unknown key 'items.<key>' is ignored` |
 | `items.exclude` is not a list | `'items.exclude' must be a list of namespaces; ignored` |

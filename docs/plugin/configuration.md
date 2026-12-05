@@ -101,16 +101,3 @@ Used when the pack of `/portal convert` is a link.
 
 `timeout-seconds`
 :   How long the download may take (at least 5).
-
-## Upgrading from an earlier version
-
-Earlier versions kept more in `config.yml`. These settings are gone; Portal ignores them if they are still in
-your file:
-
-| Old setting | Now |
-|---|---|
-| `pack.source` | The `<pack>` argument of `/portal convert`. |
-| `pack.format`, `pack.minecraft-version` | Chosen from the pack's `pack_format`; `--version` overrides it. The server's version is no longer used. |
-| `convert.exclude` | `items.exclude` in a [content config](../content/config.md). Nothing is excluded by default any more, not even `modelengine`. |
-| `convert.map` (`id=item`) | `items.map.<id>.vanilla_item` in a content config. |
-| `convert.on-start` | Removed: run `/portal convert` (for example from a startup script or a scheduler plugin). |
