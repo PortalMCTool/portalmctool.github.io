@@ -40,13 +40,16 @@ The report of each conversion says which one was used.
 
 !!! warning "Nothing is excluded by default"
 
-    A conversion leaves nothing out on its own: every item of the pack is converted, whatever its namespace.
-    If the pack holds a namespace whose items players never hold, list it in `items.exclude`, otherwise every
-    item of it becomes an item of the Bedrock pack and an entry in the Geyser mapping. ModelEngine keeps the
-    bones of its entity models under `modelengine`, and ItemsAdder its player-model parts under `_iainternal`.
+    By default, the converter converts **every** item in the pack, regardless of namespace.
+    If the pack contains a namespace whose items players never hold, add it to `items.exclude`.
+    Otherwise, every item in that namespace becomes an item in the Bedrock pack and gets an
+    entry in the Geyser mapping.
+
+    Example: ModelEngine stores the bones of its entity models under the `modelengine` namespace.
+    Bedrock players never use these as items, so the namespace should be excluded:
 
     ```json
-    { "format_version": 1, "items": { "exclude": ["modelengine", "_iainternal"] } }
+    { "format_version": 1, "items": { "exclude": ["modelengine"] } }
     ```
 
 ## Keys
