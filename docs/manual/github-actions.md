@@ -5,12 +5,12 @@ icon: simple/githubactions
 
 # GitHub Actions
 
-The [converter repository](https://github.com/PortalMCTool/Portal) has a manual workflow, **Convert**, that downloads a pack, converts it and gives
+The [Portal repository](https://github.com/PortalMCTool/Portal) has a manual workflow, **Convert**, that downloads a pack, converts it and gives
 you the result as a download. Nothing needs to be installed.
 
 ## Run it
 
-1. [Fork the converter repository](https://github.com/PortalMCTool/Portal/fork) (or use your own copy of it).
+1. [Fork the Portal repository](https://github.com/PortalMCTool/Portal/fork) (or use your own copy of it).
 2. Open **Actions**, choose **Convert**, then **Run workflow**.
 3. Fill in the inputs and start it.
 4. When the run finishes, its summary shows the report and a link to the artifact **`bedrock-pack`**.

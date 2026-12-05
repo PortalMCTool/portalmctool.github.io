@@ -40,7 +40,7 @@ The report of each conversion says which one was used.
 
 !!! warning "Nothing is excluded by default"
 
-    By default, the converter converts **every** item in the pack, regardless of namespace.
+    By default, Portal converts **every** item in the pack, regardless of namespace.
     If the pack contains a namespace whose items players never hold, add it to `items.exclude`.
     Otherwise, every item in that namespace becomes an item in the Bedrock pack and gets an
     entry in the Geyser mapping.

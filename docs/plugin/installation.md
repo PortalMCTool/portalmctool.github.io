@@ -29,7 +29,7 @@ without ViaVersion).
 
 ## Get the jar
 
-Download `Portal-<version>.jar` from the [releases of the converter repository](https://github.com/PortalMCTool/Portal/releases).
+Download `Portal-<version>.jar` from the [releases of the Portal repository](https://github.com/PortalMCTool/Portal/releases).
 
 The build also produces `pack-converter-plugin-paper-<version>.jar`: that one is **not** the plugin, do not
 put it in `plugins/`.

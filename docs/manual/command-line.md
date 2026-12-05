@@ -5,7 +5,7 @@ icon: lucide/square-terminal
 
 # Command line
 
-The [converter repository](https://github.com/PortalMCTool/Portal) has a Gradle task, `convertPack`, that converts a pack the way the plugin does and
+The [Portal repository](https://github.com/PortalMCTool/Portal) has a Gradle task, `convertPack`, that converts a pack the way the plugin does and
 then checks the result.
 
 ## Requirements

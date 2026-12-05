@@ -33,7 +33,7 @@ with more pixels.
   block's top is grey because tint is not handled.</figcaption>
 </figure>
 
-To draw this sheet yourself, or the models of your own pack, run `:core:renderIcon` in the converter
+To draw this sheet yourself, or the models of your own pack, run `:core:renderIcon` in the Portal
 repository (see [Building and testing](../developer/building.md#tasks)).
 
 ## When the icon falls back

@@ -28,7 +28,7 @@ The location is usually a file in the pack or an item id, so search for the item
 
 ## Warnings that are expected
 
-Large server packs produce many warnings. These are normal and not bugs in the converter:
+Large server packs produce many warnings. These are normal and not bugs in Portal:
 
 Unsupported node `composite`, `special`, `bundle/selected_item`
 :   1.21.4+ item definitions can combine models or draw special renderers. Geyser cannot express them; that

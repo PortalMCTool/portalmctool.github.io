@@ -12,7 +12,7 @@ plugin is a thin layer on top of it.
 - [Using the converter as a library](library.md): convert a pack from your own code.
 - [Building and testing](building.md): toolchain, Gradle tasks, CI and conventions.
 
-The [converter repository](https://github.com/PortalMCTool/Portal) also keeps two internal references:
+The [Portal repository](https://github.com/PortalMCTool/Portal) also keeps two internal references:
 
 - [`AGENTS.md`](https://github.com/PortalMCTool/Portal/blob/main/AGENTS.md): a dense, up-to-date summary of every module and decision, written for contributors and coding
   agents.
