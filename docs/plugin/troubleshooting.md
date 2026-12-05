@@ -56,7 +56,7 @@ The wrong Minecraft version or overlays are used
     second line of the report says which version was used and why; pass `--version` to choose it.
 
 "Nothing could be converted"
-:   The pack has no item or font that can be mapped. Check the messages: an item outside the `minecraft`
+:   The pack has no item, font or sound that can be mapped. Check the messages: an item outside the `minecraft`
     namespace whose vanilla item in the content config is wrong is skipped, and `items.exclude` of the content
     config may leave out the items you wanted.
 
@@ -78,6 +78,18 @@ The wrong Minecraft version or overlays are used
 - The Bedrock player must have accepted the resource pack.
 - Some places are not rewritten (signs, sidebar lines made of player names, items inside shulker boxes and
   bundles, text sent by plugins as plain strings). See [Limitations](../limitations.md).
+
+## Sounds do not play on Bedrock
+
+- `convert.sounds` must be `true`, and the report must have a `Sounds:` line.
+- Search `diagnostics.txt` for the sound's name. Common reasons:
+    - "a vanilla sound that Geyser plays with a built-in Bedrock sound": the Bedrock client plays this one
+      by itself, so no pack can change it.
+    - "does not exist": the audio file is missing from the pack.
+    - "already defines with other sounds": the pack changes two vanilla sounds that Geyser plays as the same
+      Bedrock sound, and only the first is kept.
+- A new sound with a namespace (`example:boom`) has not been tried in a Bedrock client yet. See
+  [Sounds](../content/sounds.md#trying-it).
 
 ## Bedrock players see an old version of the pack
 

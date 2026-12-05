@@ -23,7 +23,7 @@ With `geyser.install: true` and a known Geyser folder, every successful conversi
 | `items_mapping.json` | `custom_mappings/portal_items.json` |
 
 `custom_mappings/portal_items.json` is the only Geyser file Portal writes. When a conversion has no items
-(only fonts), it is deleted so Geyser does not map items that no longer exist. Other files in `packs/` and
+(only fonts or sounds), it is deleted so Geyser does not map items that no longer exist. Other files in `packs/` and
 `custom_mappings/` are left alone.
 
 !!! note "Renaming the pack"

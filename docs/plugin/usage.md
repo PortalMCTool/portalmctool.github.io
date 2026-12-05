@@ -64,7 +64,7 @@ The conversion runs on its own thread; the server keeps running. Only one runs a
    a warning).
 3. The vanilla assets of that version are read from `cache/`, or downloaded once from Mojang.
 4. The content config is read: `--config`, else the pack's `portal.json`, else none.
-5. Items and fonts are converted into `plugins/Portal/output/`, replacing the previous result.
+5. Items, fonts and sounds are converted into `plugins/Portal/output/`, replacing the previous result.
 6. The `.mcpack` is written and, when `geyser.install` is on, copied into Geyser's folders.
 7. The new font remap is applied to Bedrock players at once.
 
@@ -74,6 +74,7 @@ The report looks like this (an example pack, with `modelengine` in `items.exclud
 Converted 30 items (61 variants, 0 skipped), 212 left out by items.exclude of the content config in 8.4 s
 Minecraft 1.21.4 (pack_format 46 of pack.mcmeta); content config example
 Fonts: 12 glyphs on 1 pages, 19 characters replaced and 0 dropped for Bedrock players
+Sounds: 24 definitions, 31 audio files (2.3 MB)
 Messages: 0 errors, 35 warnings, all in plugins/Portal/output/diagnostics.txt
   [WARNING] ...: ...
   ... and 30 more
@@ -114,7 +115,7 @@ Content configs are read at each conversion, so editing a file in `content_confi
 ```text
 Portal 0.1.0-SNAPSHOT
 Conversion: idle
-Last conversion since start: 18 items, 148 variants, 4 glyphs
+Last conversion since start: 18 items, 148 variants, 4 glyphs, 24 sounds
 Font remap: 7 characters replaced, 0 dropped
 Text rewriting for Bedrock players: on
 ```

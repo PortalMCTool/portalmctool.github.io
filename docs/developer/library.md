@@ -80,7 +80,7 @@ handling as the plugin.
 
 ```text
 output/
-├── pack/                # the Bedrock resource pack
+├── pack/                # the Bedrock resource pack (sounds in pack/sounds/)
 ├── items_mapping.json   # Geyser mapping, format 2
 ├── font_remap.json      # only when glyphs were moved
 └── portal_pack.mcpack
@@ -96,7 +96,12 @@ output/
 | `iconSize` | `128` | 16 to 1024. |
 | `clean` | `false` | Delete the previous `pack/` and mapping first. |
 | `fonts` | `FontOptions.defaults()` | `FontOptions.disabled()` skips fonts; `withRemap`, `withScaling`, `withMaxSheet`. |
+| `sounds` | `SoundOptions.defaults()` | Converts the pack's `sounds.json` with the bundled Geyser sound table. `SoundOptions.disabled()` skips sounds. |
 | `uuids` | random | Supplier of manifest UUIDs; inject a fixed one in tests. |
+
+`ConversionResult` counts what was written: `items`, `variants` and the skipped ones, `files`, `fontPages`,
+`fontGlyphs`, `fontRemapped`, and `soundEvents` (sound definitions), `soundFiles` (audio files copied) and
+`soundBytes` (their size). `isEmpty()` is `true` only when there is no variant, glyph or sound.
 
 `PackOptions.withTargetFormat(n)` picks the overlays for a resource pack format. `PackFormats.versionOf(n)`
 gives the last Minecraft release of a format, `PackFormats.formatOf(version)` the format of a release, and

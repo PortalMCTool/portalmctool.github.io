@@ -36,6 +36,7 @@ nav = [
     "content/config.md",
     "content/items.md",
     "content/fonts.md",
+    "content/sounds.md",
     "content/icons.md",
   ] },
   "limitations.md",

@@ -27,8 +27,8 @@ you the result as a download. Nothing needs to be installed.
 | `minecraft_version` | empty | Minecraft version, for example `1.21.4`. Empty: the version of the pack's `pack_format`, else the latest release. |
 | `icon_size` | `128` | Inventory icon size, 16 to 1024. |
 
-These are the same as the [command line options](command-line.md#options). The font options are not
-available here. Namespaces to leave out go in `items.exclude` of the content config, not in a workflow input.
+These are the same as the [command line options](command-line.md#options). The font options and
+`--no-sounds` are not available here: fonts and [sounds](../content/sounds.md) are always converted. Namespaces to leave out go in `items.exclude` of the content config, not in a workflow input.
 
 ## Result
 

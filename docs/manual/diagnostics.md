@@ -56,6 +56,16 @@ Glyph lost texels / left out / did not fit
 :   See [Emoji and fonts](../content/fonts.md). Menu backgrounds and very large pictures in fonts are left out
     on purpose.
 
+"... is a vanilla sound that Geyser plays with a built-in Bedrock sound ..."
+:   The Bedrock client plays this vanilla sound by itself, so a pack cannot change it. See
+    [Sounds](../content/sounds.md#limitations).
+
+"... which Geyser also plays for N other vanilla sounds ..." (info)
+:   Replacing this Bedrock sound also changes those vanilla sounds on Bedrock.
+
+"... uses the sound '...', which is a vanilla file and not part of the pack" (info)
+:   Vanilla audio is not copied, so that entry of the sound is left out.
+
 ## Warnings worth acting on
 
 "... is not a vanilla item of ..."
@@ -79,3 +89,10 @@ Texture cannot be loaded
 
 Model parent loop, missing model
 :   The pack refers to models that do not exist or refer to themselves.
+
+"The sound file ... does not exist" / "cannot be read"
+:   A `sounds.json` names an audio file the pack does not have. Fix the name or add the `.ogg` file.
+
+"... already defines with other sounds; this one is skipped"
+:   The pack changes two vanilla sounds that Geyser plays as the same Bedrock sound, in different ways. Only
+    the first is kept. See [Sounds](../content/sounds.md#limitations).

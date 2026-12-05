@@ -6,8 +6,8 @@ icon: lucide/rocket
 # Portal
 
 Portal turns a **Minecraft Java Edition resource pack** into what **Bedrock players** need on a
-[Geyser](https://geysermc.org) server: a Bedrock resource pack, a Geyser item mapping, and the emoji and
-custom fonts of the pack.
+[Geyser](https://geysermc.org) server: a Bedrock resource pack, a Geyser item mapping, and the emoji, custom
+fonts and sounds of the pack.
 
 ```mermaid
 flowchart LR
@@ -26,8 +26,9 @@ flowchart LR
   animated textures and inventory icons drawn like a Java inventory slot.
 - **Emoji and fonts**: the bitmap glyphs of every font become Bedrock glyph sheets, and the plugin swaps the
   characters Bedrock players receive so they show the right picture.
+- **Sounds**: new sounds and changed vanilla sounds of the pack's `sounds.json`, with their audio files.
 
-Blocks, armor, GUI and sounds are not converted yet. See [Content](content/index.md) for the full list.
+Blocks, armor and GUI are not converted yet. See [Content](content/index.md) for the full list.
 
 [:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/Portal){ .md-button }
 [:lucide-download: Releases](https://github.com/PortalMCTool/Portal/releases){ .md-button }
@@ -58,7 +59,8 @@ Blocks, armor, GUI and sounds are not converted yet. See [Content](content/index
 
     ---
 
-    What is converted, how items, fonts and icons map from Java to Bedrock, and why they can look different.
+    What is converted, how items, fonts, sounds and icons map from Java to Bedrock, and why they can look
+    different.
 
     [:lucide-arrow-right: See what converts](content/index.md)
 

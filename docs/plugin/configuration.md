@@ -11,7 +11,7 @@ Portal is configured in three places:
 |---|---|---|
 | [`/portal convert`](usage.md#portal-convert) | The pack, the content config, the vanilla item and the Minecraft version of one conversion. | Every run |
 | [Content config](../content/config.md) (`portal.json`) | Namespaces to leave out and the vanilla item of each item. | Per pack |
-| `plugins/Portal/config.yml` (this page) | How the pack is built, Geyser, text rewriting, downloads. | Rarely |
+| `plugins/Portal/config.yml` (this page) | How the pack is built (icons, fonts, sounds), Geyser, text rewriting, downloads. | Rarely |
 
 Run `/portal reload` after editing `config.yml`. A value that cannot be used is replaced by its default and a
 warning is written to the console.
@@ -28,6 +28,7 @@ convert:
     remap: true
     scaling: pixel
     max-sheet: 1024
+  sounds: true
 
 geyser:
   install: true
@@ -54,6 +55,12 @@ download:
 :   On Bedrock, a custom item replaces a vanilla item. This one is used for every item that has none (items
     outside the `minecraft` namespace that the content config does not name) when `/portal convert` has no
     `--vanilla-item`. Blank means `paper`. See [Choosing the vanilla item](../content/config.md#choosing-the-vanilla-item).
+
+`sounds`
+:   Turn the pack's `sounds.json` into Bedrock sounds and copy the audio files into the pack. A new sound
+    plays on Bedrock under the name the server uses (`example:boom`); a changed vanilla sound replaces the
+    Bedrock sound Geyser plays for it. `false` leaves every sound out, which also makes the pack smaller.
+    See [Sounds](../content/sounds.md).
 
 ### `convert.fonts`
 

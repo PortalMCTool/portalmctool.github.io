@@ -31,6 +31,7 @@ result to Geyser yourself.
 | Items, models, textures, icons | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Glyphs that keep their character (`U+E200`–`U+F8FF` in the default font) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Moved glyphs (other fonts, other characters) | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } needs the plugin |
+| [Sounds](../content/sounds.md) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Install into Geyser | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } copy by hand |
 | Download the pack from a link | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | [Content config](../content/config.md) (`portal.json`) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |

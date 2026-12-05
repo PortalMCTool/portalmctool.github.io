@@ -54,6 +54,7 @@ paths are resolved from there. The arguments are those of the plugin's
 | `--no-remap` | | Convert only the glyphs that can stay at their own character. |
 | `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
+| `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
 
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
 are read for that format. A pack that declares no known format uses the latest release, with a warning.
@@ -69,6 +70,7 @@ output_test/convert/
 ├── items_mapping.json   # for Geyser's custom_mappings/
 ├── font_remap.json      # when fonts were moved (needs the plugin)
 ├── font_test.txt        # tellraw commands to see the moved glyphs in a Bedrock world
+├── sound_test.txt       # playsound commands to hear the converted sounds (when the pack has sounds)
 ├── diagnostics.txt      # every message
 └── pack/                # the unpacked Bedrock pack
 ```
@@ -83,6 +85,8 @@ found     30 item definitions, 2 vanilla items with overrides
 excluded  modelengine (212 definitions, 212 variants); items.exclude of portal.json changes this
 built     30 items
 converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5321 ms
+sounds    24 definitions, 31 audio files (2.3 MB), names from GeyserMC/mappings@6e7d6c5573
+try       output_test/convert/sound_test.txt
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)
 mapping   output_test/convert/items_mapping.json
 check     every geometry, texture, animation and render controller exists
@@ -92,5 +96,10 @@ messages  0 errors, 14 warnings, 3 infos, all in .../output_test/convert/diagnos
 
 It also lists the first 25 warnings, and the files whose path inside the pack is longer than 100 characters
 (those can fail on Windows Bedrock clients).
+
+The `sounds` line says which copy of Geyser's sound table named the sounds (see
+[Sounds](../content/sounds.md#how-a-sound-reaches-a-bedrock-player)). `sound_test.txt` has, for each sound
+(up to 100), a `/playsound` command to run in a Bedrock world with the pack and one to run on a server with
+Geyser. See [Trying it](../content/sounds.md#trying-it).
 
 The exit code is `1` when the pack, the content config or an option cannot be used, or the check fails.

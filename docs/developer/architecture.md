@@ -11,7 +11,7 @@ icon: lucide/blocks
 |---|---|---|
 | `types` | `pack-converter-types` | Data records: Java models and overrides, the 1.21.4+ item definition tree, Geyser predicates, `pack.mcmeta` and texture `.mcmeta`, and a configured Gson (`PortalGson`). |
 | `icon-render` | `pack-converter-icon-render` | A software renderer that draws a model as a Java inventory slot would (`IconRenderer`). No window, deterministic, thread-safe. |
-| `core` | `pack-converter-core` | The converter: reading packs, vanilla assets, models and textures, building items, writing the Bedrock pack, fonts, `.mcpack`. |
+| `core` | `pack-converter-core` | The converter: reading packs, vanilla assets, models and textures, building items, writing the Bedrock pack, fonts, sounds, `.mcpack`. |
 | `plugin-paper` | not published | The Paper plugin `Portal`: config, `/portal`, Geyser install, text rewriting with PacketEvents. Ships as `Portal-<version>.jar`. |
 
 ```mermaid
@@ -39,6 +39,7 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 | `.model` | `ModelResolver` follows parents; `ModelLoader` loads textures. |
 | `.texture` | `TextureLoader`, atlases, layer composition, animation. |
 | `.font` | `FontConverter`: glyph sheets and `FontRemap`. |
+| `.sound` | `SoundConverter`: `sounds.json` to Bedrock sound definitions and audio files (`SoundPack`); `SoundTable` is the bundled copy of Geyser's sound table (`geyser_sounds.json`). |
 | `.write` | `BedrockConverter` writes the pack and mapping; `McpackWriter` zips it. |
 
 ## Principles
