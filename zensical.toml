@@ -50,6 +50,8 @@ extra_css = ["assets/extra.css"]
 
 [project.theme]
 language = "en"
+logo = "assets/images/logo.png"
+favicon = "assets/images/logo.png"
 features = [
   "content.action.edit",
   "content.code.annotate",
@@ -67,7 +69,6 @@ features = [
 ]
 
 [project.theme.icon]
-logo = "lucide/door-open"
 repo = "fontawesome/brands/github"
 
 [[project.extra.social]]
