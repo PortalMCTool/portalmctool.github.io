@@ -7,7 +7,7 @@ icon: lucide/plug
 
 The Paper plugin **Portal** does the whole job on your server:
 
-1. It fetches your Java resource pack (a file, a folder or an https link).
+1. It fetches the Java resource pack you name (a file, a folder or an https link).
 2. It converts it in the background when you run `/portal convert`, so the server keeps running.
 3. It copies the Bedrock pack and the item mapping into Geyser's folders.
 4. It rewrites chat, titles, scoreboards, item names and other text sent to Bedrock players, so the
@@ -18,23 +18,30 @@ Follow the pages in order the first time:
 | | Page | |
 |---|---|---|
 | :lucide-download: | [Installation](installation.md) | What you need and where the jars go. |
-| :lucide-terminal: | [Usage](usage.md) | `/portal convert`, `reload` and `status`. |
-| :lucide-settings: | [Configuration](configuration.md) | Every setting in `config.yml`. |
+| :lucide-terminal: | [Usage](usage.md) | `/portal convert <pack>`, `reload` and `status`. |
+| :lucide-settings: | [Configuration](configuration.md) | The settings in `config.yml`. |
+| :lucide-file-cog: | [Content config](../content/config.md) | `portal.json`: namespaces to leave out, vanilla items. |
 | :lucide-link: | [Geyser](geyser.md) | What is copied where, and how Geyser picks it up. |
 | :lucide-life-buoy: | [Troubleshooting](troubleshooting.md) | When something does not work. |
 
 ## Quick start
 
-1. Put `Portal-<version>.jar` (from the [releases](https://github.com/PortalMCTool/converter/releases)) and
+1. Put `Portal-<version>.jar` (from the [releases](https://github.com/PortalMCTool/Portal/releases)) and
    the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or Floodgate, and start the server once.
-2. Copy your pack to `plugins/Portal/pack.zip` and set it in `plugins/Portal/config.yml`:
+2. Copy your pack to `plugins/Portal/pack.zip`.
+3. If the pack has ModelEngine models, or items outside the `minecraft` namespace, put a content config in
+   `plugins/Portal/content_configs/server.json`:
 
-    ```yaml
-    pack:
-      source: "pack.zip"
+    ```json
+    {
+      "format_version": 1,
+      "exclude": ["modelengine"],
+      "items": { "example:ruby": { "vanilla_item": "diamond" } }
+    }
     ```
 
-3. Run `/portal reload`, then `/portal convert`, and wait for the report in chat.
-4. Run `/geyser reload` (or restart) so Geyser loads the new pack and mapping.
+4. Run `/portal convert pack.zip --config server` (or just `/portal convert pack.zip`) and wait for the report
+   in chat.
+5. Run `/geyser reload` (or restart) so Geyser loads the new pack and mapping.
 
 Can't install a plugin? See [Manual convert](../manual/index.md) for what you lose.

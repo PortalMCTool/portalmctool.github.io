@@ -21,7 +21,8 @@ result to Geyser yourself.
     - **No automatic re-conversion** when the pack changes.
     - **Hooks for item plugins** (ItemsAdder, Nexo, Oraxen...) are planned for the plugin and will not be
       available here. Today the pack is read as a plain resource pack in both cases: give items outside the
-      `minecraft` namespace a vanilla item with `--vanilla` or `--map`.
+      `minecraft` namespace a vanilla item in a [content config](../content/config.md) or with
+      `--vanilla-item`.
 
 ## Plugin or manual
 
@@ -31,7 +32,8 @@ result to Geyser yourself.
 | Glyphs that keep their character (`U+E200`–`U+F8FF` in the default font) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Moved glyphs (other fonts, other characters) | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } needs the plugin |
 | Install into Geyser | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } copy by hand |
-| Download the pack from a link | :lucide-circle-check:{ .ok } | GitHub Actions only |
+| Download the pack from a link | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
+| [Content config](../content/config.md) (`portal.json`) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Item plugin hooks (ItemsAdder, Nexo...) | :lucide-clock:{ .partial } planned | :lucide-circle-x:{ .no } |
 | Needs | A Paper server | JDK 25, or a GitHub account |
 
@@ -39,8 +41,8 @@ result to Geyser yourself.
 
 | | [:lucide-square-terminal: Command line](command-line.md) | [:simple-githubactions: GitHub Actions](github-actions.md) |
 |---|---|---|
-| Needs | JDK 25 and a checkout of the [converter](https://github.com/PortalMCTool/converter) | A GitHub account and a [fork of the converter](https://github.com/PortalMCTool/converter/fork) |
-| Input | A zip or folder on your machine | A direct link to a zip |
+| Needs | JDK 25 and a checkout of the [converter](https://github.com/PortalMCTool/Portal) | A GitHub account and a [fork of the converter](https://github.com/PortalMCTool/Portal/fork) |
+| Input | A zip, a folder or a link | A direct link to a zip (and to a content config) |
 | Output | `output_test/convert/` | The artifact `bedrock-pack` of the run |
 | Extra checks | Checks that every file the pack refers to exists | Same |
 

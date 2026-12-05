@@ -30,11 +30,12 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 | Package | Role |
 |---|---|
 | `dev.portal.core` | `Diagnostics`: every problem is recorded here instead of thrown. |
-| `.pack` | `JavaPack` opens a zip or folder and merges overlays; `PackFormats` maps formats to versions. |
+| `.pack` | `JavaPack` opens a zip or folder and merges overlays; `PackFormats` maps formats and versions both ways; `PackVersion` picks the version and format of a conversion (`pack_format`, or an override); `PackFetcher` downloads a pack from an https link. |
+| `.config` | `ContentConfig` reads a `portal.json` (exclude, vanilla items); `ContentConfigException` when a file cannot be used. |
 | `.vanilla` | `MojangAssets` downloads, verifies and caches the client jar's assets; `VanillaAssets`. |
 | `.assets` | `Assets`: pack first, vanilla second. |
 | `.scan` | `PackScanner` finds definitions and legacy overrides, `ScanResult`. |
-| `.build` | `ItemBuilder` turns sources into `ItemData` (`DefinitionFlattener`, `LegacyFlattener`); `NamespaceFilter`. |
+| `.build` | `ItemBuilder` turns sources into `ItemData` (`DefinitionFlattener`, `LegacyFlattener`); `NamespaceFilter`; `VanillaItems` gives each item its vanilla item. |
 | `.model` | `ModelResolver` follows parents; `ModelLoader` loads textures. |
 | `.texture` | `TextureLoader`, atlases, layer composition, animation. |
 | `.font` | `FontConverter`: glyph sheets and `FontRemap`. |
@@ -57,13 +58,15 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 
 ```text
 dev.portal.plugin            PortalPlugin, PortalConfig (checked config.yml)
-dev.portal.plugin.convert    PackFetcher, ConvertService, ConvertReport, GeyserInstaller, ServerFormats
+dev.portal.plugin.convert    ConvertRequest, ConvertService, ConvertReport, GeyserInstaller
 dev.portal.plugin.font       FontRemapTable, ComponentRewriter
 dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, BedrockDetector
-dev.portal.plugin.command    PortalCommand
+dev.portal.plugin.command    PortalCommand, ConvertArguments
 ```
 
-`convert` has no Bukkit types, so it is tested without a server. The packet listener checks the packet
+`/portal convert` is read by `ConvertArguments` into a `ConvertRequest` (pack, config name, vanilla item,
+version), which `ConvertService` runs on its own thread. `convert` and `ConvertArguments` have no Bukkit
+types, so they are tested without a server. The packet listener checks the packet
 type and whether the player is on Bedrock (Floodgate, then Geyser, through reflection) before decoding
 anything, so Java players cost one lookup per handled packet. The font table is a 65,536-bit set per font;
 text with no listed character is returned as the same instance.

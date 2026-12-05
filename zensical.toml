@@ -33,6 +33,7 @@ nav = [
   ] },
   { "Content" = [
     "content/index.md",
+    "content/config.md",
     "content/items.md",
     "content/fonts.md",
     "content/icons.md",

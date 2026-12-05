@@ -21,8 +21,8 @@ Each line is:
 :   Something was skipped or approximated. The result may be incomplete.
 
 `ERROR`
-:   A requested piece of work could not be done, for example a vanilla item in `convert.map` that does not
-    exist.
+:   A requested piece of work could not be done, for example a `vanilla_item` in the content config that does
+    not exist.
 
 The location is usually a file in the pack or an item id, so search for the item you are missing.
 
@@ -58,9 +58,21 @@ Glyph lost texels / left out / did not fit
 
 ## Warnings worth acting on
 
-No vanilla item
-:   An item outside the `minecraft` namespace was skipped. Set `convert.vanilla-item` / `--vanilla`, or map
-    it with `convert.map` / `--map`.
+"... is not a vanilla item of ..."
+:   The vanilla item named for an item (content config, `--vanilla-item` or `convert.vanilla-item`) does not
+    exist in the Minecraft version used, so the item is skipped. Fix the name in the
+    [content config](../content/config.md).
+
+"items.... matches no item of the pack"
+:   An entry in the content config has an id that is not an item of the pack: use the file under
+    `assets/<namespace>/items/`, for example `example:gems/ruby`.
+
+Unknown keys or values in the content config
+:   Typos in `portal.json` are reported and skipped. See [Mistakes it reports](../content/config.md#mistakes-it-reports).
+
+"The pack declares no pack format that is known"
+:   `pack.mcmeta` has no `pack_format` Portal knows, so the latest release is used. Pass `--version` if that is
+    not right.
 
 Texture cannot be loaded
 :   A texture is missing or not a valid PNG; the placeholder is used. Fix the pack.

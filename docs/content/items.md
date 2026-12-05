@@ -31,15 +31,20 @@ Before 1.21.4: `custom_model_data` overrides
     one Geyser item. A pack may have both: if `assets/minecraft/items/<item>.json` exists, the overrides of
     that item are ignored, as in the game.
 
-`pack.mcmeta` overlays are applied first, for the format of your server (or `--format`).
+`pack.mcmeta` overlays are applied first. The Minecraft version, and the format the overlays are read for,
+come from the `pack_format` in `pack.mcmeta` (the last release that used it); `--version` chooses another
+one. The server's own version does not matter.
 
 ## Choosing the vanilla item
 
 - Overrides already belong to a vanilla item (the model file they are in).
 - Definitions in the `minecraft` namespace for a vanilla item (`assets/minecraft/items/diamond_sword.json`)
   use that item.
-- Any other definition (`assets/example/items/ruby.json`) has no vanilla item. It uses `convert.vanilla-item`
-  (default `paper`) or its entry in `convert.map`, and is skipped otherwise.
+- Any other definition (`assets/example/items/ruby.json`) has no vanilla item. It uses its entry in the
+  [content config](config.md), else `--vanilla-item`, else `convert.vanilla-item`, else `paper`.
+
+An entry in the content config wins over all of these, so it can also move a vanilla item's custom models
+onto another item. The full order is in [Choosing the vanilla item](config.md#choosing-the-vanilla-item).
 
 Pick the vanilla item the server really gives players for that custom item (check your item plugin's
 configuration): Geyser can only swap in the custom item when the player holds that vanilla item.
@@ -81,8 +86,8 @@ Server packs often contain items nobody holds. ModelEngine puts every bone of it
 `assets/modelengine/items/` and as a `custom_model_data` of `leather_horse_armor`. On one sample pack that
 was 427 of 447 items.
 
-`convert.exclude` (or `--exclude`) removes a namespace in both places: definitions with that namespace and
-variants whose model is in it. By default `modelengine` is excluded; on that sample it took the output from
-1002 variants and 4.1 MB down to 148 variants and 1.1 MB.
+The `exclude` of a [content config](config.md) removes a namespace in both places: definitions with that
+namespace and variants whose model is in it. On that sample, `"exclude": ["modelengine"]` took the output
+from 1002 variants and 4.1 MB down to 148 variants and 1.1 MB.
 
-Use `[]` (plugin) or `--exclude none` (command line) to keep everything.
+Nothing is excluded unless a content config says so.

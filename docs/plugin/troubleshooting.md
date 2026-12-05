@@ -15,8 +15,8 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
 
 ## The conversion fails
 
-"No pack is set"
-:   `pack.source` is empty. Set it and run `/portal reload`.
+"Say which pack to convert", "Unknown option", "More than one pack was given"
+:   The command itself is wrong; see [When the command is refused](usage.md#when-the-command-is-refused).
 
 "The pack '...' does not exist"
 :   The path is relative to `plugins/Portal/`, not to the server folder.
@@ -34,21 +34,39 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
 "The pack cannot be read"
 :   `pack.mcmeta` is missing or invalid. It must be at the root of the zip, not inside a folder in it.
 
+"The content config cannot be used" / "There is no content config '...'"
+:   The file named by `--config` must be `plugins/Portal/content_configs/<name>.json` and be a JSON object.
+    Names may use letters, digits, `_`, `-` and `.`, and cannot contain `..`. See
+    [Content config](../content/config.md). A `portal.json` inside the pack that is not valid JSON stops
+    the conversion the same way; name another config with `--config` to replace it.
+
+"... is not a Minecraft version"
+:   `--version` takes a release number such as `1.21.4`. Tab completion lists the known ones.
+
+"... (--vanilla-item) is not a vanilla item of ..." / "(convert.vanilla-item) ..."
+:   The vanilla item does not exist in the Minecraft version used. Check its name (`diamond_sword`, not
+    `Diamond Sword`) and that it exists in that version.
+
 Downloading vanilla assets fails
-:   The server needs internet access to Mojang once per Minecraft version. You can also set
-    `pack.minecraft-version` to a version that is already in `plugins/Portal/cache/`.
+:   The server needs internet access to Mojang once per Minecraft version. You can also pass
+    `--version` with a version that is already in `plugins/Portal/cache/`.
+
+The wrong Minecraft version or overlays are used
+:   The version comes from the `pack_format` in the pack's `pack.mcmeta`, which some packs set wrong. The
+    second line of the report says which version was used and why; pass `--version` to choose it.
 
 "Nothing could be converted"
-:   The pack has no item or font that can be mapped. Check the messages: items outside the `minecraft`
-    namespace need `convert.vanilla-item` or `convert.map`, and `convert.exclude` may leave out the items you
-    wanted.
+:   The pack has no item or font that can be mapped. Check the messages: an item outside the `minecraft`
+    namespace whose vanilla item in the content config is wrong is skipped, and the `exclude` of the content
+    config may leave out the items you wanted.
 
 ## Items are missing on Bedrock
 
 1. Did Geyser reload? Run `/geyser reload` or restart.
 2. Is the item in `diagnostics.txt`? Search for its id. Common reasons:
-    - "no vanilla item": set `convert.vanilla-item` or add the item to `convert.map`.
-    - It is in an excluded namespace (`convert.exclude`).
+    - "is not a vanilla item": fix `vanilla_item` of that item in the content config, or `--vanilla-item`.
+    - It is in a namespace the content config excludes.
+    - An `items` entry "matches no item of the pack": the id is not the file under `assets/<namespace>/items/`.
     - Its model uses something Bedrock or Geyser cannot express (see [Reading the diagnostics](../manual/diagnostics.md)).
 3. Is `custom_mappings/portal_items.json` in Geyser's folder? If `geyser.install` is off, copy it yourself.
 

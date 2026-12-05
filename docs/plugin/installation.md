@@ -23,11 +23,13 @@ Portal must run on the server where Geyser-Spigot or Floodgate knows the players
 not run on a proxy such as Velocity or BungeeCord.
 
 The first conversion downloads the vanilla Minecraft client jar from Mojang to read vanilla models and
-textures, so the server needs internet access once per Minecraft version (it is cached afterwards).
+textures, so the server needs internet access once per Minecraft version (it is cached afterwards). The
+version follows the pack's `pack_format`, not the server's, so the server may run any Paper 1.21.x (with or
+without ViaVersion).
 
 ## Get the jar
 
-Download `Portal-<version>.jar` from the [releases of the converter repository](https://github.com/PortalMCTool/converter/releases).
+Download `Portal-<version>.jar` from the [releases of the converter repository](https://github.com/PortalMCTool/Portal/releases).
 
 The build also produces `pack-converter-plugin-paper-<version>.jar`: that one is **not** the plugin, do not
 put it in `plugins/`.
@@ -42,15 +44,16 @@ To build it yourself, see [Building and testing](../developer/building.md):
 ## Install
 
 1. Put `Portal-<version>.jar` and the PacketEvents jar in `plugins/`.
-2. Start the server. Portal creates `plugins/Portal/config.yml`.
-3. Set `pack.source` (see [Configuration](configuration.md)), then run `/portal reload` and
-   `/portal convert`.
+2. Start the server. Portal creates `plugins/Portal/config.yml` and the empty folder
+   `plugins/Portal/content_configs/`.
+3. Run `/portal convert <pack>` with a link or a path (see [Usage](usage.md)).
 
 ## Files Portal creates
 
 ```text
 plugins/Portal/
 ├── config.yml
+├── content_configs/        # your content configs: <name>.json, used with --config <name>
 ├── output/                 # the result of the last conversion
 │   ├── <pack name>.mcpack  # the Bedrock resource pack
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
@@ -58,7 +61,7 @@ plugins/Portal/
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack
 ├── cache/                  # vanilla assets, one <version>.zip per Minecraft version
-└── download/pack.zip       # the pack, when pack.source is a link
+└── download/pack.zip       # the last pack downloaded from a link
 ```
 
 The `.mcpack` is named after `convert.name` in lower case, with `_` for spaces and other characters:

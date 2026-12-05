@@ -27,8 +27,9 @@ Portal is early software. This page lists what is not done, and what is done but
 These are intended but not started; there is no date.
 
 - **Hooks for item plugins** (ItemsAdder, Nexo, Oraxen...) in the plugin: read which vanilla item each custom
-  item is given as, instead of setting `convert.vanilla-item` / `convert.map` by hand. Today every pack is read
-  as a plain resource pack. A [manual conversion](manual/index.md) will not have these hooks.
+  item is given as, and which namespaces hold no real items, instead of writing a
+  [content config](content/config.md) by hand. Today every pack is read as a plain resource pack. A
+  [manual conversion](manual/index.md) will not have these hooks.
 
 ## Not converted
 
@@ -56,7 +57,10 @@ These are intended but not started; there is no date.
 - Text typed by Bedrock players is not mapped back.
 - Folia is not supported. Proxies (Velocity, BungeeCord) are not supported: the plugin runs on the Paper
   server that has Geyser-Spigot or Floodgate.
-- Geyser is not reloaded automatically after a conversion.
+- Geyser is not reloaded automatically after a conversion, and nothing converts on its own: run
+  `/portal convert` when the pack changes.
+- The Minecraft version comes from the pack's `pack_format`. A pack that declares the wrong format is
+  converted for the wrong version unless you pass `--version`.
 
 ## Paths on Windows
 

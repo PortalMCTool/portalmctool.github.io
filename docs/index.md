@@ -29,8 +29,8 @@ flowchart LR
 
 Blocks, armor, GUI and sounds are not converted yet. See [Content](content/index.md) for the full list.
 
-[:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/converter){ .md-button }
-[:lucide-download: Releases](https://github.com/PortalMCTool/converter/releases){ .md-button }
+[:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/Portal){ .md-button }
+[:lucide-download: Releases](https://github.com/PortalMCTool/Portal/releases){ .md-button }
 
 ## Choose your way
 
@@ -76,9 +76,9 @@ Blocks, armor, GUI and sounds are not converted yet. See [Content](content/index
 
 1. Put `Portal-<version>.jar` and the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or
    Floodgate, and start the server once.
-2. Copy your pack to `plugins/Portal/pack.zip` and set `pack.source: "pack.zip"` in
-   `plugins/Portal/config.yml`.
-3. Run `/portal reload`, then `/portal convert`.
+2. Copy your pack to `plugins/Portal/pack.zip`, or use a direct link to it.
+3. Run `/portal convert pack.zip`. Add `--config <name>` to use a [content config](content/config.md), for
+   example to leave out ModelEngine models.
 4. Run `/geyser reload` so Geyser loads the new pack.
 
 !!! warning "Early software"

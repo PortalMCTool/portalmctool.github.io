@@ -5,7 +5,7 @@ icon: lucide/square-terminal
 
 # Command line
 
-The [converter repository](https://github.com/PortalMCTool/converter) has a Gradle task, `convertPack`, that converts a pack the way the plugin does and
+The [converter repository](https://github.com/PortalMCTool/Portal) has a Gradle task, `convertPack`, that converts a pack the way the plugin does and
 then checks the result.
 
 ## Requirements
@@ -17,43 +17,49 @@ then checks the result.
 
 ## Run it
 
-Clone it first (`git clone https://github.com/PortalMCTool/converter.git`), then run from its root. Relative paths are resolved from there.
+Clone it first (`git clone https://github.com/PortalMCTool/Portal.git`), then run from its root. Relative
+paths are resolved from there. The arguments are those of the plugin's
+[`/portal convert`](../plugin/usage.md#portal-convert), plus a few for the output.
 
 === "Windows (PowerShell)"
 
     ```powershell
-    .\gradlew.bat :core:convertPack --args="--pack my_pack.zip"
-    .\gradlew.bat :core:convertPack --args="--pack my_pack.zip --vanilla paper --name MyPack --format 84"
+    .\gradlew.bat :core:convertPack --args="my_pack.zip"
+    .\gradlew.bat :core:convertPack --args="my_pack.zip --config itemsadder --vanilla-item stick --name MyPack"
+    .\gradlew.bat :core:convertPack --args="https://www.dropbox.com/s/abc123/pack.zip?dl=0 --version 1.21.4"
     ```
 
 === "Linux / macOS"
 
     ```bash
-    ./gradlew :core:convertPack --args="--pack my_pack.zip"
-    ./gradlew :core:convertPack --args="--pack my_pack.zip --vanilla paper --name MyPack --format 84"
+    ./gradlew :core:convertPack --args="my_pack.zip"
+    ./gradlew :core:convertPack --args="my_pack.zip --config itemsadder --vanilla-item stick --name MyPack"
+    ./gradlew :core:convertPack --args="https://www.dropbox.com/s/abc123/pack.zip?dl=0 --version 1.21.4"
     ```
 
 ## Options
 
 | Option | Default | What it does |
 |---|---|---|
-| `--pack <zip\|folder>` | required | The Java resource pack. |
+| `<pack>` | required | A zip, a folder or an `https://` link (Dropbox and Google Drive share links work; it is saved in `<out>/download/`). `--pack <pack>` also works. |
+| `--config <name\|path>` | the pack's `portal.json` | The [content config](../content/config.md): `content_configs/<name>.json` in the repository root, or a file path. Replaces the pack's `portal.json`; without either nothing is excluded or mapped. |
+| `--vanilla-item <item>` | `paper` | Vanilla item of every item that has none. `--vanilla` is the old name. |
+| `--version <v>` | from `pack_format` | Minecraft version, for example `1.21.4`: vanilla assets and overlays. |
+| `--format <n>` | from `pack_format` | Resource pack format to read the overlays for; also picks the version. `--version` wins over it. |
 | `--out <dir>` | `output_test/convert` | Where the result goes. The previous pack and mapping there are replaced. |
 | `--cache <dir>` | `build/vanilla-cache` | Where vanilla assets are kept. |
-| `--format <n>` | newest known | Resource pack format to read the pack's overlays for. Also picks the vanilla version. |
-| `--version <v>` | version of `--format`, else latest release | Vanilla Minecraft version, for example `1.21.11`. |
 | `--name <name>` | `Portal Pack` | Pack name. The archive is its lower-case form with `_` for spaces. |
 | `--size <px>` | `128` | Inventory icon size for 3D items, 16 to 1024. |
-| `--vanilla <item>` | none | Vanilla item for every item outside the `minecraft` namespace. |
-| `--map <id>=<item>` | none | Vanilla item for one item, for example `example:ruby=diamond`. Repeatable. Wins over `--vanilla`. |
-| `--exclude <ns,ns>` | `modelengine` | Namespaces to leave out. Replaces the default; `none` keeps everything. Repeatable. |
 | `--no-fonts` | | Do not convert fonts. |
 | `--no-remap` | | Convert only the glyphs that can stay at their own character. |
-| `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Emoji and fonts](../content/fonts.md#sharp-textures). |
+| `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
 
-Items outside the `minecraft` namespace are skipped unless `--vanilla` or `--map` gives them a vanilla item.
+By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
+are read for that format. A pack that declares no known format uses the latest release, with a warning.
 
+The options `--map` and `--exclude` of earlier versions are gone: put them in a content config
+(`items.<id>.vanilla_item` and `exclude`).
 ## Output
 
 ```text
@@ -70,8 +76,10 @@ The console shows a summary (the numbers depend on the pack):
 
 ```text
 pack      my_pack.zip (reading overlays for format 75)
-vanilla   1.21.11
+vanilla   1.21.11 [1.21.11 (pack_format 75 of pack.mcmeta)]
+config    portal.json of the pack; excludes modelengine
 found     30 item definitions, 2 vanilla items with overrides
+excluded  modelengine (427 definitions, 427 variants); the exclude of portal.json changes this
 built     30 items
 converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5321 ms
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)
@@ -84,4 +92,4 @@ messages  0 errors, 14 warnings, 3 infos, all in .../output_test/convert/diagnos
 It also lists the first 25 warnings, and the files whose path inside the pack is longer than 100 characters
 (those can fail on Windows Bedrock clients).
 
-The exit code is `1` when the pack cannot be read or the check fails.
+The exit code is `1` when the pack, the content config or an option cannot be used, or the check fails.
