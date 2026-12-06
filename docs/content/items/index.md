@@ -12,7 +12,7 @@ Bedrock has no Java-style item models. With Geyser, a custom item is:
 - a **Bedrock item** that stands in for a **vanilla Java item** (for example `minecraft:paper`), chosen when
   the Java item matches some conditions (its `custom_model_data`, its damage, whether it is being used...);
 - an **attachable**: the 3D model shown in the hand, with its textures and animations;
-- an **icon** for the inventory.
+- an **icon** for the inventory (see [Inventory icons](icons.md)).
 
 The conditions and the vanilla item are in the Geyser item mapping (`items_mapping.json`, format 2). The
 models, textures and icons are in the Bedrock pack.
@@ -41,10 +41,10 @@ one. The server's own version does not matter.
 - Definitions in the `minecraft` namespace for a vanilla item (`assets/minecraft/items/diamond_sword.json`)
   use that item.
 - Any other definition (`assets/example/items/ruby.json`) has no vanilla item. It uses its entry in the
-  [content config](config.md), else `--vanilla-item`, else `convert.vanilla-item`, else `paper`.
+  [content config](../config.md), else `--vanilla-item`, else `convert.vanilla-item`, else `paper`.
 
 An entry in the content config wins over all of these, so it can also move a vanilla item's custom models
-onto another item. The full order is in [Choosing the vanilla item](config.md#choosing-the-vanilla-item).
+onto another item. The full order is in [Choosing the vanilla item](../config.md#choosing-the-vanilla-item).
 
 Pick the vanilla item the server really gives players for that custom item (check your item plugin's
 configuration): Geyser can only swap in the custom item when the player holds that vanilla item.
@@ -57,6 +57,9 @@ configuration): Geyser can only swap in the custom item when the player holds th
 - Hand and head positions from the model's `display` settings.
 - Using states: the "using" model of an item (eating, drawing a bow, blocking with a shield) and the stages
   of `use_duration` (a bow's pull). Crossbows also get their arrow and rocket charged models.
+- Player animations: custom bows, crossbows and shields move the player's arms like the vanilla ones
+  (drawing, charging, blocking). See
+  [`convert.player-animations`](../../plugin/configuration.md#convert).
 - Conditions Geyser can test:
 
     | Kind | Properties |
@@ -86,7 +89,7 @@ Server packs often contain items nobody holds. ModelEngine puts every bone of it
 `assets/modelengine/items/` and as a `custom_model_data` of `leather_horse_armor`. Its internal player-model
 parts sit in `_iainternal` in the same way.
 
-`items.exclude` of a [content config](config.md) removes a namespace in both places: the definitions with
+`items.exclude` of a [content config](../config.md) removes a namespace in both places: the definitions with
 that namespace, and the variants of other items whose model is in it. Those items then neither become items
 of the Bedrock pack nor stay in the Geyser mapping.
 

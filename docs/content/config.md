@@ -64,7 +64,7 @@ Both `items.exclude` and `items.map` are optional.
 :   A list of namespaces to leave out. A namespace is left out in two places: the item definitions under
     `assets/<namespace>/items/`, and the variants of any other item whose model is in that namespace
     (ItemsAdder lists every ModelEngine bone a second time as a `custom_model_data` of
-    `leather_horse_armor`). See [Items](items.md#namespaces-left-out). `minecraft` also leaves out the
+    `leather_horse_armor`). See [Items](items/index.md#namespaces-left-out). `minecraft` also leaves out the
     `custom_model_data` overrides of older packs.
 
 `items.map`

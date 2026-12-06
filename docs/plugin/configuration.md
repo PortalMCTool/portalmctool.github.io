@@ -11,7 +11,7 @@ Portal is configured in three places:
 |---|---|---|
 | [`/portal convert`](usage.md#portal-convert) | The pack, the content config, the vanilla item and the Minecraft version of one conversion. | Every run |
 | [Content config](../content/config.md) (`portal.json`) | Namespaces to leave out and the vanilla item of each item. | Per pack |
-| `plugins/Portal/config.yml` (this page) | How the pack is built (icons, fonts, sounds), Geyser, text rewriting, downloads. | Rarely |
+| `plugins/Portal/config.yml` (this page) | How the pack is built (icons, fonts, sounds, player animations), Geyser, text rewriting, downloads. | Rarely |
 
 Run `/portal reload` after editing `config.yml`. A value that cannot be used is replaced by its default and a
 warning is written to the console.
@@ -31,6 +31,7 @@ convert:
     scaling: pixel
     max-sheet: 1024
   sounds: true
+  player-animations: true
 
 geyser:
   install: true
@@ -63,6 +64,13 @@ download:
     plays on Bedrock under the name the server uses (`myserver:boom`); a changed vanilla sound replaces the
     Bedrock sound Geyser plays for it. `false` leaves every sound out, which also makes the pack smaller.
     See [Sounds](../content/sounds.md).
+
+`player-animations`
+:   Make custom bows, crossbows and shields move the player's arms like the vanilla ones (drawing, charging,
+    blocking). Bedrock picks these animations by the item's name, so the pack replaces the player's
+    animation controllers, and with a crossbow also the player entity (`minecraft:player`). These files are
+    only added when the pack has such an item. Turn it off when another pack on the server replaces the same
+    files.
 
 ### `convert.fonts`
 

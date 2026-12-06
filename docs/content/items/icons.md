@@ -26,7 +26,7 @@ with more pixels.
 ## Preview
 
 <figure markdown>
-  ![Inventory icons of 34 vanilla models drawn by Portal's renderer at 128 pixels, on a checkerboard background](../assets/images/icon-sheet.png)
+  ![Inventory icons of 34 vanilla models drawn by Portal's renderer at 128 pixels, on a checkerboard background](../../assets/images/icon-sheet.png)
   <figcaption>Vanilla models drawn by the icon renderer at 128 pixels (the checkerboard is transparency).
   Blocks such as the cauldron, hopper, brewing stand and cake have no `display.gui` because the game never
   shows them as an item model, so they are drawn straight and clipped, as the game would draw them. The grass
@@ -34,7 +34,7 @@ with more pixels.
 </figure>
 
 To draw this sheet yourself, or the models of your own pack, run `:core:renderIcon` in the Portal
-repository (see [Building and testing](../developer/building.md#tasks)).
+repository (see [Building and testing](../../developer/building.md#tasks)).
 
 ## When the icon falls back
 

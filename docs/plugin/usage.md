@@ -76,6 +76,7 @@ Converted 30 items (61 variants, 0 skipped), 212 left out by items.exclude of th
 Minecraft 1.21.4 (pack_format 46 of pack.mcmeta); content config example
 Fonts: 12 glyphs on 1 pages, 19 characters replaced and 0 dropped for Bedrock players
 Sounds: 24 definitions, 31 audio files (2.3 MB)
+Player animations: the pack replaces the player's animation controllers for the bow, crossbow and shield (convert.player-animations)
 Messages: 0 errors, 35 warnings, all in plugins/Portal/output/diagnostics.txt
   [WARNING] ...: ...
   ... and 30 more

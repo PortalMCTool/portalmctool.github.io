@@ -34,10 +34,12 @@ nav = [
   { "Content" = [
     "content/index.md",
     "content/config.md",
-    "content/items.md",
+    { "Items" = [
+      "content/items/index.md",
+      "content/items/icons.md",
+    ] },
     "content/fonts.md",
     "content/sounds.md",
-    "content/icons.md",
   ] },
   "limitations.md",
   { "Developer" = [

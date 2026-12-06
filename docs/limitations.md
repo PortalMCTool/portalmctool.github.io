@@ -48,7 +48,7 @@ These are intended but not started; there is no date.
 ## Behaves differently from Java
 
 - `custom_model_data` is matched exactly on Bedrock, Java matches the last value reached. See
-  [Items](content/items.md#differences-from-java-to-know-about).
+  [Items](content/items/index.md#differences-from-java-to-know-about).
 - Overrides that use only `damage` are skipped.
 - Glyphs sit 1 pixel to the right; whole lines cannot be shifted up or down; texture detail finer than a
   screen pixel is lost with `pixel` scaling. See [Fonts & Emoji](content/fonts.md).
