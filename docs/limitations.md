@@ -24,19 +24,19 @@ Portal is early software. This page lists what is not done, and what is done but
     - Converted sounds have not been played in a client yet. It is not known whether Bedrock plays a new
       sound whose name has a namespace (`myserver:boom`). See [Sounds](content/sounds.md#limitations).
 
-## Planned
+## Providers
 
-These are intended but not started; there is no date.
-
-- **Hooks for item plugins** (ItemsAdder, Nexo, Oraxen...) in the plugin: read which vanilla item each custom
-  item is given as, and which namespaces hold no real items, instead of writing a
-  [content config](content/config.md) by hand. Today every pack is read as a plain resource pack. A
-  [manual conversion](manual/index.md) will not have these hooks.
+The plugin reads **ItemsAdder** and **Nexo**: their pack, their armor config (`equipments` /
+`armors_rendering`, `Components.equippable`, `Pack.CustomArmor`) and, for ItemsAdder, its
+`contents/*/resourcepack` folders. Other item plugins (Oraxen...) are not read: convert their pack as a
+plain resource pack with a [content config](content/config.md). A [manual conversion](manual/index.md) has
+no provider hooks at all.
 
 ## Not converted
 
-- Blocks, entities, armor, elytra, languages, shaders and GUI textures. Only items, fonts, sounds and the
-  pack icon are converted.
+- Blocks, entities, languages, shaders and GUI textures. Also elytra wings (an elytra is its icon only),
+  armor trims, per-item dye colours, and armor for babies, horses or wolves. Only items, fonts, sounds,
+  armor on the body and the pack icon are converted. See [Armor](#armor).
 - The vanilla sounds the Bedrock client plays by itself (a pack cannot replace them), vanilla audio files
   and sound subtitles. See [Sounds](content/sounds.md#limitations).
 - `composite`, `special` and `bundle/selected_item` item definitions, and conditions Geyser cannot test.
@@ -44,6 +44,20 @@ These are intended but not started; there is no date.
 - Models drawn by the game's code (`builtin/entity`).
 - Tint (leather colours, grass, potions).
 - GUI backgrounds and menus drawn with fonts, TrueType and unihex fonts, characters above `U+FFFF`.
+
+## Armor
+
+Armor is drawn on the player only when the content config gives the item an `equipment` entry (or a
+provider adds one). What it cannot do:
+
+- elytra wings: an elytra is its icon only;
+- a dye colour per item: a dyeable layer always uses the colour it declares for undyed items;
+- armor trims;
+- armor for babies, horses or wolves: only the humanoid armor is drawn;
+- layers that use the player's own texture.
+
+The item itself still converts (model, icon, mapping) when the armor cannot be drawn. See
+[Armor](content/items/armor.md).
 
 ## Behaves differently from Java
 
@@ -56,6 +70,9 @@ These are intended but not started; there is no date.
 - A changed vanilla sound replaces the Bedrock sound, also for the other vanilla sounds Geyser plays as that
   sound, and its vanilla files are not kept (Java's `"replace": false` adds to them). The volume slider of a
   sound is guessed from its name. See [Sounds](content/sounds.md#limitations).
+- With `convert.player-animations` on, the first-person swing fix overrides a vanilla animation for **every**
+  attachable, including vanilla armor, not only custom items. Its author describes the effect on vanilla armor
+  as small.
 
 ## Server side
 

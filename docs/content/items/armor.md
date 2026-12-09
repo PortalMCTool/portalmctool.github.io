@@ -1,0 +1,117 @@
+---
+title: Armor
+icon: lucide/shield
+---
+
+# Armor
+
+A custom armor item is still an item: it has a model, an icon and a vanilla item. But Bedrock also has
+to draw it **on the player's body** while it is worn. Portal does that when the
+[content config](../config.md) gives the item an `equipment` entry.
+
+## What is converted
+
+- The armor texture, from an equipment asset or, for a pack before 1.21.4, a texture you name.
+- The layers of that asset: `humanoid` for the helmet, chestplate and boots, `humanoid_leggings` for
+  leggings. Several layers are stacked in order, like Java does.
+- A dyeable layer is tinted with the colour the asset declares for undyed items.
+- An attachable that wears the armor: Bedrock's vanilla armor geometry for the slot, the armor
+  material and its own render controller. The held-item parts only run while the item is **not**
+  worn, and the player's skin layer below the armor is hidden.
+- The Geyser mapping: the armor slot, a stack size of 1 and the protection value.
+
+## Configure it
+
+```json title="portal.json"
+{
+  "format_version": 1,
+  "items": {
+    "modern": {
+      "example:ruby_chestplate": {
+        "base_item": "leather_chestplate",
+        "equipment": {
+          "slot": "chest",
+          "asset": "example:ruby",
+          "protection": 8
+        }
+      }
+    }
+  }
+}
+```
+
+Give the item an armor vanilla item as its base item (`leather_chestplate`, `iron_helmet`...) so
+players can wear it.
+
+| Field | |
+|---|---|
+| `slot` | Required. `head`, `chest`, `legs` or `feet`. |
+| `asset` | The equipment asset to read, for example `example:ruby`. |
+| `texture` | An armor texture instead, for a pack before 1.21.4, such as `minecraft:models/armor/leather_layer_1`. When both are given, the asset wins. |
+| `protection` | Armor points shown on Bedrock. `0` (the default) leaves the protection value out. |
+
+## Equipment asset
+
+An equipment asset is `assets/<namespace>/equipment/<id>.json`:
+
+```json
+{
+  "layers": {
+    "humanoid": [{ "texture": "example:entity/equipment/humanoid/ruby" }],
+    "humanoid_leggings": [{ "texture": "example:entity/equipment/humanoid_leggings/ruby" }]
+  }
+}
+```
+
+- For Minecraft 1.21.2 and 1.21.3 the file is under `assets/<namespace>/models/equipment/<id>.json`
+  instead. Portal tries both, pack first and vanilla second.
+- A layer may be dyeable: `"dyeable": true`, or `"dyeable": { "color_when_undyed": 10511680 }`. The
+  layer is tinted with that colour.
+- A layer with `"use_player_texture": true` is the player's own skin. A Bedrock pack cannot do that,
+  so it is left out with a warning.
+
+## Textures
+
+A layer texture is an id below `textures/`, for example `example:entity/equipment/humanoid/ruby` is
+`assets/example/textures/entity/equipment/humanoid/ruby.png`.
+
+If `textures/<id>.png` does not exist, Portal also tries
+`entity/equipment/<humanoid|humanoid_leggings>/<path>`: ItemsAdder writes the bare name of the layer
+(`example:ruby`), while the file sits in the folder of the layer. A texture that is still missing is
+reported, and the armor is not drawn.
+
+## What the mapping gets
+
+| | |
+|---|---|
+| `minecraft:equippable` | `{"slot": "<slot>"}`. |
+| `minecraft:max_stack_size` | `1`. Bedrock cannot wear an item that stacks, so this value wins over `components` of the entry. |
+| `bedrock_options.protection_value` | `equipment.protection`, when it is above 0. |
+
+The report has an `Armor: n` line (plugin) or an `armor` line (command line) when items were also
+drawn on the body. `n` counts items with at least one armor variant.
+
+## Providers
+
+With ItemsAdder or Nexo, the plugin reads the armor of their items itself and adds it below your
+`portal.json` (see [Provider configs](../config.md#provider-configs)):
+
+- **ItemsAdder**: `equipments` (modern) or `armors_rendering` (older), the `equipment.id` of the item
+  (or `specific_properties.armor.custom_armor`), the slot, and the protection from
+  `equipment.slot_attribute_modifiers.armor`.
+- **Nexo**: `Components.equippable` (slot, `asset_id` or `model`), `Pack.CustomArmor.layer1`/`layer2`
+  and the armor `AttributeModifiers`.
+
+## Limits
+
+- Only items with an `equipment` entry are drawn on the body. A vanilla armor item without one keeps
+  its icon only, with a warning.
+- No elytra wings: an elytra is converted as its icon only.
+- No dye colour per item: a dyeable layer always uses its undyed colour, since the pack cannot know
+  the colour of each item stack.
+- No armor trims.
+- Only humanoid armor: no armor for babies, horses or wolves.
+- The armor uses Bedrock's vanilla armor geometry and material; the model of the item is not worn.
+
+If the armor does not show up, see
+[Troubleshooting](../../plugin/troubleshooting.md#armor-does-not-show-on-the-player).

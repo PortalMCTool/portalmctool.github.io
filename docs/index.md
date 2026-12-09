@@ -28,7 +28,8 @@ flowchart LR
   characters Bedrock players receive so they show the right picture.
 - **Sounds**: new sounds and changed vanilla sounds of the pack's `sounds.json`, with their audio files.
 
-Blocks, armor and GUI are not converted yet. See [Content](content/index.md) for the full list.
+Blocks, GUI, elytra wings and armor trims are not converted yet; armor items are drawn on the body when
+their equipment is configured. See [Content](content/index.md) for the full list.
 
 [:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/Portal){ .md-button }
 [:lucide-download: Releases](https://github.com/PortalMCTool/Portal/releases){ .md-button }

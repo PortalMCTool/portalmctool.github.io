@@ -20,7 +20,7 @@ Follow the pages in order the first time:
 | :lucide-download: | [Installation](installation.md) | What you need and where the jars go. |
 | :lucide-terminal: | [Usage](usage.md) | `/portal convert <pack>`, `reload` and `status`. |
 | :lucide-settings: | [Configuration](configuration.md) | The settings in `config.yml`. |
-| :lucide-file-cog: | [Content config](../content/config.md) | `portal.json`: namespaces to leave out, vanilla items. |
+| :lucide-file-cog: | [Content config](../content/config.md) | `portal.json`: what each item is on Bedrock. |
 | :lucide-link: | [Geyser](geyser.md) | What is copied where, and how Geyser picks it up. |
 | :lucide-life-buoy: | [Troubleshooting](troubleshooting.md) | When something does not work. |
 
@@ -36,14 +36,18 @@ Follow the pages in order the first time:
     {
       "format_version": 1,
       "items": {
-        "exclude": ["modelengine"],
-        "map": { "example:ruby": { "vanilla_item": "diamond" } }
+        "base_item": "paper",
+        "modern": {
+          "modelengine:*": { "exclude": true },
+          "example:ruby": { "base_item": "diamond" }
+        }
       }
     }
     ```
 
 4. Run `/portal convert pack.zip --config server` (or just `/portal convert pack.zip`) and wait for the report
-   in chat.
+   in chat. With ItemsAdder or Nexo, `/portal convert ia` or `/portal convert nexo` converts their pack and
+   reads their armor config too.
 5. Run `/geyser reload` (or restart) so Geyser loads the new pack and mapping.
 
 Can't install a plugin? See [Manual convert](../manual/index.md) for what you lose.

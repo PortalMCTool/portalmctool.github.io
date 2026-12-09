@@ -37,6 +37,7 @@ nav = [
     { "Items" = [
       "content/items/index.md",
       "content/items/icons.md",
+      "content/items/armor.md",
     ] },
     "content/fonts.md",
     "content/sounds.md",

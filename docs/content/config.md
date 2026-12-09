@@ -5,19 +5,36 @@ icon: lucide/file-cog
 
 # Content config (`portal.json`)
 
-A content config tells Portal two things only the owner of a pack knows:
-
-- which **namespaces to leave out** (items nobody holds, such as ModelEngine bones);
-- which **vanilla item** each custom item replaces on Bedrock.
+A content config tells Portal what each item of a pack should be on Bedrock: which items to leave
+out, which vanilla item each one replaces, what it is called, whether it may be held in the offhand,
+where it appears in the creative menu and, for armor, how it is drawn on the player. It can also add
+raw Geyser item components.
 
 ```json title="portal.json"
 {
   "format_version": 1,
   "items": {
-    "exclude": ["modelengine"],
-    "map": {
-      "example:ruby": { "vanilla_item": "diamond" },
-      "example:gems/sapphire": { "vanilla_item": "emerald" }
+    "base_item": "paper",
+    "allow_offhand": true,
+    "modern": {
+      "modelengine:*": { "exclude": true },
+      "example:ruby": {
+        "base_item": "diamond",
+        "display_name": "Ruby",
+        "creative_category": "equipment"
+      },
+      "example:ruby_chestplate": {
+        "base_item": "leather_chestplate",
+        "allow_offhand": false,
+        "equipment": { "slot": "chest", "asset": "example:ruby", "protection": 8 }
+      }
+    },
+    "legacy": {
+      "leather_chestplate": {
+        "*": { "creative_category": "equipment" },
+        "10000": { "exclude": true },
+        "item/armor/ruby_chestplate": { "display_name": "Ruby Chestplate" }
+      }
     }
   }
 }
@@ -27,93 +44,201 @@ The plugin, the command line and the GitHub Actions workflow all read the same f
 
 ## Where it comes from
 
-Portal uses **one** config, never a mix of two:
+Portal uses **one** user config, never a mix of two:
 
 1. **A config you name.** `--config <name>` on the plugin reads `plugins/Portal/content_configs/<name>.json`.
-   The command line also takes a path, and the workflow takes a link (`config_url`). When you name one, the
-   `portal.json` inside the pack is ignored completely.
-2. **Otherwise, the pack's own `portal.json`**, at the root of the pack (next to `pack.mcmeta`), if there is
-   one.
-3. **Otherwise, nothing**: no namespace is left out and no item gets a vanilla item from a config.
+   The command line also takes a path, and the workflow takes a link (`config_url`). When you name one,
+   the `portal.json` inside the pack is ignored completely.
+2. **Otherwise, the pack's own `portal.json`**, at the root of the pack (next to `pack.mcmeta`), if
+   there is one.
+3. **Otherwise, nothing**: no item is left out and no item option is set.
 
-The report of each conversion says which one was used.
+When the pack comes from a provider (`ia`, `itemsadder` or `nexo`), the plugin also reads that
+plugin's files and puts their entries **below** yours (see [Provider configs](#provider-configs)).
+The report of each conversion says which config was used.
 
-!!! warning "Nothing is excluded by default"
+## Matching entries
 
-    By default, Portal converts **every** item in the pack, regardless of namespace.
-    If the pack contains a namespace whose items players never hold, add it to `items.exclude`.
-    Otherwise, every item in that namespace becomes an item in the Bedrock pack and gets an
-    entry in the Geyser mapping.
+### `items.modern`
 
-    Example: ModelEngine stores the bones of its entity models under the `modelengine` namespace.
-    Bedrock players never use these as items, so the namespace should be excluded:
+The keys of `items.modern` are matched against the id of a 1.21.4+ item definition, the file under
+`assets/<namespace>/items/` (`example:gems/sapphire`):
 
-    ```json
-    { "format_version": 1, "items": { "exclude": ["modelengine"] } }
-    ```
+| Key | Matches |
+|---|---|
+| `example:ruby` | That item only. |
+| `example:gems/*` | Every item whose id starts with `example:gems/`. |
+| `example:*` | Every item in the `example` namespace. |
+| `*` | Every item. |
 
-## Keys
+A key is an exact id, a prefix ending in `*`, or `*`; only one `*` is allowed, at the end. An exact
+id beats a prefix, and a longer prefix beats a shorter one: for `example:gems/sapphire`, the order is
+`example:gems/sapphire`, `example:gems/*`, `example:*`, `*`.
 
-The file has two keys at the top, `format_version` and `items`; everything about items is inside `items`.
-Both `items.exclude` and `items.map` are optional.
+**One entry matches, and nothing is merged.** A field an entry does not set falls back to the
+default of `items` (`base_item`, `allow_offhand`) or stays unset; it does not come from a less
+specific entry:
 
-`format_version`
-:   `1`. Another value is reported and the file is read as version 1.
+```json
+"items": {
+  "allow_offhand": true,
+  "modern": {
+    "example:*": { "allow_offhand": false, "display_name": "Example" },
+    "example:ruby": { "display_name": "Ruby" }
+  }
+}
+```
 
-`items.exclude`
-:   A list of namespaces to leave out. A namespace is left out in two places: the item definitions under
-    `assets/<namespace>/items/`, and the variants of any other item whose model is in that namespace
-    (ItemsAdder lists every ModelEngine bone a second time as a `custom_model_data` of
-    `leather_horse_armor`). See [Items](items/index.md#namespaces-left-out). `minecraft` also leaves out the
-    `custom_model_data` overrides of older packs.
+`example:ruby` gets `display_name: Ruby` and `allow_offhand: true` from the default, not `false`
+from `example:*`.
 
-`items.map`
-:   The vanilla item of each item, by item id. The id is the file under `assets/<namespace>/items/`:
-    `assets/example/items/gems/sapphire.json` is `example:gems/sapphire`; an id without namespace means
-    `minecraft:`. Each entry is an object with `vanilla_item`, the name of a vanilla item of the Minecraft
-    version used (`diamond` or `minecraft:diamond`).
+### `items.legacy`
 
-    For an older pack (before 1.21.4) the items are the vanilla items whose model has `custom_model_data`
-    overrides: `minecraft:<model file name>`, for example `minecraft:paper`. All the overrides of that item
-    follow its entry together; a single `custom_model_data` value cannot be left out or mapped on its own.
+`items.legacy` is for pre-1.21.4 packs, whose custom items are `custom_model_data` overrides of a
+vanilla item's model:
+
+- `"*"` sets options for every override.
+- A vanilla item (`leather_chestplate`, or `minecraft:leather_chestplate`) holds that item's
+  entries:
+    - `"*"`: every override of the item;
+    - a number (`"10000"`): that `custom_model_data` value;
+    - a model path (`"item/armor/ruby_chestplate"`): the overrides that use that model. The
+      `minecraft:` namespace is optional, so `item/armor/ruby_chestplate` and
+      `minecraft:item/armor/ruby_chestplate` are the same key.
+
+The most specific entry wins: the `custom_model_data` or model entry, then `*` of the vanilla item,
+then `*` of `items.legacy`.
+
+`base_item` is not allowed here: a legacy override already belongs to a vanilla item, and replacing
+it would display differently from Java. The entry is still read for its other fields.
+
+### Provider configs
+
+When the pack is a provider, the plugin reads what ItemsAdder or Nexo says about the armor of its
+items and adds those entries below your config. An entry of your file always wins; a field is not
+merged across the two configs either.
+
+Provider entries can also match the **model of a variant** instead of an item id. ItemsAdder
+generates every variant of an item under one vanilla item, so the id alone would not tell them
+apart. This matching is only used by provider entries; you cannot write it in `portal.json`.
+
+## Fields
+
+### Defaults of `items`
+
+`base_item`
+:   The vanilla item of every 1.21.4+ item that has none of its own (its definition is not a vanilla
+    item) and whose entry does not set one. Absent means `paper`. See
+    [Choosing the vanilla item](#choosing-the-vanilla-item).
+
+`allow_offhand`
+:   Whether items may be held in the offhand, unless an entry says otherwise. When neither sets it,
+    nothing is written and Geyser's own default applies.
+
+### An entry
+
+Every entry of `items.modern` and `items.legacy` takes the same fields, except `base_item` (modern only):
+
+`exclude`
+:   Leave the item out. For `items.modern`, the definition is not read at all (its id matches). For
+    `items.legacy`, the override is skipped while it is built. `false` turns an exclusion off for a
+    more specific entry.
+
+`base_item`
+:   The vanilla item the item replaces on Bedrock (`diamond` or `minecraft:diamond`). `items.modern`
+    only.
+
+`display_name`
+:   The name shown on Bedrock: a text, or a text component (a JSON object or array).
+
+`allow_offhand`
+:   Whether this item may be held in the offhand.
+
+`creative_category`
+:   The creative menu tab: `none`, `construction`, `nature`, `equipment` or `items`. Another value is
+    written as given, with a warning that Geyser may reject it.
+
+`creative_group`
+:   The creative menu group, such as `itemGroup.name.sword`.
+
+`equipment`
+:   Draw the item as armor on the player: see [Armor](items/armor.md). An object with `slot`
+    (`head`, `chest`, `legs` or `feet`), `protection` (armor points, `0` by default), and `asset`
+    (an equipment asset) or `texture` (an armor texture, for a pack before 1.21.4).
+
+`components`
+:   Raw Geyser item components, written to the mapping as they are, for example
+    `{"minecraft:max_damage": 320}`. The components of an armor item that Portal sets itself
+    (`minecraft:equippable`, `minecraft:max_stack_size`) win over this object; a value it would
+    replace is reported.
 
 ## Choosing the vanilla item
 
 For each item, the first that applies wins:
 
-1. Its entry in `items.map` of the config.
+1. `base_item` of its `items.modern` entry (a legacy entry cannot change it).
 2. The vanilla item the definition already is: `assets/minecraft/items/diamond_sword.json` is a
    `diamond_sword`, and `custom_model_data` overrides belong to the item whose model they are in.
-3. `--vanilla-item` of the conversion.
-4. `convert.vanilla-item` in the plugin's `config.yml`.
-5. `paper`.
+3. `items.base_item` of the config.
+4. `paper`.
 
 Pick the vanilla item your server really gives players for that custom item (see your item plugin's
 configuration): Geyser can only swap in the custom item while the player holds that vanilla item.
 
+## Old format
+
+The old layout (`items.exclude`, `items.map`, `vanilla_item`) is not supported. Those keys are
+unknown now, so they are reported and ignored:
+
+| Old | New |
+|---|---|
+| `"items": { "exclude": ["modelengine"] }` | `"items": { "modern": { "modelengine:*": { "exclude": true } } }` |
+| `"items": { "map": { "example:ruby": { "vanilla_item": "diamond" } } }` | `"items": { "modern": { "example:ruby": { "base_item": "diamond" } } }` |
+| `vanilla_item` as the default of the rest | `items.base_item` |
+| A legacy item in `items.map` | No replacement for `vanilla_item`: an override keeps its Java item. Use `items.legacy` for `exclude`, names, creative menu and `equipment`. |
+
+The old `items.exclude` also left out variants of other items whose model was in that namespace.
+`items.modern` only leaves out the definitions it matches; leave out legacy overrides separately
+with `items.legacy`.
+
 ## Mistakes it reports
 
-A config never stops a conversion over a single bad value; it reports it in `diagnostics.txt` and skips it.
+A config never stops a conversion over a single bad value; it reports it in `diagnostics.txt` and
+skips it.
 
 | Problem | Message in `diagnostics.txt` |
 |---|---|
-| A key other than `format_version` and `items` at the top (for example `exclude` at the top) | `Unknown key '<key>' is ignored` |
-| `items` is not an object | `'items' must be an object with 'exclude' and 'map'; ignored` |
-| A key other than `exclude` and `map` inside `items` | `Unknown key 'items.<key>' is ignored` |
-| `items.exclude` is not a list | `'items.exclude' must be a list of namespaces; ignored` |
-| An entry of `items.exclude` is not a text | `'items.exclude' has an entry that is not a namespace: ...` (that entry is skipped) |
-| `items.map` is not an object | `'items.map' must be an object of item ids; ignored` |
-| A key of `items.map` is not an item id | `'<key>' is not an item id; skipped` |
-| An entry of `items.map` is not an object | `items.map.<id> must be an object; skipped` |
-| A key other than `vanilla_item` in an entry | `items.map.<id>.<key> is ignored` |
-| `vanilla_item` is not a text | `items.map.<id>.vanilla_item must be an item name; skipped` |
-| `vanilla_item` is missing | Nothing: that entry gives no vanilla item. |
-| `vanilla_item` is not a vanilla item of the version used | Error on that item. It does not fall back to the next choice: unless it is a vanilla item itself, it is skipped. |
-| An entry of `items.map` matches no item of the pack | `items.map.<id> matches no item of the pack` |
-| `format_version` is not `1` | `format_version is ... but only 1 is known; reading the file as version 1` |
+| A key other than `format_version` and `items` at the top | `Unknown key '<key>' is ignored` |
+| `items` is not an object | `'items' must be an object; ignored` |
+| A key other than `base_item`, `allow_offhand`, `modern` and `legacy` inside `items` | `Unknown key 'items.<key>' is ignored` |
+| `items.modern` is not an object | `'items.modern' must be an object of item ids or patterns; ignored` |
+| A `items.modern` key is not an item id | `'<key>' is not an item id; skipped` |
+| A `items.modern` key has a `*` in the middle or more than one | `'<key>' is not a pattern: only a single '*' at the end is supported; skipped` |
+| An entry is not an object | `items.modern.<key> must be an object; skipped` |
+| `items.legacy` is not an object | `'items.legacy' must be an object; ignored` |
+| A `items.legacy` key is not a `minecraft` item | `'items.legacy.<key>' is not a minecraft item; skipped` |
+| An entry of a legacy item is not an object | `items.legacy.<item> must be an object; skipped` |
+| An entry of a legacy item is not an object | `items.legacy.<item>.<key> must be an object; skipped` |
+| `exclude` or `allow_offhand` is not a boolean | `<path>.exclude must be true or false` |
+| `base_item` is under `items.legacy` | `<path>.base_item is not allowed for a legacy item (it would display differently from Java); ignored` |
+| `base_item` is not a text or not an item name | `<path>.base_item must be a non-empty text` / `<path>.base_item '<x>' is not an item name` |
+| `display_name` is not a text or text component | `<path>.display_name must be a text or a text component` |
+| `creative_category` is not one of the known ones | `<path>.creative_category '<x>' is not one of none, construction, nature, equipment, items; Geyser may reject it` |
+| `creative_group` is not a text | `<path>.creative_group must be a non-empty text` |
+| `equipment` is not an object | `<path>.equipment must be an object with 'slot' and 'asset'` |
+| `equipment.slot` is missing or unknown | `<path>.equipment.slot must be head, chest, legs or feet; equipment ignored` |
+| `equipment.asset` or `equipment.texture` is not an id | `<path>.equipment.asset must be an equipment asset id; ignored` / `<path>.equipment.texture must be a texture id; ignored` |
+| `equipment` has neither `asset` nor `texture` | `<path>.equipment needs an asset or a texture; equipment ignored` |
+| `equipment.protection` is not a number or negative | `<path>.equipment.protection must be a number` / `... must not be negative; using 0` |
+| `components` is not an object | `<path>.components must be an object of Geyser item components` |
+| A key of an entry is unknown | `<path>.<key> is ignored` |
+| `items.modern` entry matches no item | `items.modern.<pattern> matches no item of the pack` |
+| A legacy item or number matches nothing | `items.legacy.<item> matches no item of the pack` / `items.legacy.<item>.<n> matches no override of the pack` |
+| `base_item` is not a vanilla item of the version used | Error on that item: `'<x>' is not a vanilla item of <version>`. The item is skipped unless it is a vanilla item itself. |
+| A component is one the converter sets for armor | `components.<key> is set by the converter for this armor item; the content config value is ignored` |
+| `format_version` is not `1` | `format_version is <x> but only 1 is known; reading the file as version 1` |
 
-Apart from the "not a vanilla item" error, these are warnings: the rest of the file is still used. These stop
-the conversion instead:
+These stop the conversion instead:
 
 | Problem | What happens |
 |---|---|

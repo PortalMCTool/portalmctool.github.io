@@ -40,11 +40,11 @@ one. The server's own version does not matter.
 - Overrides already belong to a vanilla item (the model file they are in).
 - Definitions in the `minecraft` namespace for a vanilla item (`assets/minecraft/items/diamond_sword.json`)
   use that item.
-- Any other definition (`assets/example/items/ruby.json`) has no vanilla item. It uses its entry in the
-  [content config](../config.md), else `--vanilla-item`, else `convert.vanilla-item`, else `paper`.
+- Any other definition (`assets/example/items/ruby.json`) has no vanilla item. It uses `base_item` of its
+  [content config](../config.md) entry, else `items.base_item`, else `paper`.
 
-An entry in the content config wins over all of these, so it can also move a vanilla item's custom models
-onto another item. The full order is in [Choosing the vanilla item](../config.md#choosing-the-vanilla-item).
+A `base_item` entry wins over all of these, so it can also move a vanilla item's custom models onto
+another item. The full order is in [Choosing the vanilla item](../config.md#choosing-the-vanilla-item).
 
 Pick the vanilla item the server really gives players for that custom item (check your item plugin's
 configuration): Geyser can only swap in the custom item when the player holds that vanilla item.
@@ -57,8 +57,10 @@ configuration): Geyser can only swap in the custom item when the player holds th
 - Hand and head positions from the model's `display` settings.
 - Using states: the "using" model of an item (eating, drawing a bow, blocking with a shield) and the stages
   of `use_duration` (a bow's pull). Crossbows also get their arrow and rocket charged models.
+- Armor on the body when the content config gives the item an `equipment` entry: the layers of its
+  equipment asset are drawn with Bedrock's armor geometry. See [Armor](armor.md).
 - Player animations: custom bows, crossbows and shields move the player's arms like the vanilla ones
-  (drawing, charging, blocking). See
+  (drawing, charging, blocking), and custom items swing in first person. See
   [`convert.player-animations`](../../plugin/configuration.md#convert).
 - Conditions Geyser can test:
 
@@ -82,15 +84,20 @@ single value.
 - Overrides with only a `damage` condition cannot be a Geyser legacy item and are skipped.
 - An item variant is converted whole or not at all: if its model fails, it is not mapped.
 
-## Namespaces left out
+## Items left out
 
 Server packs often contain items nobody holds. ModelEngine puts every bone of its entity models in the
 `modelengine` namespace, and ItemsAdder registers each bone twice: as a definition under
 `assets/modelengine/items/` and as a `custom_model_data` of `leather_horse_armor`. Its internal player-model
 parts sit in `_iainternal` in the same way.
 
-`items.exclude` of a [content config](../config.md) removes a namespace in both places: the definitions with
-that namespace, and the variants of other items whose model is in it. Those items then neither become items
-of the Bedrock pack nor stay in the Geyser mapping.
+`exclude` of an entry in a [content config](../config.md) leaves out the item it matches:
 
-Nothing is excluded unless a content config says so.
+- `items.modern` matches 1.21.4+ definitions by id: `"modelengine:*": { "exclude": true }` leaves out every
+  definition of that namespace.
+- `items.legacy` matches pre-1.21.4 overrides by vanilla item, `custom_model_data` or model path, one
+  override at a time.
+
+An excluded item neither becomes an item of the Bedrock pack nor stays in the Geyser mapping. Excluding a
+namespace with `items.modern` does not by itself leave out the variants of other items whose model is in it:
+for pre-1.21.4 overrides, add an `items.legacy` entry. Nothing is excluded unless a content config says so.

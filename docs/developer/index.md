@@ -20,4 +20,5 @@ The [Portal repository](https://github.com/PortalMCTool/Portal) also keeps two i
   Java and Bedrock facts behind each choice.
 
 Portal is licensed under the GPL-3.0-or-later. New source files carry
-`SPDX-License-Identifier: GPL-3.0-or-later`.
+`SPDX-License-Identifier: GPL-3.0-or-later`. The first-person swing animation is ofunny's fix
+(GPL-3.0); see `NOTICE-ofunny.txt` in the jar.

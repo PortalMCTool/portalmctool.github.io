@@ -41,13 +41,12 @@ try (JavaPack pack = JavaPack.open(source, PackOptions.defaults().withTargetForm
     Assets assets = Assets.of(pack, vanilla);
     ContentConfig content = ContentConfig.ofPack(pack, diagnostics); // (3)!
 
-    ScanResult scan = PackScanner.scan(pack, content.exclude()); // (4)!
-    List<ItemData> built = NamespaceFilter
-            .apply(new ItemBuilder(assets).build(scan), content.exclude(), diagnostics)
-            .items();
-    List<ItemData> items = VanillaItems.assign(built, content, VanillaItems.FALLBACK, vanilla, diagnostics); // (5)!
+    ScanResult scan = PackScanner.scan(pack, content::isExcluded); // (4)!
+    List<ItemData> items = VanillaItems.assign(
+            new ItemBuilder(assets, content).build(scan),
+            content, vanilla, diagnostics); // (5)!
 
-    ConversionResult result = BedrockConverter.convert(assets, items, Path.of("output"),
+    ConversionResult result = BedrockConverter.convert(assets, items, content, Path.of("output"),
             BedrockOptions.defaults().withClean(true));
     if (!result.isEmpty()) { // (6)!
         McpackWriter.write(result.pack(), Path.of("output", "portal_pack.mcpack"));
@@ -64,18 +63,21 @@ diagnostics.all().forEach(System.out::println); // (7)!
    `cache/<version>.zip`.
 3. The `portal.json` of the pack, or `ContentConfig.EMPTY`. Use `ContentConfig.ofFile(path, diagnostics)` for
    a file the user names instead (never both), and `ContentConfig.pathOf(folder, name)` to turn a name into a
-   path safely. A file that is not a JSON object throws `ContentConfigException`; bad values are only
-   reported.
-4. Leaving out a namespace takes two calls: the scan skips its definitions, the filter drops variants whose
-   model is in it. `PackScanner.scan(pack)` excludes nothing.
-5. Gives each item its vanilla item: the config's `items.map` entry (`ContentConfig.items()`), else the item's own, else the default you pass
-   (`"paper"` here). An item left without one is skipped by the writer.
+   path safely. `withFallback(other)` consults another config (a provider's) when this one has no entry. A
+   file that is not a JSON object throws `ContentConfigException`; bad values are only reported.
+4. The predicate is `content::isExcluded`: modern ids are tested while scanning, legacy overrides one at a
+   time while they are built. `PackScanner.scan(pack)` excludes nothing.
+5. Gives each item its vanilla item: the `base_item` of its `items.modern` entry, else the item's own, else
+   `items.base_item`, else the default you pass (`"paper"` here). An item left without one is skipped by the
+   writer.
 6. When nothing converts, nothing is written and `McpackWriter` would refuse the folder.
 7. Messages look like `[WARNING] location: message`.
 
 All of these calls block (network, image decoding, file writes). Run them off a server's main thread.
 `PackFetcher` (in `dev.portal.core.pack`) downloads a pack from an https link, with the same share-link
-handling as the plugin.
+handling as the plugin. `JavaPack.open(path, extraRoots, options, diagnostics)` reads extra pack folders
+below the pack (what the plugin does with the `contents` of ItemsAdder); `OverlayPackSource` combines
+several sources into one.
 
 ## Output
 
@@ -83,7 +85,7 @@ handling as the plugin.
 output/
 ├── pack/                # the Bedrock resource pack (sounds in pack/sounds/)
 ├── items_mapping.json   # Geyser mapping, format 2
-├── font_remap.json      # only when glyphs were moved
+├── font_remap.json      # only when glyphs were moved (the plugin keeps a copy in its folder)
 └── portal_pack.mcpack
 ```
 
@@ -98,11 +100,14 @@ output/
 | `clean` | `false` | Delete the previous `pack/` and mapping first. |
 | `fonts` | `FontOptions.defaults()` | `FontOptions.disabled()` skips fonts; `withRemap`, `withScaling`, `withMaxSheet`. |
 | `sounds` | `SoundOptions.defaults()` | Converts the pack's `sounds.json` with the bundled Geyser sound table. `SoundOptions.disabled()` skips sounds. |
+| `playerAnimations` | `true` | Write the first-person swing fix and the player animation controllers for custom bows, crossbows and shields. |
 | `uuids` | random | Supplier of manifest UUIDs; inject a fixed one in tests. |
 
 `ConversionResult` counts what was written: `items`, `variants` and the skipped ones, `files`, `fontPages`,
-`fontGlyphs`, `fontRemapped`, and `soundEvents` (sound definitions), `soundFiles` (audio files copied) and
-`soundBytes` (their size). `isEmpty()` is `true` only when there is no variant, glyph or sound.
+`fontGlyphs`, `fontRemapped`, `soundEvents` (sound definitions), `soundFiles` (audio files copied),
+`soundBytes` (their size), `playerFiles` (0 to 3: the swing fix, the animation controllers, and the player
+entity with a crossbow) and `armorItems` (items also drawn on the body). `isEmpty()` is `true` only when
+there is no variant, glyph or sound.
 
 `PackOptions.withTargetFormat(n)` picks the overlays for a resource pack format. `PackFormats.versionOf(n)`
 gives the last Minecraft release of a format, `PackFormats.formatOf(version)` the format of a release, and

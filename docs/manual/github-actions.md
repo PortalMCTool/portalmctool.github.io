@@ -21,14 +21,15 @@ you the result as a download. Nothing needs to be installed.
 |---|---|---|
 | `pack_url` | required | Link to the pack zip. It must download the file without signing in. Dropbox and Google Drive share links are turned into direct downloads. |
 | `config_url` | empty | Link to a [content config](../content/config.md) (`portal.json`), downloaded the same way; it must be a JSON object. It replaces the `portal.json` inside the pack. Empty: the pack's own, else nothing is left out or mapped. |
-| `vanilla_item` | `paper` | Vanilla item of every item that has none and is not named in the config. Empty means `paper`. |
 | `pack_name` | `Portal Pack` | Pack name: letters, digits, spaces, `_`, `.` and `-`, up to 64 characters. |
 | `pack_format` | empty | Resource pack format to read overlays for, for example `84`. Empty: the `pack_format` of the pack's `pack.mcmeta`. |
 | `minecraft_version` | empty | Minecraft version, for example `1.21.4`. Empty: the version of the pack's `pack_format`, else the latest release. |
 | `icon_size` | `128` | Inventory icon size, 16 to 1024. |
 
-These are the same as the [command line options](command-line.md#options). The font options and
-`--no-sounds` are not available here: fonts and [sounds](../content/sounds.md) are always converted. Namespaces to leave out go in `items.exclude` of the content config, not in a workflow input.
+These are the same as the [command line options](command-line.md#options). Provider names, `--overlay`, the
+font options and `--no-sounds` are not available here: fonts and [sounds](../content/sounds.md) are always
+converted. Items are left out or mapped with `items.modern`, `items.legacy` and `items.base_item` of the
+content config, not with a workflow input.
 
 ## Result
 

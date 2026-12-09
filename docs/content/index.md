@@ -15,8 +15,8 @@ What Portal converts today, and how far:
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. No tint. |
 | :lucide-panels-top-left: | GUI | :lucide-circle-alert:{ .partial } Partly | Only glyphs drawn in fonts. Menus and container backgrounds are left out. |
 | :lucide-box: | Blocks | :lucide-circle-x:{ .no } Not yet | |
-| :lucide-shield: | Armor, elytra, trims | :lucide-circle-x:{ .no } Not yet | Armor trim sprites (`paletted_permutations`) use a placeholder on items. |
-| :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `modelengine` in `items.exclude` of a [content config](config.md). |
+| :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Armor items with an `equipment` entry are also drawn on the body. No trims, elytra wings, dye colour or baby/animal armor; an elytra is its icon only. |
+| :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
 | :lucide-languages: | Languages, shaders | :lucide-circle-x:{ .no } Not yet | |
 
 ## The pipeline
@@ -27,11 +27,12 @@ flowchart TD
     V --> O[Apply the overlays<br/>for that format]
     O --> B[Vanilla assets<br/>from Mojang, cached]
     B --> CC[Read the content config<br/>--config, else portal.json of the pack]
-    CC --> C[Scan items<br/>1.21.4+ definitions and custom_model_data overrides]
+    CC --> P[Provider config and pack folders<br/>ItemsAdder / Nexo, below the user config]
+    P --> C[Scan items<br/>1.21.4+ definitions and custom_model_data overrides]
     C --> D[Build variants<br/>Geyser predicates, using / charging states]
-    D --> E[Leave out the namespaces<br/>the content config excludes]
-    E --> F[Pick the vanilla item of each item<br/>content config, --vanilla-item, paper]
-    F --> G[Write the Bedrock pack<br/>geometry, textures, attachables, icons, fonts, sounds]
+    D --> E[Leave out items<br/>items.modern and items.legacy]
+    E --> F[Pick the vanilla item of each item<br/>base_item, items.base_item, paper]
+    F --> G[Write the Bedrock pack<br/>geometry, textures, attachables, armor, icons, fonts, sounds]
     G --> H[.mcpack, items_mapping.json, font_remap.json]
 ```
 

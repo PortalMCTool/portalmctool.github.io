@@ -19,13 +19,15 @@ then checks the result.
 
 Clone it first (`git clone https://github.com/PortalMCTool/Portal.git`), then run from its root. Relative
 paths are resolved from there. The arguments are those of the plugin's
-[`/portal convert`](../plugin/usage.md#portal-convert), plus a few for the output.
+[`/portal convert`](../plugin/usage.md#portal-convert), plus a few for the output. Provider names (`ia`,
+`nexo`) are only resolved by the plugin: here, name the pack file or folder.
 
 === "Windows (PowerShell)"
 
     ```powershell
     .\gradlew.bat :core:convertPack --args="my_pack.zip"
-    .\gradlew.bat :core:convertPack --args="my_pack.zip --config itemsadder --vanilla-item stick --name MyPack"
+    .\gradlew.bat :core:convertPack --args="my_pack.zip --config itemsadder --name MyPack"
+    .\gradlew.bat :core:convertPack --args="my_pack.zip --overlay contents/swords/resourcepack --name MyPack"
     .\gradlew.bat :core:convertPack --args="https://www.dropbox.com/s/abc123/pack.zip?dl=0 --version 1.21.4"
     ```
 
@@ -33,7 +35,8 @@ paths are resolved from there. The arguments are those of the plugin's
 
     ```bash
     ./gradlew :core:convertPack --args="my_pack.zip"
-    ./gradlew :core:convertPack --args="my_pack.zip --config itemsadder --vanilla-item stick --name MyPack"
+    ./gradlew :core:convertPack --args="my_pack.zip --config itemsadder --name MyPack"
+    ./gradlew :core:convertPack --args="my_pack.zip --overlay contents/swords/resourcepack --name MyPack"
     ./gradlew :core:convertPack --args="https://www.dropbox.com/s/abc123/pack.zip?dl=0 --version 1.21.4"
     ```
 
@@ -43,7 +46,7 @@ paths are resolved from there. The arguments are those of the plugin's
 |---|---|---|
 | `<pack>` | required | A zip, a folder or an `https://` link (Dropbox and Google Drive share links work; it is saved in `<out>/download/`). `--pack <pack>` also works. |
 | `--config <name\|path>` | the pack's `portal.json` | The [content config](../content/config.md): `content_configs/<name>.json` in the repository root, or a file path. Replaces the pack's `portal.json`; without either nothing is excluded or mapped. |
-| `--vanilla-item <item>` | `paper` | Vanilla item of every item that has none. `--vanilla` is the old name. |
+| `--overlay <dir>` | none | Read a pack folder below the pack, for files it does not have (repeatable). This is what the plugin does with `contents/*/resourcepack` of ItemsAdder. |
 | `--version <v>` | from `pack_format` | Minecraft version, for example `1.21.4`: vanilla assets and overlays. |
 | `--format <n>` | from `pack_format` | Resource pack format to read the overlays for; also picks the version. `--version` wins over it. |
 | `--out <dir>` | `output_test/convert` | Where the result goes. The previous pack and mapping there are replaced. |
@@ -55,13 +58,13 @@ paths are resolved from there. The arguments are those of the plugin's
 | `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
 | `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
-| `--no-player-animations` | | Do not replace the player's animation controllers for custom bows, crossbows and shields. See [`convert.player-animations`](../plugin/configuration.md#convert). |
+| `--no-player-animations` | | Do not replace the first-person arm swing or the player's animation controllers for custom bows, crossbows and shields. See [`convert.player-animations`](../plugin/configuration.md#convert). |
 
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
 are read for that format. A pack that declares no known format uses the latest release, with a warning.
 
-Mapping and exclusion are set in a content config (`items.map.<id>.vanilla_item` and `items.exclude`), not on
-the command line.
+Mapping, exclusion and item options are set in a content config (`items.modern`, `items.legacy`,
+`items.base_item`), not on the command line.
 
 ## Output
 
@@ -69,7 +72,7 @@ the command line.
 output_test/convert/
 ├── portal_pack.mcpack   # for Geyser's packs/
 ├── items_mapping.json   # for Geyser's custom_mappings/
-├── font_remap.json      # when fonts were moved (needs the plugin)
+├── font_remap.json      # when fonts were moved (the plugin reads its copy in plugins/Portal/)
 ├── diagnostics.txt      # every message
 └── pack/                # the unpacked Bedrock pack
 ```
@@ -79,13 +82,16 @@ The console shows a summary; the numbers below are an example and depend on the 
 ```text
 pack      my_pack.zip (reading overlays for format 75)
 vanilla   1.21.11 [1.21.11 (pack_format 75 of pack.mcmeta)]
-config    portal.json of the pack; excludes modelengine
+config    portal.json of the pack
 found     30 item definitions, 2 vanilla items with overrides
-excluded  modelengine (212 definitions, 212 variants); items.exclude of portal.json changes this
+excluded  modelengine (212 definitions); items.modern of portal.json changes this
 built     30 items
 converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5321 ms
+fonts     12 glyphs on 1 pages, 19 characters to replace for Bedrock players
+remap     output_test/convert/font_remap.json (the server applies it; without it those characters show Bedrock's own glyphs)
 sounds    24 definitions, 31 audio files (2.3 MB), names from GeyserMC/mappings@6e7d6c5573
-player    2 files replace the player's animation controllers and the minecraft:player entity (a bow, a crossbow or a shield was converted; --no-player-animations leaves them out)
+armor     3 items are also drawn on the body (equipment of the content config)
+player    2 files: the first-person arm swing and the player's animation controllers (and, with a crossbow, the minecraft:player entity) (--no-player-animations leaves them out)
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)
 mapping   output_test/convert/items_mapping.json
 check     every geometry, texture, animation and render controller exists

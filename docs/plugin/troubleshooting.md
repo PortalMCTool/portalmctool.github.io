@@ -15,7 +15,7 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
 
 ## The conversion fails
 
-"Say which pack to convert", "Unknown option", "More than one pack was given"
+"No pack to convert", "Unknown option", "More than one pack was given"
 :   The command itself is wrong; see [When the command is refused](usage.md#when-the-command-is-refused).
 
 "The pack '...' does not exist"
@@ -43,9 +43,9 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
 "... is not a Minecraft version"
 :   `--version` takes a release number such as `1.21.4`. Tab completion lists the known ones.
 
-"... (--vanilla-item) is not a vanilla item of ..." / "(convert.vanilla-item) ..."
-:   The vanilla item does not exist in the Minecraft version used. Check its name (`diamond_sword`, not
-    `Diamond Sword`) and that it exists in that version.
+"... is not a vanilla item of ..."
+:   A `base_item` (in `items.modern`, `items.base_item` or from a provider) does not exist in the Minecraft
+    version used. Check its name (`diamond_sword`, not `Diamond Sword`) and that it exists in that version.
 
 Downloading vanilla assets fails
 :   The server needs internet access to Mojang once per Minecraft version. You can also pass
@@ -57,22 +57,41 @@ The wrong Minecraft version or overlays are used
 
 "Nothing could be converted"
 :   The pack has no item, font or sound that can be mapped. Check the messages: an item outside the `minecraft`
-    namespace whose vanilla item in the content config is wrong is skipped, and `items.exclude` of the content
-    config may leave out the items you wanted.
+    namespace whose `base_item` in the content config is wrong is skipped, and `items.modern` or `items.legacy`
+    of the content config may leave out the items you wanted.
 
 ## Items are missing on Bedrock
 
 1. Did Geyser reload? Run `/geyser reload` or restart.
 2. Is the item in `diagnostics.txt`? Search for its id. Common reasons:
-    - "is not a vanilla item": fix `vanilla_item` of that item in the content config, or `--vanilla-item`.
-    - It is in a namespace the content config excludes.
-    - "items.map.<id> matches no item of the pack": the id is not the file under `assets/<namespace>/items/`.
+    - "is not a vanilla item": fix `base_item` of that item in the content config.
+    - It is left out by an entry of the content config (`exclude`).
+    - "items.modern.<pattern> matches no item of the pack" or "items.legacy...": the key is not an id (or
+      override) of the pack.
     - Its model uses something Bedrock or Geyser cannot express (see [Reading diagnostics](../manual/diagnostics.md)).
 3. Is `custom_mappings/portal_items.json` in Geyser's folder? If `geyser.install` is off, copy it yourself.
+
+## Armor does not show on the player
+
+1. Does the item's content config entry have `equipment`? Without it the report warns "Armor item without
+   'equipment' in the content config: only its item icon is converted".
+2. Does `equipment.asset` exist? It is `assets/<namespace>/equipment/<id>.json` (or
+   `models/equipment/` for 1.21.2–1.21.3), in the pack or vanilla. "No equipment asset ..." says it was
+   not found.
+3. Does it have the layer of the slot? `humanoid` for head, chest and feet, `humanoid_leggings` for legs.
+4. Does the layer texture exist? Search `diagnostics.txt` for "Texture not found". With ItemsAdder, run
+   `/iazip` to regenerate its pack, then convert again: Portal also looks under
+   `entity/equipment/<humanoid|humanoid_leggings>/` when the name is bare.
+5. Is `equipment.slot` right (`head`, `chest`, `legs`, `feet`)?
+6. Did the report have an `Armor: n` line? Without it, no item was drawn on the body.
+7. The mapping keeps `minecraft:equippable` and `max_stack_size: 1` even when the texture is missing, so the
+   item can be worn but is invisible.
 
 ## Emoji show as other symbols or boxes on Bedrock
 
 - `text.rewrite` must be `true`, and `/portal status` must say "Text rewriting for Bedrock players: on".
+- The remap in use is `plugins/Portal/font_remap.json`; `/portal status` shows it. After changing it,
+  convert again, or copy `output/font_remap.json` there and run `/portal reload`.
 - Floodgate or Geyser-Spigot must be on the same server, or no player counts as Bedrock. The console warns
   "Neither Floodgate nor Geyser is loaded" in that case.
 - The Bedrock player must have accepted the resource pack.

@@ -47,6 +47,10 @@ text it sends **to Bedrock players only**, using `font_remap.json`:
 It keeps track of the font of each part of a message, like the game does, so the same character can be a
 different emoji in two fonts.
 
+`font_remap.json` is written with the result of a conversion. The plugin keeps the remap in use at
+`plugins/Portal/font_remap.json` (and `/portal reload` reads it again); the copy in the output folder is
+what you carry to another server.
+
 A Java player's packets are not decoded at all. For Bedrock players, a message without any listed character
 is passed on untouched.
 

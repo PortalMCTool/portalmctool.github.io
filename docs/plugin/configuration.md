@@ -9,9 +9,9 @@ Portal is configured in three places:
 
 | Where | What | Changes |
 |---|---|---|
-| [`/portal convert`](usage.md#portal-convert) | The pack, the content config, the vanilla item and the Minecraft version of one conversion. | Every run |
-| [Content config](../content/config.md) (`portal.json`) | Namespaces to leave out and the vanilla item of each item. | Per pack |
-| `plugins/Portal/config.yml` (this page) | How the pack is built (icons, fonts, sounds, player animations), Geyser, text rewriting, downloads. | Rarely |
+| [`/portal convert`](usage.md#portal-convert) | The pack (or provider), the content config and the Minecraft version of one conversion. | Every run |
+| [Content config](../content/config.md) (`portal.json`) | What each item is: left out, base item, name, offhand, creative menu, equipment (armor), raw components. | Per pack |
+| `plugins/Portal/config.yml` (this page) | The default pack, provider packs, and how the pack is built (icons, fonts, sounds, player animations), Geyser, text rewriting, downloads. | Rarely |
 
 Run `/portal reload` after editing `config.yml`. A value that cannot be used is replaced by its default and a
 warning is written to the console.
@@ -24,7 +24,7 @@ The file Portal creates, with its comments left out:
 convert:
   name: "Portal Pack"
   icon-size: 128
-  vanilla-item: paper
+  source: ""
   fonts:
     enabled: true
     remap: true
@@ -32,6 +32,12 @@ convert:
     max-sheet: 1024
   sounds: true
   player-animations: true
+
+providers:
+  itemsadder:
+    pack: ""
+  nexo:
+    pack: ""
 
 geyser:
   install: true
@@ -54,10 +60,10 @@ download:
 :   Size in pixels of the inventory icons drawn for 3D items, from `16` to `1024`. A bigger icon is the same
     picture with more pixels.
 
-`vanilla-item`
-:   On Bedrock, a custom item replaces a vanilla item. This one is used for every item that has none (items
-    outside the `minecraft` namespace that the content config does not name) when `/portal convert` has no
-    `--vanilla-item`. Blank means `paper`. See [Choosing the vanilla item](../content/config.md#choosing-the-vanilla-item).
+`source`
+:   The pack to convert when the command names none: a provider (`ia`, `itemsadder`, `nexo`), a path
+    relative to `plugins/Portal/` (or absolute), or an `https://` link. `/portal convert <pack>`
+    overrides it. Blank means the command has to name one.
 
 `sounds`
 :   Turn the pack's `sounds.json` into Bedrock sounds and copy the audio files into the pack. A new sound
@@ -66,11 +72,13 @@ download:
     See [Sounds](../content/sounds.md).
 
 `player-animations`
-:   Make custom bows, crossbows and shields move the player's arms like the vanilla ones (drawing, charging,
-    blocking). Bedrock picks these animations by the item's name, so the pack replaces the player's
-    animation controllers, and with a crossbow also the player entity (`minecraft:player`). These files are
-    only added when the pack has such an item. Turn it off when another pack on the server replaces the same
-    files.
+:   Make custom bows, crossbows and shields move the player's arms like the vanilla ones (drawing,
+    charging, blocking), and make custom items swing in first person. Bedrock picks these animations by
+    the item's name, so the pack replaces the player's animation controllers, and with a crossbow also
+    the player entity (`minecraft:player`). The swing fix overrides a vanilla animation, so it applies
+    to every attachable, including vanilla armor (its author calls the effect small there). These files
+    are only added when the pack has at least one converted item. Turn it off when another pack on the
+    server replaces the same files.
 
 ### `convert.fonts`
 
@@ -81,7 +89,9 @@ See [Fonts & Emoji](../content/fonts.md) for what these do.
 
 `remap`
 :   Glyphs that cannot stay at their own character are drawn at a free character and listed in
-    `font_remap.json`, which the text rewriting applies. `false` converts only the glyphs that can stay.
+    `font_remap.json`, which the text rewriting applies. The plugin keeps the remap in use at
+    `plugins/Portal/font_remap.json`; the output folder keeps a copy for another server. `false`
+    converts only the glyphs that can stay.
 
 `scaling`
 :   How a glyph whose texture has more pixels than it is drawn tall is reduced: `pixel` (default, keeps
@@ -91,6 +101,24 @@ See [Fonts & Emoji](../content/fonts.md) for what these do.
 `max-sheet`
 :   The largest glyph sheet side in pixels. `1024` caps a glyph cell at 64 pixels; bigger glyphs shrink or
     are left out.
+
+## `providers`
+
+Used when `/portal convert` names a provider (`ia`, `itemsadder` or `nexo`), or when `convert.source` is
+one. The plugin reads the provider's files for armor and its pack folders (see
+[Usage](usage.md#providers)).
+
+`itemsadder.pack`
+:   Where the ItemsAdder pack is: a path relative to `plugins/Portal/` (or absolute), an `https://` link,
+    or blank. Blank finds `data/resource_pack` in the ItemsAdder folder, or else the newest zip in its
+    `output/` folder (or in its folder). Set it when ItemsAdder is not installed on the same server, or
+    its pack lives elsewhere.
+
+`nexo.pack`
+:   The same for Nexo. Blank finds `pack/` in its folder, else `pack/pack.zip` or `pack.zip`.
+
+The provider's data folder is also where its armor config is read from; with the pack of a provider set
+to another location, that config still comes from the installed plugin.
 
 ## `geyser`
 

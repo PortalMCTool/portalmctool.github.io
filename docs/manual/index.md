@@ -19,10 +19,10 @@ result to Geyser yourself.
     - **Nothing is installed or reloaded for you.** Copy the files into Geyser and reload it after every
       conversion.
     - **No automatic re-conversion** when the pack changes.
-    - **Hooks for item plugins** (ItemsAdder, Nexo, Oraxen...) are planned for the plugin and will not be
-      available here. Today the pack is read as a plain resource pack in both cases: give items outside the
-      `minecraft` namespace a vanilla item in a [content config](../content/config.md) or with
-      `--vanilla-item`.
+    - **Provider hooks are plugin-only.** The plugin can read the armor config of ItemsAdder and Nexo,
+      and the pack folders of ItemsAdder, but a manual conversion cannot: name the pack itself and give
+      items outside the `minecraft` namespace a vanilla item in a [content config](../content/config.md)
+      (`base_item`).
 
 ## Plugin or manual
 
@@ -35,7 +35,7 @@ result to Geyser yourself.
 | Install into Geyser | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } copy by hand |
 | Download the pack from a link | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | [Content config](../content/config.md) (`portal.json`) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
-| Item plugin hooks (ItemsAdder, Nexo...) | :lucide-clock:{ .partial } planned | :lucide-circle-x:{ .no } |
+| Item plugin hooks (ItemsAdder, Nexo) | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } |
 | Needs | A Paper server | JDK 25, or a GitHub account |
 
 ## Two ways

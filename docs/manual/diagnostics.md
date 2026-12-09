@@ -21,7 +21,7 @@ Each line is:
 :   Something was skipped or approximated. The result may be incomplete.
 
 `ERROR`
-:   A requested piece of work could not be done, for example a `vanilla_item` in the content config that does
+:   A requested piece of work could not be done, for example a `base_item` in the content config that does
     not exist.
 
 The location is usually a file in the pack or an item id, so search for the item you are missing.
@@ -69,13 +69,13 @@ Glyph lost texels / left out / did not fit
 ## Warnings worth acting on
 
 "... is not a vanilla item of ..."
-:   The vanilla item named for an item (content config, `--vanilla-item` or `convert.vanilla-item`) does not
-    exist in the Minecraft version used, so the item is skipped. Fix the name in the
+:   The vanilla item named for an item (`base_item` of a `items.modern` entry, `items.base_item`, or a
+    provider) does not exist in the Minecraft version used, so the item is skipped. Fix the name in the
     [content config](../content/config.md).
 
-"items.... matches no item of the pack"
-:   An entry in the content config has an id that is not an item of the pack: use the file under
-    `assets/<namespace>/items/`, for example `example:gems/ruby`.
+"items.modern.... matches no item of the pack" / "items.legacy...."
+:   An entry in the content config has a key that is not an item (or override) of the pack: use the file
+    under `assets/<namespace>/items/`, for example `example:gems/ruby`.
 
 Unknown keys or values in the content config
 :   Typos in `portal.json` are reported and skipped. See [Mistakes it reports](../content/config.md#mistakes-it-reports).
@@ -86,6 +86,15 @@ Unknown keys or values in the content config
 
 Texture cannot be loaded
 :   A texture is missing or not a valid PNG; the placeholder is used. Fix the pack.
+
+Armor warnings
+:   "Armor item without 'equipment' in the content config: only its item icon is converted" means the item is
+    armor but no `equipment` entry was given. "No equipment asset ..." / "has no 'humanoid' layer" /
+    "Texture not found: ..." mean the armor cannot be drawn; the mapping keeps `minecraft:equippable` and
+    `max_stack_size`. See [Armor](../content/items/armor.md).
+
+"Cannot read ..." (a provider YAML)
+:   The ItemsAdder or Nexo config file is not valid YAML; its armor entries are skipped.
 
 Model parent loop, missing model
 :   The pack refers to models that do not exist or refer to themselves.

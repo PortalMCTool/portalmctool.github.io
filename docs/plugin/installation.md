@@ -46,18 +46,20 @@ To build it yourself, see [Building and testing](../developer/building.md):
 1. Put `Portal-<version>.jar` and the PacketEvents jar in `plugins/`.
 2. Start the server. Portal creates `plugins/Portal/config.yml` and the empty folder
    `plugins/Portal/content_configs/`.
-3. Run `/portal convert <pack>` with a link or a path (see [Usage](usage.md)).
+3. Run `/portal convert <pack>` with a link or a path (see [Usage](usage.md)), or `/portal convert` when
+   `convert.source` is set.
 
 ## Files Portal creates
 
 ```text
 plugins/Portal/
 ├── config.yml
+├── font_remap.json         # the remap in use (when the last conversion made one)
 ├── content_configs/        # your content configs: <name>.json, used with --config <name>
 ├── output/                 # the result of the last conversion
 │   ├── <pack name>.mcpack  # the Bedrock resource pack
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
-│   ├── font_remap.json     # characters to replace for Bedrock players (when needed)
+│   ├── font_remap.json     # a copy of the remap, to carry to another server
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack
 ├── cache/                  # vanilla assets, one <version>.zip per Minecraft version
