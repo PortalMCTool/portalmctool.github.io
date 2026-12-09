@@ -55,8 +55,9 @@ configuration): Geyser can only swap in the custom item when the player holds th
   (with all their layers).
 - Animated textures (`.mcmeta`), including per-frame durations.
 - Hand and head positions from the model's `display` settings.
-- Using states: the "using" model of an item (eating, drawing a bow, blocking with a shield) and the stages
-  of `use_duration` (a bow's pull). Crossbows also get their arrow and rocket charged models.
+- Using states include `use_duration` stages for bows, `crossbow/pull` stages for crossbows, and the
+  arrow and rocket models for loaded crossbows. The [Geyser extension](../../plugin/installation.md#geyser-extension-for-quick-charge)
+  adjusts main-hand crossbow animations to Quick Charge.
 - Armor on the body when the content config gives the item an `equipment` entry: the layers of its
   equipment asset are drawn with Bedrock's armor geometry. See [Armor](armor.md).
 - Player animations: custom bows, crossbows and shields move the player's arms like the vanilla ones

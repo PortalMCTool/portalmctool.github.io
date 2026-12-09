@@ -49,6 +49,22 @@ To build it yourself, see [Building and testing](../developer/building.md):
 3. Run `/portal convert <pack>` with a link or a path (see [Usage](usage.md)), or `/portal convert` when
    `convert.source` is set.
 
+## Geyser extension for Quick Charge
+
+The extension synchronizes the charge time of custom crossbows. Build it with a JDK 25 toolchain.
+The build uses Geyser 2.12.1-SNAPSHOT.
+
+```powershell
+.\gradlew.bat :extension-geyser:jar
+# extension-geyser/build/libs/Portal-Geyser-<version>.jar
+```
+
+Put the extension JAR in the `extensions/` directory of the Geyser instance that serves Bedrock players,
+including when Geyser runs on Velocity or BungeeCord. The extension runs without a configuration file.
+Convert the pack again with the updated converter, install the new pack and mapping in Geyser, then
+restart Geyser to load the extension. Crossbow pull stages use the vanilla 25-tick duration when the
+extension is absent.
+
 ## Files Portal creates
 
 ```text
