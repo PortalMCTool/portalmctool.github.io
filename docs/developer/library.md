@@ -100,13 +100,13 @@ output/
 | `clean` | `false` | Delete the previous `pack/` and mapping first. |
 | `fonts` | `FontOptions.defaults()` | `FontOptions.disabled()` skips fonts; `withRemap`, `withScaling`, `withMaxSheet`. |
 | `sounds` | `SoundOptions.defaults()` | Converts the pack's `sounds.json` with the bundled Geyser sound table. `SoundOptions.disabled()` skips sounds. |
-| `playerAnimations` | `true` | Write the first-person swing fix and the player animation controllers for custom bows, crossbows and shields. |
+| `playerAnimations` | `true` | Write the first-person swing with its player entity and the animation controllers for custom bows, crossbows and shields. |
 | `uuids` | random | Supplier of manifest UUIDs; inject a fixed one in tests. |
 
 `ConversionResult` counts what was written: `items`, `variants` and the skipped ones, `files`, `fontPages`,
 `fontGlyphs`, `fontRemapped`, `soundEvents` (sound definitions), `soundFiles` (audio files copied),
-`soundBytes` (their size), `playerFiles` (0 to 3: the swing fix, the animation controllers, and the player
-entity with a crossbow) and `armorItems` (items also drawn on the body). `isEmpty()` is `true` only when
+`soundBytes` (their size), `playerFiles` (the swing fix with its player entity and, for tagged items,
+the animation controllers) and `armorItems` (items also drawn on the body). `isEmpty()` is `true` only when
 there is no variant, glyph or sound.
 
 `PackOptions.withTargetFormat(n)` picks the overlays for a resource pack format. `PackFormats.versionOf(n)`

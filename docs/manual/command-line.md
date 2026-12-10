@@ -58,7 +58,7 @@ paths are resolved from there. The arguments are those of the plugin's
 | `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
 | `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
-| `--no-player-animations` | | Do not replace the first-person arm swing or the player's animation controllers for custom bows, crossbows and shields. See [`convert.player-animations`](../plugin/configuration.md#convert). |
+| `--no-player-animations` | | Omit the first-person swing, its player entity, and the animation controllers for custom bows, crossbows and shields. See [`convert.player-animations`](../plugin/configuration.md#convert). |
 
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
 are read for that format. A pack that declares no known format uses the latest release, with a warning.
@@ -91,7 +91,7 @@ fonts     12 glyphs on 1 pages, 19 characters to replace for Bedrock players
 remap     output_test/convert/font_remap.json (the server applies it; without it those characters show Bedrock's own glyphs)
 sounds    24 definitions, 31 audio files (2.3 MB), names from GeyserMC/mappings@6e7d6c5573
 armor     3 items are also drawn on the body (equipment of the content config)
-player    2 files: the first-person arm swing and the player's animation controllers (and, with a crossbow, the minecraft:player entity) (--no-player-animations leaves them out)
+player    3 files: the first-person arm swing and player entity, plus the player's animation controllers (--no-player-animations leaves them out)
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)
 mapping   output_test/convert/items_mapping.json
 check     every geometry, texture, animation and render controller exists

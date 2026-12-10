@@ -73,12 +73,11 @@ download:
 
 `player-animations`
 :   Make custom bows, crossbows and shields move the player's arms like the vanilla ones (drawing,
-    charging, blocking), and make custom items swing in first person. Bedrock picks these animations by
-    the item's name, so the pack replaces the player's animation controllers, and with a crossbow also
-    the player entity (`minecraft:player`). The swing fix overrides a vanilla animation, so it applies
-    to every attachable, including vanilla armor (its author calls the effect small there). These files
-    are only added when the pack has at least one converted item. Turn it off when another pack on the
-    server replaces the same files.
+    charging, blocking), and make custom items swing in first person. Every pack with a converted item
+    gets the swing animation and `entity/player.entity.json`, which supplies the swing's rotation factor.
+    Packs with custom bows, crossbows or shields also get the player's animation controllers. The swing
+    fix applies to every attachable, including vanilla armor. Turn this option off when another pack
+    replaces these files.
 
 ### `convert.fonts`
 

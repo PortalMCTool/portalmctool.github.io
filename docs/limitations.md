@@ -27,7 +27,7 @@ Portal is early software. This page lists what is not done, and what is done but
 ## Providers
 
 The plugin reads **ItemsAdder** and **Nexo**: their pack, their armor config (`equipments` /
-`armors_rendering`, `Components.equippable`, `Pack.CustomArmor`) and, for ItemsAdder, its
+`armors_rendering`, `Components.equippable`, `CustomArmor` or `Pack.CustomArmor`) and, for ItemsAdder, its
 `contents/*/resourcepack` folders. Other item plugins (Oraxen...) are not read: convert their pack as a
 plain resource pack with a [content config](content/config.md). A [manual conversion](manual/index.md) has
 no provider hooks at all.

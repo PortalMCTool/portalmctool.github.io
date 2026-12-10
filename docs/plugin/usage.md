@@ -62,11 +62,13 @@ versions.
 
 - The pack is `providers.<provider>.pack` from `config.yml` when set; otherwise the plugin finds the
   generated pack in the provider's data folder. For ItemsAdder it checks `data/resource_pack` and
-  then the newest ZIP in `output/`. For Nexo it checks `pack/`, `pack/pack.zip` and `pack.zip`
+  then the newest ZIP in `output/`. For Nexo it checks `pack/pack.zip`, `pack.zip` and `pack/`
   in that order. A pack directory must contain `assets/` and `pack.mcmeta`.
 - The armor config of the provider is read from its YAML and used **below** your `portal.json`: an entry
   of your file always wins. Provider entries can also match the model of a variant, since ItemsAdder
   generates every variant of an item under one vanilla item.
+- `/portal convert nexo` also reads the `material` of each Nexo item from `items/`. It uses that material
+  as the vanilla base for its generated item definition, including custom `Components.item_model` IDs.
 - For ItemsAdder, the folders `contents/*/resourcepack` are read below the generated pack, so a texture
   the generated pack did not copy (armor layers, for one) is still found.
 - When the plugin is not installed and no pack is configured, the command says to set

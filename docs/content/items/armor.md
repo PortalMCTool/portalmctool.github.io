@@ -99,8 +99,14 @@ With ItemsAdder or Nexo, the plugin reads the armor of their items itself and ad
 - **ItemsAdder**: `equipments` (modern) or `armors_rendering` (older), the `equipment.id` of the item
   (or `specific_properties.armor.custom_armor`), the slot, and the protection from
   `equipment.slot_attribute_modifiers.armor`.
-- **Nexo**: `Components.equippable` (slot, `asset_id` or `model`), `Pack.CustomArmor.layer1`/`layer2`
-  and the armor `AttributeModifiers`.
+- **Nexo** uses `Components.equippable.asset_id` or `model` to read the shared equipment asset
+  from the generated Java pack, with `CustomArmor.id` as the default for a shared set. Portal can also
+  read `CustomArmor.layer1` or `layer2` (including the older `Pack.CustomArmor` paths).
+  Protection comes from additive armor modifiers that apply to the equipped slot.
+
+For 3D hats, Portal reads ItemsAdder’s `behaviours.hat: true` or Nexo’s `Components.equippable.slot: HEAD`
+without an armor asset or layer. The mapping keeps the base item (including `PAPER`), sets the head slot
+and a stack size of one, and the attachable uses the item model’s head transform.
 
 ## Limits
 
@@ -111,7 +117,7 @@ With ItemsAdder or Nexo, the plugin reads the armor of their items itself and ad
   the colour of each item stack.
 - No armor trims.
 - Only humanoid armor: no armor for babies, horses or wolves.
-- The armor uses Bedrock's vanilla armor geometry and material; the model of the item is not worn.
+- Layered armor uses Bedrock's vanilla armor geometry and material.
 
 If the armor does not show up, see
 [Troubleshooting](../../plugin/troubleshooting.md#armor-does-not-show-on-the-player).

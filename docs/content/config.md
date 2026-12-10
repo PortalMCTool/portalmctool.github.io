@@ -118,6 +118,13 @@ When the pack is a provider, the plugin reads what ItemsAdder or Nexo says about
 items and adds those entries below your config. An entry of your file always wins; a field is not
 merged across the two configs either.
 
+For Nexo, `material` in the item's YAML, including values inherited from item templates, provides
+`base_item` for its 1.21.4+ definitions. Portal uses
+`Components.item_model` when set. Otherwise, it matches the default `nexo:<item_id>` and the generated
+item ID derived from `Pack.model`. Several materials can share the same item definition.
+For armor that uses Custom Model Data, Portal matches the declared `Pack.custom_model_data` or model
+path within the armor's base material.
+
 Provider entries can also match the **model of a variant** instead of an item id. ItemsAdder
 generates every variant of an item under one vanilla item, so the id alone would not tell them
 apart. This matching is only used by provider entries; you cannot write it in `portal.json`.
