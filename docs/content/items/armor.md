@@ -14,7 +14,7 @@ to draw it on the player or mob while it is worn. Portal does that when the
 - The armor texture, from an equipment asset or, for a pack before 1.21.4, a texture you name.
 - The layers of that asset: `humanoid` for the helmet, chestplate and boots, `humanoid_leggings` for
   leggings. Several layers are stacked in order, like Java does.
-- A dyeable layer is tinted with the colour the asset declares for undyed items.
+- Dyeable layers use the stack's dye colour when worn and the equipment asset's colour before dyeing.
 - An attachable that wears the armor: Bedrock's vanilla armor geometry for the slot, the armor
   material and its own render controller. The held-item parts only run while the item is **not**
   worn, and the player's skin layer below the armor is hidden.
@@ -65,8 +65,9 @@ An equipment asset is `assets/<namespace>/equipment/<id>.json`:
 
 - For Minecraft 1.21.2 and 1.21.3 the file is under `assets/<namespace>/models/equipment/<id>.json`
   instead. Portal tries both, pack first and vanilla second.
-- A layer may be dyeable: `"dyeable": true`, or `"dyeable": { "color_when_undyed": 10511680 }`. The
-  layer is tinted with that colour.
+- A layer can use `"dyeable": { "color_when_undyed": 10511680 }` to specify an undyed colour.
+  Use `"dyeable": {}` for an overlay that appears when the stack is dyed. Portal also accepts
+  `"dyeable": true` as shorthand for the default leather colour.
 - A layer with `"use_player_texture": true` is the player's own skin. A Bedrock pack cannot do that,
   so it is left out with a warning.
 
@@ -127,13 +128,26 @@ the same entity can conflict. Geyser's horse inventory screen can reject custom 
 Test equipping the item through interaction as well.
 [Geyser issue #6535](https://github.com/GeyserMC/Geyser/issues/6535)
 
+## Dye
+
+Portal writes the Geyser v2 dyeable mapping when a model uses `minecraft:dye` or its equipment asset
+has a dyeable layer. This requires a Geyser build with dyeable custom items. A dyeable item model can
+have a separate inventory icon whose mask marks the pixels that receive the stack's colour.
+[Geyser custom items](https://geysermc.org/wiki/geyser/custom-items/#bedrock-options)
+
+Held items and items displayed on armor stands use Bedrock's dye material. In a flat model, the
+layer index selects the tint. In a 3D model, each face's `tintindex` selects it. A face can
+therefore keep its original colour even when it shares a sprite with a dyed face.
+
+When worn, layers marked `dyeable` in the Java equipment asset use Bedrock's leather armor
+materials. Layers with a fixed colour in the equipment asset keep that colour, including on items
+with a dyeable inventory icon.
+
 ## Limits
 
 - Only items with an `equipment` entry are drawn on the body. A vanilla armor item without one keeps
   its icon only, with a warning.
 - No elytra wings: an elytra is converted as its icon only.
-- No dye colour per item: a dyeable layer always uses its undyed colour, since the pack cannot know
-  the colour of each item stack.
 - No armor trims.
 - Mob armor is drawn on adult wolves, horses, zombie horses, llamas and trader llamas.
 

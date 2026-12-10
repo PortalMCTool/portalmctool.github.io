@@ -12,10 +12,10 @@ What Portal converts today, and how far:
 | :lucide-sword: | [Items](items/index.md) | :lucide-circle-check:{ .ok } Supported | 1.21.4+ item definitions and `custom_model_data` overrides; 3D models, sprites, animated textures, using and charging states. |
 | :lucide-smile: | [Fonts & Emoji](fonts.md) | :lucide-circle-check:{ .ok } Supported | Bitmap fonts become Bedrock glyph sheets. Moved glyphs need the [plugin](../plugin/index.md) to show. |
 | :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. Some vanilla sounds the Bedrock client plays by itself cannot be replaced. |
-| :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. No tint. |
+| :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. Supports constant and dye tints. |
 | :lucide-panels-top-left: | GUI | :lucide-circle-alert:{ .partial } Partly | Only glyphs drawn in fonts. Menus and container backgrounds are left out. |
 | :lucide-box: | Blocks | :lucide-circle-x:{ .no } Not yet | |
-| :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, and llama carpets. Elytra wings, trims and per-item dye colors are outside current support. |
+| :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, and llama carpets. Supports dyeable layers on equipped armor. Elytra wings and trims are outside current support. |
 | :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
 | :lucide-languages: | Languages, shaders | :lucide-circle-x:{ .no } Not yet | |
 

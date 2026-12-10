@@ -42,7 +42,13 @@ If the model cannot be drawn (no visible pixel, more than 4096 elements, an erro
 used as the icon and a warning is written. This happens to ModelEngine bones, which are placed far from the
 centre of the slot.
 
+## Tint
+
+For 1.21.4+ Java definitions, `minecraft:constant` and `minecraft:dye` apply to the layer or face
+with the corresponding tint index. A dyeable model gets a default icon and a masked icon.
+See [Dye](armor.md#dye) for the Geyser requirement.
+
 ## Not handled
 
-- Tint: a grass block's top stays grey.
+- Other tint sources, including biome grass and `custom_model_data.colors`.
 - Models drawn by the game's code (`builtin/entity`, such as chests and shields), which are not converted.
