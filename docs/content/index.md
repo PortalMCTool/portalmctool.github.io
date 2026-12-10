@@ -15,7 +15,7 @@ What Portal converts today, and how far:
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. No tint. |
 | :lucide-panels-top-left: | GUI | :lucide-circle-alert:{ .partial } Partly | Only glyphs drawn in fonts. Menus and container backgrounds are left out. |
 | :lucide-box: | Blocks | :lucide-circle-x:{ .no } Not yet | |
-| :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Armor items with an `equipment` entry are also drawn on the body. No trims, elytra wings, dye colour or baby/animal armor; an elytra is its icon only. |
+| :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, and llama carpets. Elytra wings, trims and per-item dye colors are outside current support. |
 | :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
 | :lucide-languages: | Languages, shaders | :lucide-circle-x:{ .no } Not yet | |
 

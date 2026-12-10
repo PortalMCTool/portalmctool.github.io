@@ -6,7 +6,7 @@ icon: lucide/shield
 # Armor
 
 A custom armor item is still an item: it has a model, an icon and a vanilla item. But Bedrock also has
-to draw it **on the player's body** while it is worn. Portal does that when the
+to draw it on the player or mob while it is worn. Portal does that when the
 [content config](../config.md) gives the item an `equipment` entry.
 
 ## What is converted
@@ -45,8 +45,8 @@ players can wear it.
 
 | Field | |
 |---|---|
-| `slot` | Required. `head`, `chest`, `legs` or `feet`. |
-| `asset` | The equipment asset to read, for example `example:ruby`. |
+| `slot` | Required. `head`, `chest`, `legs`, `feet` or `body`. |
+| `asset` | The equipment asset to read. Required for `body`. |
 | `texture` | An armor texture instead, for a pack before 1.21.4, such as `minecraft:models/armor/leather_layer_1`. When both are given, the asset wins. |
 | `protection` | Armor points shown on Bedrock. `0` (the default) leaves the protection value out. |
 
@@ -76,7 +76,7 @@ A layer texture is an id below `textures/`, for example `example:entity/equipmen
 `assets/example/textures/entity/equipment/humanoid/ruby.png`.
 
 If `textures/<id>.png` does not exist, Portal also tries
-`entity/equipment/<humanoid|humanoid_leggings>/<path>`: ItemsAdder writes the bare name of the layer
+`entity/equipment/<layer>/<path>`. ItemsAdder writes the bare name of the layer
 (`example:ruby`), while the file sits in the folder of the layer. A texture that is still missing is
 reported, and the armor is not drawn.
 
@@ -108,6 +108,25 @@ For 3D hats, Portal reads ItemsAdder’s `behaviours.hat: true` or Nexo’s `Com
 without an armor asset or layer. The mapping keeps the base item (including `PAPER`), sets the head slot
 and a stack size of one, and the attachable uses the item model’s head transform.
 
+## Mob armor
+
+Use `equipment.slot: body` with an equipment asset. Nexo supplies this through
+`Components.equippable.slot: BODY` and its asset ID. Portal uses the item's Bedrock ID to select the
+attachable when equipped.
+
+| Java layer | Bedrock wearer |
+|---|---|
+| `wolf_body` | Adult wolf |
+| `horse_body` | Adult horse and zombie horse |
+| `llama_body` or `llama_swag` | Adult llama and trader llama |
+
+For horse armor and llama carpets, the generated pack overrides the matching client entity to enable
+attachables. For a Nexo item with an explicit `Components.equippable.allowed_entity_types` list,
+include `ZOMBIE_HORSE` to let players equip it on a zombie horse. A resource pack that overrides
+the same entity can conflict. Geyser's horse inventory screen can reject custom item IDs.
+Test equipping the item through interaction as well.
+[Geyser issue #6535](https://github.com/GeyserMC/Geyser/issues/6535)
+
 ## Limits
 
 - Only items with an `equipment` entry are drawn on the body. A vanilla armor item without one keeps
@@ -116,8 +135,7 @@ and a stack size of one, and the attachable uses the item model’s head transfo
 - No dye colour per item: a dyeable layer always uses its undyed colour, since the pack cannot know
   the colour of each item stack.
 - No armor trims.
-- Only humanoid armor: no armor for babies, horses or wolves.
-- Layered armor uses Bedrock's vanilla armor geometry and material.
+- Mob armor is drawn on adult wolves, horses, zombie horses, llamas and trader llamas.
 
 If the armor does not show up, see
 [Troubleshooting](../../plugin/troubleshooting.md#armor-does-not-show-on-the-player).

@@ -81,8 +81,9 @@ The wrong Minecraft version or overlays are used
 3. Does it have the layer of the slot? `humanoid` for head, chest and feet, `humanoid_leggings` for legs.
 4. Does the layer texture exist? Search `diagnostics.txt` for "Texture not found". With ItemsAdder, run
    `/iazip` to regenerate its pack, then convert again: Portal also looks under
-   `entity/equipment/<humanoid|humanoid_leggings>/` when the name is bare.
-5. Is `equipment.slot` right (`head`, `chest`, `legs`, `feet`)?
+   `entity/equipment/<layer>/` when the name is bare.
+5. Is `equipment.slot` right (`head`, `chest`, `legs`, `feet`)? Mob armor uses `body` and a
+   [mob equipment layer](../content/items/armor.md#mob-armor).
 6. Did the report have an `Armor: n` line? Without it, no item was drawn on the body.
 7. The mapping keeps `minecraft:equippable` and `max_stack_size: 1` even when the texture is missing, so the
    item can be worn but is invisible.

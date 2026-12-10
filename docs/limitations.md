@@ -35,7 +35,7 @@ no provider hooks at all.
 ## Not converted
 
 - Blocks, entities, languages, shaders and GUI textures. Also elytra wings (an elytra is its icon only),
-  armor trims, per-item dye colours, and armor for babies, horses or wolves. Only items, fonts, sounds,
+  armor trims, per-item dye colours, and armor for baby mobs. Only items, fonts, sounds,
   armor on the body and the pack icon are converted. See [Armor](#armor).
 - The vanilla sounds the Bedrock client plays by itself (a pack cannot replace them), vanilla audio files
   and sound subtitles. See [Sounds](content/sounds.md#limitations).
@@ -47,13 +47,13 @@ no provider hooks at all.
 
 ## Armor
 
-Armor is drawn on the player only when the content config gives the item an `equipment` entry (or a
-provider adds one). What it cannot do:
+Armor is drawn on the player or a supported mob when the content config gives the item an `equipment`
+entry or a provider adds one.
 
 - elytra wings: an elytra is its icon only;
 - a dye colour per item: a dyeable layer always uses the colour it declares for undyed items;
 - armor trims;
-- armor for babies, horses or wolves: only the humanoid armor is drawn;
+- body armor for types other than adult wolves, horses, zombie horses, llamas and trader llamas;
 - layers that use the player's own texture.
 
 The item itself still converts (model, icon, mapping) when the armor cannot be drawn. See

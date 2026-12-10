@@ -169,9 +169,10 @@ Every entry of `items.modern` and `items.legacy` takes the same fields, except `
 :   The creative menu group, such as `itemGroup.name.sword`.
 
 `equipment`
-:   Draw the item as armor on the player: see [Armor](items/armor.md). An object with `slot`
-    (`head`, `chest`, `legs` or `feet`), `protection` (armor points, `0` by default), and `asset`
-    (an equipment asset) or `texture` (an armor texture, for a pack before 1.21.4).
+:   Draw the item as [armor](items/armor.md) on the player or a supported mob. An object with `slot`
+    (`head`, `chest`, `legs`, `feet` or `body`), `protection` (armor points, `0` by default), and
+    `asset` (an equipment asset) or `texture` (an armor texture, for a pack before 1.21.4).
+    The `body` slot requires an asset with a supported mob layer.
 
 `components`
 :   Raw Geyser item components, written to the mapping as they are, for example
@@ -233,7 +234,8 @@ skips it.
 | `creative_category` is not one of the known ones | `<path>.creative_category '<x>' is not one of none, construction, nature, equipment, items; Geyser may reject it` |
 | `creative_group` is not a text | `<path>.creative_group must be a non-empty text` |
 | `equipment` is not an object | `<path>.equipment must be an object with 'slot' and 'asset'` |
-| `equipment.slot` is missing or unknown | `<path>.equipment.slot must be head, chest, legs or feet; equipment ignored` |
+| `equipment.slot` is missing or unknown | `<path>.equipment.slot must be head, chest, legs, feet or body; equipment ignored` |
+| `equipment.slot` is `body` without an asset | `<path>.equipment needs an asset for the body slot; equipment ignored` |
 | `equipment.asset` or `equipment.texture` is not an id | `<path>.equipment.asset must be an equipment asset id; ignored` / `<path>.equipment.texture must be a texture id; ignored` |
 | `equipment` has neither `asset` nor `texture` | `<path>.equipment needs an asset or a texture; equipment ignored` |
 | `equipment.protection` is not a number or negative | `<path>.equipment.protection must be a number` / `... must not be negative; using 0` |
