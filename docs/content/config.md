@@ -193,22 +193,6 @@ For each item, the first that applies wins:
 Pick the vanilla item your server really gives players for that custom item (see your item plugin's
 configuration): Geyser can only swap in the custom item while the player holds that vanilla item.
 
-## Old format
-
-The old layout (`items.exclude`, `items.map`, `vanilla_item`) is not supported. Those keys are
-unknown now, so they are reported and ignored:
-
-| Old | New |
-|---|---|
-| `"items": { "exclude": ["modelengine"] }` | `"items": { "modern": { "modelengine:*": { "exclude": true } } }` |
-| `"items": { "map": { "example:ruby": { "vanilla_item": "diamond" } } }` | `"items": { "modern": { "example:ruby": { "base_item": "diamond" } } }` |
-| `vanilla_item` as the default of the rest | `items.base_item` |
-| A legacy item in `items.map` | No replacement for `vanilla_item`: an override keeps its Java item. Use `items.legacy` for `exclude`, names, creative menu and `equipment`. |
-
-The old `items.exclude` also left out variants of other items whose model was in that namespace.
-`items.modern` only leaves out the definitions it matches; leave out legacy overrides separately
-with `items.legacy`.
-
 ## Mistakes it reports
 
 A config never stops a conversion over a single bad value; it reports it in `diagnostics.txt` and
