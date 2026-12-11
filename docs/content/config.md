@@ -116,7 +116,12 @@ it would display differently from Java. The entry is still read for its other fi
 
 When the pack is a provider, the plugin reads what ItemsAdder or Nexo says about the armor of its
 items and adds those entries below your config. An entry of your file always wins; a field is not
-merged across the two configs either.
+merged across the two configs either. The one exception is the display entity of a thrown trident:
+the plugin still shows the item on it whatever you set, so that part keeps coming from the provider.
+
+Because your entry wins whole, a pattern such as `"*"` or `"myserver:*"` also hides the armor, base
+item or display entity the provider gives the items it matches. Portal reports each such pattern
+once in `diagnostics.txt`; give those items their own exact entries, or narrow the pattern.
 
 For Nexo, `material` in the item's YAML, including values inherited from item templates, provides
 `base_item` for its 1.21.4+ definitions. Portal uses
@@ -230,6 +235,7 @@ skips it.
 | `base_item` is not a vanilla item of the version used | Error on that item: `'<x>' is not a vanilla item of <version>`. The item is skipped unless it is a vanilla item itself. |
 | A component is one the converter sets for armor | `components.<key> is set by the converter for this armor item; the content config value is ignored` |
 | `format_version` is not `1` | `format_version is <x> but only 1 is known; reading the file as version 1` |
+| A pattern hides what a provider says about some items | `The entry '<pattern>' hides what the plugin's config says about <n> variants (armor, base item, display entity): ...` |
 
 These stop the conversion instead:
 

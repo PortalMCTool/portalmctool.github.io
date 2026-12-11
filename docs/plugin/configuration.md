@@ -54,7 +54,9 @@ download:
 ## `convert`
 
 `name`
-:   The pack name Bedrock players see. Also names the `.mcpack` file.
+:   The pack name Bedrock players see. Also names the `.mcpack` file. After you change it, delete the
+    `.mcpack` with the old name from Geyser's `packs/` folder: Portal does not remove it, and Geyser
+    would load both packs.
 
 `icon-size`
 :   Size in pixels of the inventory icons drawn for 3D items, from `16` to `1024`. A bigger icon is the same
