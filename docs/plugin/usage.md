@@ -87,7 +87,8 @@ The conversion runs on its own thread; the server keeps running. Only one runs a
 4. The content config is read: `--config`, else the pack's `portal.json`, else none. The config of the
    provider, if any, is added below it.
 5. Items, fonts and sounds are converted into `plugins/Portal/output/`, replacing the previous result.
-6. The `.mcpack` is written and, when `geyser.install` is on, copied into Geyser's folders.
+6. Portal writes the `.mcpack` and any mappings. With `geyser.install` enabled and a known Geyser folder,
+   Portal also installs these files. See [Geyser file locations](geyser.md#what-portal-copies).
 7. After a successful install, the new font remap is saved to `plugins/Portal/font_remap.json` and
    applied to Bedrock players. With automatic installation disabled, this happens when the conversion
    succeeds.

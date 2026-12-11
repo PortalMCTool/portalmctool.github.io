@@ -100,7 +100,7 @@ output/
 | `clean` | `false` | Delete the previous `pack/` and mapping first. |
 | `fonts` | `FontOptions.defaults()` | `FontOptions.disabled()` skips fonts; `withRemap`, `withScaling`, `withMaxSheet`. |
 | `sounds` | `SoundOptions.defaults()` | Converts the pack's `sounds.json` with the bundled Geyser sound table. `SoundOptions.disabled()` skips sounds. |
-| `playerAnimations` | `true` | Write the first-person swing with its player entity and the animation controllers for custom bows, crossbows and shields. |
+| `playerAnimations` | `true` | Write the first-person swing with its player entity and the animation controllers for custom bows, crossbows, shields and tridents. |
 | `uuids` | random | Supplier of manifest UUIDs; inject a fixed one in tests. |
 
 `ConversionResult` counts what was written: `items`, `variants` and the skipped ones, `files`, `fontPages`,

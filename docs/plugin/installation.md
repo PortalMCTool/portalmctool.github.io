@@ -51,7 +51,8 @@ To build it yourself, see [Building and testing](../developer/building.md):
 
 ## Geyser extension for Quick Charge
 
-The extension synchronizes the charge time of custom crossbows. Build it with a JDK 25 toolchain.
+The extension synchronizes the charge time of custom crossbows. With GeyserDisplayEntity installed,
+it also synchronizes the angle of ItemsAdder tridents in flight and after impact. Build it with a JDK 25 toolchain.
 The build uses Geyser 2.12.1-SNAPSHOT.
 
 ```powershell
@@ -75,6 +76,7 @@ plugins/Portal/
 ├── output/                 # the result of the last conversion
 │   ├── <pack name>.mcpack  # the Bedrock resource pack
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
+│   ├── portal_displays.yml # GeyserDisplayEntity mapping for ItemsAdder or Nexo tridents, when present
 │   ├── font_remap.json     # a copy of the remap, to carry to another server
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack

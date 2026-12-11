@@ -72,10 +72,10 @@ download:
     See [Sounds](../content/sounds.md).
 
 `player-animations`
-:   Make custom bows, crossbows and shields move the player's arms like the vanilla ones (drawing,
+:   Make custom bows, crossbows, shields and tridents move the player's arms like the vanilla ones (drawing,
     charging, blocking), and make custom items swing in first person. Every pack with a converted item
     gets the swing animation and `entity/player.entity.json`, which supplies the swing's rotation factor.
-    Packs with custom bows, crossbows or shields also get the player's animation controllers. The swing
+    Packs with custom bows, crossbows, shields or tridents also get the player's animation controllers. The swing
     fix applies to every attachable, including vanilla armor. Turn this option off when another pack
     replaces these files.
 
@@ -122,7 +122,8 @@ to another location, that config still comes from the installed plugin.
 ## `geyser`
 
 `install`
-:   Copy the result into Geyser's `packs/` and `custom_mappings/` folders after each conversion. See
+:   Install the Bedrock pack, item mapping and any ItemsAdder or Nexo projectile mapping in Geyser's data folder.
+    A copy of each generated file is available in `plugins/Portal/output/`. See
     [Geyser](geyser.md).
 
 `folder`

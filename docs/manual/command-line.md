@@ -58,7 +58,7 @@ paths are resolved from there. The arguments are those of the plugin's
 | `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
 | `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
-| `--no-player-animations` | | Omit the first-person swing, its player entity, and the animation controllers for custom bows, crossbows and shields. See [`convert.player-animations`](../plugin/configuration.md#convert). |
+| `--no-player-animations` | | Omit the first-person swing, its player entity, and the animation controllers for custom bows, crossbows, shields and tridents. See [`convert.player-animations`](../plugin/configuration.md#convert). |
 
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
 are read for that format. A pack that declares no known format uses the latest release, with a warning.

@@ -21,10 +21,11 @@ With `geyser.install: true` and a known Geyser folder, every successful conversi
 |---|---|
 | `<pack name>.mcpack` | `packs/<pack name>.mcpack` |
 | `items_mapping.json` | `custom_mappings/portal_items.json` |
+| `portal_displays.yml` (ItemsAdder or Nexo trident projectiles) | `extensions/geyserdisplayentity/Mappings/portal_displays.yml` |
 
-`custom_mappings/portal_items.json` is the only Geyser file Portal writes. When a conversion has no items
-(only fonts or sounds), it is deleted so Geyser does not map items that no longer exist. Other files in `packs/` and
-`custom_mappings/` are left alone.
+A successful automatic install removes Portal's previous mapping file when the new pack has no
+items for that mapping. For example, converting a pack without custom trident displays removes
+the previously installed `portal_displays.yml`.
 
 !!! note "Renaming the pack"
 
@@ -37,7 +38,8 @@ are and you copy them yourself.
 
 ## Loading it
 
-Geyser reads both folders when it starts. After a conversion run `/geyser reload` or restart the server.
+Restart the server or proxy running Geyser to load all files together. To reload in place, run
+`/geyser reload` and, when using GeyserDisplayEntity, `/geyserdisplayentity reload`.
 
 Every conversion gives the pack new random UUIDs. This is on purpose: Bedrock clients and Geyser cache a pack
 by UUID and version, so a fixed UUID would show the old content after a re-conversion.
@@ -46,7 +48,8 @@ by UUID and version, so a fixed UUID would show the old content after a re-conve
 
 Portal has to run on the Paper server, but it can still produce the files for a Geyser that runs elsewhere:
 set `geyser.install: false` (or point `geyser.folder` to a shared folder) and copy the `.mcpack` and
-`items_mapping.json` to that Geyser's `packs/` and `custom_mappings/`.
+`items_mapping.json` to that Geyser's `packs/` and `custom_mappings/`. If the output includes
+`portal_displays.yml`, copy it to `extensions/geyserdisplayentity/Mappings/` on the same Geyser instance.
 
 The text rewriting only works where Portal can ask Floodgate or Geyser whether a player is on Bedrock, so
 that server needs Floodgate or Geyser-Spigot.
