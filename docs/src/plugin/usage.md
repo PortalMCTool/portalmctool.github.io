@@ -11,6 +11,7 @@ as `/portal status`.
 | Command | What it does |
 |---|---|
 | `/portal convert [pack] [options]` | Converts a pack in the background. |
+| `/portal export <pack> [options]` | Saves an editor project in `plugins/Portal/output/pack.portal`. |
 | `/portal reload` | Reads `config.yml` and `font_remap.json` again. Does not convert. |
 | `/portal status` | Shows whether a conversion runs, the last result and the font remap in use. |
 
@@ -122,6 +123,26 @@ warnings and errors. See [Reading diagnostics](../manual/diagnostics.md).
 | `The ItemsAdder plugin is not installed: ...` / `No pack of ItemsAdder was found in ...` | A provider was named but its pack could not be found; set `providers.<provider>.pack`. |
 
 Each of these is followed by the usage line.
+
+## `/portal export`
+
+Use a pack path, an HTTPS link or a [provider](#providers). The pack argument is required.
+
+```text
+/portal export pack.zip
+/portal export ia --config portal
+/portal export nexo --version 1.21.4
+```
+
+`--config portal` selects `plugins/Portal/content_configs/portal.json` and replaces the pack's own
+config. If the named file is missing, the export fails. Omit `--config` to use the pack's
+`portal.json` or start with an empty config. The optional `--version` works as it does for
+[`/portal convert`](#portal-convert).
+
+The [editor archive](../manual/command-line.md#editor-archive) and `export-diagnostics.txt` go to
+`plugins/Portal/output/`. Export runs on the conversion worker, so only one export or conversion
+can run at a time. It leaves the active font remap, Geyser installation and last conversion intact.
+Provider settings are stored as hints alongside the catalog entries, separate from your config.
 
 ## `/portal reload`
 

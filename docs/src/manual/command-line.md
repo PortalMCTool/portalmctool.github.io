@@ -40,6 +40,46 @@ paths are resolved from there. The arguments are those of the plugin's
     ./gradlew :core:convertPack --args="https://www.dropbox.com/s/abc123/pack.zip?dl=0 --version 1.21.4"
     ```
 
+## Editor archive
+
+Run `:core:exportPack` to create `output_test/export/pack.portal` and `export-diagnostics.txt`
+without starting a server.
+
+=== "Windows (PowerShell)"
+
+    ```powershell
+    .\gradlew.bat :core:exportPack --args="my_pack.zip"
+    .\gradlew.bat :core:exportPack --args="my_pack.zip --config portal"
+    ```
+
+=== "Linux / macOS"
+
+    ```bash
+    ./gradlew :core:exportPack --args="my_pack.zip"
+    ./gradlew :core:exportPack --args="my_pack.zip --config ./custom.json"
+    ```
+
+The input can be a ZIP file, a directory or an HTTPS link. The task accepts `--config`,
+`--overlay`, `--version`, `--format`, `--out`, `--cache`, `--name` and `--size` from the
+[options below](#options). Only the [plugin command](../plugin/usage.md#portal-export)
+can resolve ItemsAdder and Nexo providers. An explicit config replaces the embedded one.
+If neither exists, the project starts with an empty version 1 config.
+
+`pack.portal` is a ZIP archive. Its catalog includes excluded entries so you can enable them again.
+
+| Entry | Contents |
+|---|---|
+| `manifest.json` | Archive format version, converter version, pack name, Minecraft version and pack format. |
+| `portal.json` | Your editable config, including patterns and unrecognized fields. |
+| `items.json` | Modern definitions and legacy custom model data entries with their variants. |
+| `blocks.json` | Changed block states, their model parts and a preview of the first model. |
+| `fonts.json` | Java font IDs, characters, bitmap regions, heights and ascents. |
+| `icons/` | Rendered PNG thumbnails for items, blocks and glyphs. |
+| `textures/fonts/` | Original bitmap sheets with transparent padding preserved. |
+
+Exporting a catalog does not install a pack or change the conversion output. Use
+[`convertPack`](#run-it) with the edited `portal.json` to produce the Bedrock files.
+
 ## Options
 
 | Option | Default | What it does |
