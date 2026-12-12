@@ -1,4 +1,5 @@
-/site/
-/.venv/
-/.cache/
+/build/
+/docs/site/
+/docs/.venv/
+/docs/.cache/
 __pycache__/

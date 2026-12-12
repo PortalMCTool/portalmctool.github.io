@@ -1,8 +1,8 @@
 [project]
-# The organisation site https://portalmctool.github.io/ serves this documentation under /docs/:
-# the pages are built into site/docs/ and the workflow adds root/ (a redirect) at the top of site/.
+# The repository build script publishes this project at /docs/.
 site_url = "https://portalmctool.github.io/docs/"
-site_dir = "site/docs"
+docs_dir = "src"
+site_dir = "site"
 site_name = "Portal"
 site_description = "Convert a Minecraft Java resource pack for Bedrock players on Geyser, and show its emoji and fonts to them."
 copyright = "Portal is licensed under the GPL-3.0-or-later"
@@ -11,7 +11,7 @@ strict = true
 # The header links to the Portal repository; "Edit this page" goes to this repository, where the pages live.
 repo_url = "https://github.com/PortalMCTool/Portal"
 repo_name = "PortalMCTool/Portal"
-edit_uri = "https://github.com/PortalMCTool/portalmctool.github.io/edit/main/docs/"
+edit_uri = "https://github.com/PortalMCTool/portalmctool.github.io/edit/main/docs/src/"
 
 # Page titles and sidebar icons come from each page's front matter (title, icon).
 # A section's index.md is its overview page (navigation.indexes) and gives the section its icon.

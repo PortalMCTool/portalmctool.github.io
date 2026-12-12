@@ -1,6 +1,6 @@
 name: Documentation
 
-# Builds the site with Zensical (through uv) and publishes it to GitHub Pages.
+# Build the same output as local development and publish it to GitHub Pages.
 # Settings > Pages > Source must be "GitHub Actions".
 on:
   push:
@@ -22,28 +22,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # uv picks a Python that satisfies requires-python in pyproject.toml (the runner's, or downloads one).
       - name: Install uv
         uses: astral-sh/setup-uv@v1
         with:
           version: "latest"
 
-      - name: Install Zensical
-        run: uv sync --locked
-
-      # strict = true in zensical.toml: a broken link or anchor fails the build.
-      # The pages go to site/docs/ (site_dir); root/ holds what is served at the top of the site.
       - name: Build
-        run: |
-          rm -rf site
-          uv run zensical build --clean
-          cp -r root/. site/
+        run: sh build.sh
 
       - name: Upload the site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: build
 
   deploy:
     if: github.event_name != 'pull_request'

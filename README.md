@@ -17,12 +17,32 @@
 
 </div>
 
-## Development
+## Project layout
 
-Requires [uv](https://docs.astral.sh/uv/).
+- `docs/` contains the Zensical project. Edit pages and assets in `docs/src/`.
+- `index.html` redirects the site root to `/docs/`.
+- `editor/` is reserved for the web editor.
+- `build/` contains the generated site published by GitHub Pages.
+
+## Build the site
+
+Install [uv](https://docs.astral.sh/uv/) and run the following command from the repository root. On Windows, use Git Bash.
 
 ```sh
-uv sync                 # install Zensical
-uv run zensical serve   # preview at http://localhost:8000
-uv run zensical build   # build to site/docs/
+sh build.sh
+```
+
+The script installs the locked dependencies and replaces `build/` after a successful documentation build. Serve that directory to preview the complete site at <http://localhost:8000/>.
+
+```sh
+python -m http.server 8000 --directory build
+```
+
+## Edit the documentation
+
+For live reload while writing pages, run the development server from the docs project.
+
+```sh
+cd docs
+uv run --locked python -m zensical serve
 ```
