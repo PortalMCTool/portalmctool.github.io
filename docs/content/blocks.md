@@ -52,14 +52,23 @@ release, the release Geyser follows. A weekly job proposes an update when a rele
 - **A full cube** (one element from `0,0,0` to `16,16,16`, every face with the whole texture) uses Bedrock's own
   cube shape. Bedrock then hides faces between neighbouring blocks and shades the block like a vanilla one.
 - **Any other model** becomes a Bedrock block geometry, one cube per Java element. Each face keeps its own
-  texture.
+  texture. A model with no elements (`minecraft:empty`) becomes an invisible block (a transparent full cube).
 - **Culling**: each face with a `cullface` gets a Bedrock culling rule, so it is hidden when a full, opaque
-  block covers that side, as on Java.
+  block covers that side, as on Java. Leaves cull only against other leaves, and glass/panes cull only against
+  glass of the same kind. A state that replaces a solid vanilla block also culls faces between the custom
+  blocks that replace that block.
 - **Rotation**: the `x` and `y` of a block state (90, 180, 270) rotate the block.
 - **Transparency**: a texture with fully transparent pixels is drawn cut out, one with partly transparent
   pixels is blended, any other is opaque. A block that is not a solid opaque cube lets light through.
 - **Animated textures** are animated on Bedrock too, with Java's frame order and timing.
 - **Shading**: `ambientocclusion` and an element's `shade` are kept.
+
+## Light
+
+A converted block gives off the light of the vanilla state it replaces (for example a lit campfire or a
+sea pickle with 3 pickles). When a plugin makes a custom block give off light, the plugin can tell Portal
+about it (ItemsAdder and Nexo do this automatically) or you can set it in the
+[content config](config.md#blocks).
 
 ## Tint
 
@@ -85,8 +94,9 @@ biome, water, redstone dust. A tinted face of a note block's model stays white. 
 - **`uvlock`** cannot be expressed in Geyser's block mapping: the textures of a rotated block turn with it.
 - **Size.** Bedrock refuses a block model longer than 30 pixels on any side, or that reaches further than 30
   pixels from the block; such a model is skipped with a warning.
-- **Light.** A converted block gives off no light on Bedrock, even when the vanilla state it replaces does
-  (a lit campfire). Collision, the selection box and breaking follow the vanilla block, as Geyser handles them.
+- **Light.** A block that gives off light in a way Portal cannot see (not the vanilla state it replaces and not
+  declared by a provider or the config) stays dark. Collision, the selection box and breaking follow the vanilla
+  block, as Geyser handles them.
 - **Only the look of the block changes.** A block that only changes its texture (a retextured stone, without
   a new block state file) is a vanilla retexture, which is not converted yet.
 - **Not tried in a Bedrock client yet.** The direction of rotations and of the east and west faces are taken

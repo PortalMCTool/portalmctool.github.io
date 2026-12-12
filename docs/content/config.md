@@ -185,6 +185,43 @@ Every entry of `items.modern` and `items.legacy` takes the same fields, except `
     (`minecraft:equippable`, `minecraft:max_stack_size`) win over this object; a value it would
     replace is reported.
 
+## Blocks
+
+`blocks` tells Portal what to do with a custom block state: leave it out or give it a light level.
+It has two objects:
+
+- `blocks.states` matches the vanilla block state the model replaces. Keys are `*`, a block
+  (`note_block` or `minecraft:note_block`), or a block with named properties
+  (`minecraft:note_block[instrument=banjo,note=1]`).
+- `blocks.models` matches the Java model id of the block. Keys are an exact id or a `*` prefix
+  (`example:block/*`).
+
+The most specific model entry wins, else the state entry that names the most properties (a full
+state beats a block, beats `*`). One entry wins whole; a field it does not set is not taken from a
+less specific entry.
+
+Fields:
+
+- `exclude`: leave that block state out.
+- `light_emission`: the light level, `0` to `15`.
+
+When the pack comes from ItemsAdder or Nexo, the plugin can add `blocks.models` light entries for
+custom blocks whose light level it knows. Your config wins over them.
+
+```json
+{
+  "format_version": 1,
+  "blocks": {
+    "states": {
+      "minecraft:note_block[instrument=banjo]": { "exclude": true }
+    },
+    "models": {
+      "example:block/ruby_lamp": { "light_emission": 12 }
+    }
+  }
+}
+```
+
 ## Choosing the vanilla item
 
 For each item, the first that applies wins:
@@ -205,7 +242,7 @@ skips it.
 
 | Problem | Message in `diagnostics.txt` |
 |---|---|
-| A key other than `format_version` and `items` at the top | `Unknown key '<key>' is ignored` |
+| A key other than `format_version`, `items` and `blocks` at the top | `Unknown key '<key>' is ignored` |
 | `items` is not an object | `'items' must be an object; ignored` |
 | A key other than `base_item`, `allow_offhand`, `modern` and `legacy` inside `items` | `Unknown key 'items.<key>' is ignored` |
 | `items.modern` is not an object | `'items.modern' must be an object of item ids or patterns; ignored` |

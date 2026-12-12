@@ -55,8 +55,9 @@ configuration): Geyser can only swap in the custom item when the player holds th
   (with all their layers).
 - Animated textures (`.mcmeta`), including per-frame durations.
 - Hand and head positions from the model's `display` settings.
-- Explicit `minecraft:empty` item models use a transparent icon and keep their mapped inventory slots. This covers
-  Nexo's invisible navigation items. Menu backgrounds drawn as glyphs are covered by the [GUI limits](../../limitations.md#not-converted).
+- Explicit `minecraft:empty` item models use a transparent icon and keep their mapped inventory slots.
+  Nexo's stock Java menu draws its navigation buttons on the menu background, so these slots appear empty
+  on Bedrock. See [GUI limits](../../limitations.md#not-converted).
 - Using states include `use_duration` stages for bows, `crossbow/pull` stages for crossbows, and the
   arrow and rocket models for loaded crossbows. The [Geyser extension](../../plugin/installation.md#geyser-extension-for-quick-charge)
   adjusts main-hand crossbow animations to Quick Charge. Portal also reads Nexo packs that give
