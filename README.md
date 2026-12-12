@@ -6,7 +6,7 @@
 <h3>Portal website</h3>
 
 <p>
-  <b>Project overview and documentation for Portal</b><br>
+  <b>Project overview, web editor and documentation for Portal</b><br>
   Convert Java resource packs to Bedrock packs for Geyser
 </p>
 
@@ -22,22 +22,32 @@
 - `docs/` contains the Zensical project. Edit pages and assets in `docs/src/`.
 - `index.html` is the project homepage.
 - `assets/` contains the shared Portal logo, homepage illustration and feature icons. The build copies this folder to `build/assets/`.
-- `editor/` is reserved for the web editor.
+- `editor/` contains the Vite, Lit and TypeScript app served at [`/editor/`](https://portalmctool.github.io/editor/).
 - `build/` contains the generated site published by GitHub Pages.
 
 ## Build the site
 
-Install [uv](https://docs.astral.sh/uv/) and run the following command from the repository root. On Windows, use Git Bash.
+Install [uv](https://docs.astral.sh/uv/) and [Node.js](https://nodejs.org/) 24 or newer, then run the following command from the repository root. On Windows, use Git Bash.
 
 ```sh
 sh build.sh
 ```
 
-The script installs the locked dependencies and replaces `build/` after a successful documentation build. Serve that directory to preview the complete site at <http://localhost:8000/>.
+The script installs locked dependencies, tests the editor and replaces `build/` once both projects build. Serve that directory to preview the complete site at <http://localhost:8000/>.
 
 ```sh
 python -m http.server 8000 --directory build
 ```
+
+## Develop the editor
+
+```sh
+cd editor
+npm ci
+npm run dev
+```
+
+Open the local `/editor/` URL printed by Vite. Drop in a `.portal` archive from the [plugin](docs/src/plugin/usage.md#portal-export) or [CLI](docs/src/manual/command-line.md#editor-archive). Everything runs in the browser. Export JSON downloads a new `portal.json` and leaves the archive unchanged.
 
 ## Edit the documentation
 

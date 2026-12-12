@@ -92,6 +92,37 @@ specific entry:
 `example:ruby` gets `display_name: Ruby` and `allow_offhand: true` from the default, not `false`
 from `example:*`.
 
+### `items.variants`
+
+Several custom items can share one modern item ID. In the [editor](https://portalmctool.github.io/editor/),
+open **Items → Variants** or select a model inside an item. **Editing this model** changes only that
+model. **Entire item** edits the parent rule.
+
+Use an exact Java item ID followed by an exact model ID. The same model under a different
+item ID has its own settings. All predicates pointing to the same model within an item share
+one rule. The `minecraft:` prefix is optional. A cast model has its own path and needs its own
+entry if it should use the same settings.
+
+```json title="portal.json"
+{
+  "format_version": 1,
+  "items": {
+    "variants": {
+      "minecraft:fishing_rod": {
+        "example:item/heart/fishing_rod": { "display_name": "Heart of the Sea" },
+        "example:item/heart/fishing_rod_cast": { "display_name": "Heart of the Sea" },
+        "example:item/anubis/fishing_rod": { "exclude": true }
+      }
+    }
+  }
+}
+```
+
+A variant rule takes priority over `items.modern` and provider options for that model.
+It wins as a whole. When you first edit a model, the editor copies the current parent
+options into the override except `base_item`, which always belongs to the entire item.
+Reset the model to follow the parent again. Other models keep their own matching rules.
+
 ### `items.legacy`
 
 `items.legacy` is for pre-1.21.4 packs, whose custom items are `custom_model_data` overrides of a
@@ -130,9 +161,8 @@ item ID derived from `Pack.model`. Several materials can share the same item def
 For armor that uses Custom Model Data, Portal matches the declared `Pack.custom_model_data` or model
 path within the armor's base material.
 
-Provider entries can also match the **model of a variant** instead of an item id. ItemsAdder
-generates every variant of an item under one vanilla item, so the id alone would not tell them
-apart. This matching is only used by provider entries; you cannot write it in `portal.json`.
+Providers can also match a model across item IDs. In `portal.json`, use
+[`items.variants`](#itemsvariants) to target the model under a specific item ID.
 
 ## Fields
 
@@ -149,10 +179,10 @@ apart. This matching is only used by provider entries; you cannot write it in `p
 
 ### An entry
 
-Every entry of `items.modern` and `items.legacy` takes the same fields, except `base_item` (modern only):
+Entries in `items.modern`, `items.variants` and `items.legacy` take the same fields except `base_item` (modern definition only).
 
 `exclude`
-:   Leave the item out. For `items.modern`, the definition is not read at all (its id matches). For
+:   Leave the item out. An excluded modern definition is skipped unless a variant opts back in. For
     `items.legacy`, the override is skipped while it is built. `false` turns an exclusion off for a
     more specific entry.
 

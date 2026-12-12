@@ -1,0 +1,168 @@
+import { unprefix, type Entry, type Glyph } from './catalog.ts'
+
+export type Options = Record<string, unknown>
+export type Pair = [number, number]
+
+export function object(value: unknown): Options {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Expected a JSON object.')
+  return value as Options
+}
+
+// Use own keys even for user-defined ids such as "constructor".
+function get(parent: Options, key: string) {
+  return Object.hasOwn(parent, key) ? object(parent[key]) : undefined
+}
+
+function pair(value: unknown, min: number): value is Pair {
+  return Array.isArray(value) && value.length === 2 && value.every(n => Number.isInteger(n) && n >= min)
+}
+
+export function fontOptions(value: Options) {
+  const result = { ...value }
+  if ('exculde' in result) {
+    result.exclude ??= result.exculde
+    delete result.exculde
+  }
+  if ('gui' in result) {
+    const gui = object(result.gui)
+    if (('enable' in gui && typeof gui.enable !== 'boolean')
+      || ('rows' in gui && ![1, 2, 3, 4, 5, 6].includes(Number(gui.rows)))
+      || ('offset' in gui && !pair(gui.offset, -32768))
+      || ('size' in gui && !pair(gui.size, 1))) throw Error('Invalid GUI options. Check rows, size and offset.')
+    if (gui.enable) result.exclude = true
+  }
+  return result
+}
+
+export function guiOptions(glyph: Glyph, options: Options) {
+  const gui = object(options.gui ?? {})
+  const h = Math.max(1, glyph.height)
+  const width = Math.max(1, Math.round(glyph.region[2] / glyph.region[3] * h))
+  return {
+    enable: gui.enable === true, rows: Number(gui.rows ?? 3), hide_title: gui.hide_title !== false,
+    offset: (gui.offset ?? [0, 0]) as Pair, size: (gui.size ?? [width, h]) as Pair,
+  }
+}
+
+export type Gui = ReturnType<typeof guiOptions>
+
+export function parseConfig(source: string) {
+  const config = object(JSON.parse(source.replace(/^\uFEFF/, '')))
+  if (config.format_version !== undefined && config.format_version !== 1) throw Error('Expected portal.json version 1.')
+  const items = get(config, 'items') ?? {}
+  const blocks = get(config, 'blocks') ?? {}
+  for (const group of Object.values(get(items, 'variants') ?? {})) {
+    Object.values(object(group)).forEach(object)
+  }
+  for (const [key, group] of Object.entries(get(items, 'legacy') ?? {})) {
+    if (key === '*') object(group)
+    else Object.values(object(group)).forEach(object)
+  }
+  for (const group of [get(items, 'modern'), get(blocks, 'models'), get(blocks, 'states')]) {
+    Object.values(group ?? {}).forEach(object)
+  }
+  const fonts = get(config, 'fonts') ?? {}
+  for (const [char, options] of Object.entries(fonts)) fonts[char] = fontOptions(object(options))
+  return config
+}
+
+// Copy just the edited path. The other branches are shared with undo snapshots.
+export function write(config: Options, path: string[], value?: Options): Options {
+  const [key, ...rest] = path
+  const next = rest.length ? write(get(config, key) ?? {}, rest, value) : value
+  if (next && (!rest.length || Object.keys(next).length)) return { ...config, [key]: next }
+  const updated = { ...config }
+  delete updated[key]
+  return updated
+}
+
+function stateParts(id: string) {
+  const [block, props] = unprefix(id).split('[')
+  return { block, props: props ? props.slice(0, -1).split(',').map(s => s.trim()).sort() : [] }
+}
+
+function alias(group: Options, id: string) {
+  if (Object.hasOwn(group, id)) return id
+  const alternative = id.includes(':') ? unprefix(id) : 'minecraft:' + id
+  return Object.hasOwn(group, alternative) ? alternative : id
+}
+
+function patterns(group: Options, strip = false) {
+  const exact = new Map<string, string>()
+  const prefixes: [string, string][] = []
+  for (const key of Object.keys(group)) {
+    const id = strip ? unprefix(key) : key
+    if (id.endsWith('*')) prefixes.push([id.slice(0, -1), key])
+    else exact.set(!strip && !id.includes(':') ? 'minecraft:' + id : id, key)
+  }
+  prefixes.sort(([a], [b]) => b.length - a.length)
+  return (id: string) => {
+    const target = strip ? unprefix(id) : id
+    const key = exact.get(target)
+    return { key: key ?? id, rule: key ?? prefixes.find(([p]) => target.startsWith(p))?.[1] }
+  }
+}
+
+function matching(group: Options, path: string[], key: string, rule?: string) {
+  const exact = get(group, key)
+  const options = exact ?? (rule ? get(group, rule) : undefined)
+  return { path: [...path, key], exact, rule, options: options ?? {}, shadow: undefined as string | undefined }
+}
+
+export function resolver(config: Options) {
+  const items = get(config, 'items') ?? {}
+  const modern = get(items, 'modern') ?? {}
+  const variants = get(items, 'variants') ?? {}
+  const legacy = get(items, 'legacy') ?? {}
+  const blocks = get(config, 'blocks') ?? {}
+  const states = get(blocks, 'states') ?? {}
+  const models = get(blocks, 'models') ?? {}
+  const fonts = get(config, 'fonts') ?? {}
+  const matchItem = patterns(modern)
+  const matchModel = patterns(models, true)
+  const stateRules = Object.keys(states).map(key => ({ key, ...stateParts(key) }))
+    .sort((a, b) => b.props.length - a.props.length)
+
+  return (entry: Entry) => {
+    const { id } = entry
+    if (entry.kind === 'fonts') {
+      const key = entry.glyph.char
+      return matching(fonts, ['fonts'], key, get(fonts, key) ? key : undefined)
+    }
+    if (entry.kind === 'items') {
+      const item = entry.item
+      if (item.type === 'modern') {
+        const { key, rule } = matchItem(item.id)
+        const parent = matching(modern, ['items', 'modern'], key, rule)
+        if (!entry.variant) return parent
+        const parentKey = alias(variants, item.id)
+        const group = get(variants, parentKey) ?? {}
+        const model = alias(group, entry.variant.model)
+        const scope = matching(group, ['items', 'variants', parentKey], model, model)
+        if (scope.exact) return scope
+        const options = { ...parent.options }
+        delete options.base_item
+        return { ...scope, options, rule: parent.rule }
+      }
+      let base = unprefix(item.base_item ?? id)
+      if (!get(legacy, base) && get(legacy, 'minecraft:' + base)) base = 'minecraft:' + base
+      const group = get(legacy, base) ?? {}
+      const key = String(item.custom_model_data)
+      const model = unprefix(item.variants[0]?.model ?? '')
+      const rule = [key, model, 'minecraft:' + model, '*'].find(k => get(group, k))
+      const match = matching(group, ['items', 'legacy', base], key, rule)
+      if (!rule && get(legacy, '*')) return { ...match, rule: 'legacy.*', options: get(legacy, '*')! }
+      return match
+    }
+    const { key, rule } = matchModel(entry.block.model)
+    if (entry.kind === 'models') return matching(models, ['blocks', 'models'], key, rule)
+    const target = stateParts(id)
+    const state = stateRules.find(s => (s.block === target.block || s.block === '*')
+      && s.props.every(prop => target.props.includes(prop)))
+    const exact = state && state.block === target.block && state.props.length === target.props.length
+    const match = matching(states, ['blocks', 'states'], exact ? state.key : id, state?.key)
+    if (rule) match.shadow = rule
+    return match
+  }
+}
+export type Match = ReturnType<ReturnType<typeof resolver>>

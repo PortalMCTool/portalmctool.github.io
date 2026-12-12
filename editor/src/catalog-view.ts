@@ -1,0 +1,65 @@
+import type { Project } from './archive.ts'
+import type { Entry, Section } from './catalog.ts'
+import type { resolver, Options } from './config.ts'
+
+function status(options: Options, configured: boolean) {
+  if ((options.gui as Options | undefined)?.enable) return 'GUI'
+  if (options.exclude) return 'Excluded'
+  return configured ? 'Configured' : 'Default'
+}
+
+type Resolve = ReturnType<typeof resolver>
+
+function stateOf(entry: Entry, resolve: Resolve, config: Options) {
+  const match = resolve(entry)
+  if (match.shadow) {
+    const models = (config.blocks as Options).models as Options
+    return status(models[match.shadow] as Options, true)
+  }
+  return status(match.options, !!match.rule)
+}
+
+export interface Filters {
+  section: Section
+  tab: number
+  query: string
+  group: string
+  filter: string
+  order: string
+}
+
+export const clearFilters = { group: '', query: '', filter: 'All statuses' }
+
+function groupName(entry: Entry) {
+  return entry.kind === 'fonts' ? entry.glyph.font : entry.namespace
+}
+
+export function catalogView(project: Project, resolve: Resolve, config: Options, filters?: Filters) {
+  const { entries } = project
+  const initial = entries.items.length ? 'items' : entries.models.length ? 'blocks' : 'fonts'
+  const active: Filters = filters ?? { section: initial, tab: 0, order: 'Pack order', ...clearFilters }
+  const { section, tab, group, filter, order } = active
+  const collection = section === 'blocks' ? tab ? 'states' : 'models'
+    : section === 'items' && tab === 3 ? 'variants' : section
+  const data = entries[collection]
+  const groups = new Map<string, number>()
+  const statusOf = (entry: Entry) => stateOf(entry, resolve, config)
+  const query = active.query.toLowerCase().trim()
+  const rows = data.filter(e => {
+    const key = groupName(e)
+    groups.set(key, (groups.get(key) ?? 0) + 1)
+    if ((group && key !== group) || !e.search.includes(query)) return false
+    if (e.kind === 'items' && !e.variant && tab && (e.item.type === 'legacy' ? 2 : 1) !== tab) return false
+    if (filter === 'All statuses' && !(e.kind === 'fonts' && tab)) return true
+    const state = statusOf(e)
+    if (e.kind === 'fonts' && tab && (state === 'GUI' ? 2 : 1) !== tab) return false
+    return filter === 'All statuses' || state === filter || (filter === 'Configured' && state !== 'Default')
+  })
+  if (order !== 'Pack order') {
+    const sign = order === 'Name A–Z' ? 1 : -1
+    rows.sort((a, b) => sign * a.name.localeCompare(b.name))
+  }
+  return { project, filters: active, rows, groups, statusOf, total: data.length }
+}
+
+export type CatalogView = ReturnType<typeof catalogView>

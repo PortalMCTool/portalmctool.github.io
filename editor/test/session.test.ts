@@ -1,0 +1,129 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { catalog, type Glyph } from '../src/catalog.ts'
+import { parseConfig } from '../src/config.ts'
+import { EditorSession } from '../src/session.ts'
+
+const icon = 'icon.png'
+const glyph: Glyph = {
+  font: 'demo:gui', char: '\uAAAA', height: 170, ascent: 47,
+  texture: 'sheet.png', region: [192, 0, 192, 170], icon,
+}
+const { items: [modern, legacy], fonts: [first, second], models: [model], states: [state] } = catalog([
+  { type: 'modern', id: 'demo:gem', variants: [], icon },
+  { type: 'legacy', id: 'minecraft:paper', base_item: 'paper', custom_model_data: 42,
+    variants: [{ model: 'demo:item/gem', icon }], icon },
+], [{ id: 'minecraft:note_block[note=1,powered=false]', model: 'demo:block/gem', parts: [], icon }],
+[glyph, { ...glyph, font: 'minecraft:uniform' }])
+
+test('exact overrides leave patterns and unknown fields intact', () => {
+  const config = { items: { modern: { 'demo:*': { exclude: true } } }, extra: { keep: 1 } }
+  const session = new EditorSession(config)
+  session.patch(modern, { exclude: false, display_name: 'Gem' })
+  assert.deepEqual(session.resolve(modern).exact, { exclude: false, display_name: 'Gem' })
+  assert.equal(session.config.extra, config.extra)
+  assert.equal(config.items.modern['demo:*'].exclude, true)
+  session.reset(modern)
+  assert.deepEqual(session.config, config)
+  assert.equal(session.resolve(modern).rule, 'demo:*')
+})
+
+test('legacy CMD overrides take priority over matching models', () => {
+  const session = new EditorSession({ items: { legacy: { 'minecraft:paper': {
+    '*': { exclude: true }, 'demo:item/gem': { allow_offhand: false },
+  } } } })
+  assert.equal(session.resolve(legacy).rule, 'demo:item/gem')
+  session.patch(legacy, { display_name: 'Paper' })
+  assert.deepEqual(session.resolve(legacy).path, ['items', 'legacy', 'minecraft:paper', '42'])
+  assert.equal(session.resolve(legacy).rule, '42')
+})
+
+test('block model rules shadow specific states until removed', () => {
+  const session = new EditorSession({ blocks: { states: { 'note_block[note=1]': { light_emission: 4 } } } })
+  session.patch(model, { exclude: true })
+  assert.equal(session.resolve(state).shadow, model.id)
+  session.reset(model)
+  assert.equal(session.resolve(state).options.light_emission, 4)
+  assert.equal(session.resolve(state).shadow, undefined)
+})
+
+test('GUI forces shared exclusion, preserves cell size and restores the manual value across history', () => {
+  const session = new EditorSession(parseConfig(JSON.stringify({ fonts: {
+    [glyph.char]: { exculde: false, gui: { extra: 'keep' } },
+  } })))
+  session.changeGui(first, { enable: true })
+  session.changeGui(second, { offset: [-8, 2] })
+  session.patch(second, { exclude: false })
+  assert.equal(session.resolve(first).options.exclude, true)
+  assert.deepEqual(session.resolve(second).options.gui, {
+    enable: true, extra: 'keep', rows: 3, offset: [-8, 2], size: [192, 170], hide_title: true,
+  })
+  session.applyJSON('{"format_version":1}')
+  session.undo()
+  session.changeGui(second, { enable: false })
+  assert.equal(session.resolve(first).options.exclude, false)
+  assert.equal(session.canRedo, false)
+})
+
+test('a saved config is clean again after undo, and a new change clears redo', () => {
+  let updates = 0
+  const s = new EditorSession({}, () => { updates++ })
+  s.applyJSON('{"exclude":true}', modern)
+  s.markSaved()
+  s.reset(modern)
+  assert.ok(s.dirty)
+  s.undo()
+  assert.ok(!s.dirty && s.canRedo)
+  s.redo()
+  assert.ok(s.dirty)
+  s.undo()
+  s.patch(modern, { exclude: false })
+  assert.ok(!s.canRedo)
+  assert.equal(updates, 6)
+})
+
+test('invalid JSON cannot commit a partial change', () => {
+  const s = new EditorSession({ format_version: 1 })
+  assert.throws(() => s.applyJSON('{"fonts": []}'))
+  assert.throws(() => s.applyJSON('{"gui":{"size":[0,22]}}', first))
+  assert.throws(() => s.applyJSON('null', legacy))
+  assert.ok(!s.dirty && !s.canUndo)
+})
+
+test('fishing rod models have independent rules, scoped by definition and normalized model', () => {
+  const rod = 'minecraft:fishing_rod'
+  const heart = '_iainternal:item_context/elitecreatures/heart_of_sea_animated_weapon_set/fishing_rod'
+  const egypt = heart.replace('heart_of_sea', 'egyptanubis')
+  const models = ['minecraft:item/fishing_rod', 'minecraft:item/fishing_rod_cast',
+    heart, heart + '_cast', egypt, egypt + '_cast', 'item/fishing_rod', 'minecraft:item/fishing_rod_cast']
+  const definitions = catalog([{
+    type: 'modern', id: rod, icon, variants: models.map(model => ({ model, icon })),
+  }, { type: 'modern', id: 'minecraft:paper', icon, variants: [{ model: heart, icon }] }], [], [])
+  const [vanilla, cast, sea, seaCast, anubis, anubisCast, paper] = definitions.variants
+  assert.equal(definitions.variants.length, 7)
+  const config = { items: { modern: { [rod]: { base_item: 'fishing_rod', display_name: 'Rod' } } } }
+  const s = new EditorSession(config)
+  s.patch(sea, { display_name: 'Heart' })
+  s.patch(anubis, { exclude: true })
+  const saved = new EditorSession(parseConfig(s.json()))
+  assert.deepEqual(saved.resolve(sea).path, ['items', 'variants', rod, heart])
+  assert.deepEqual(saved.resolve(sea).exact, { display_name: 'Heart' })
+  assert.equal(saved.resolve(anubis).options.exclude, true)
+  assert.deepEqual(saved.resolve(paper).options, {})
+  for (const entry of [vanilla, cast, seaCast, anubisCast]) {
+    assert.equal(saved.resolve(entry).options.display_name, 'Rod')
+    assert.equal(saved.resolve(entry).exact, undefined)
+  }
+  s.undo()
+  s.reset(sea)
+  assert.deepEqual(s.config, config)
+})
+
+test('editing a variant respects existing unqualified keys', () => {
+  const { variants: [entry] } = catalog([{ type: 'modern', id: 'minecraft:fishing_rod', icon,
+    variants: [{ model: 'minecraft:item/fishing_rod', icon }] }], [], [])
+  const s = new EditorSession({ items: { variants: { fishing_rod: { 'item/fishing_rod': { exclude: true } } } } })
+  s.patch(entry, { exclude: false })
+  assert.deepEqual(s.resolve(entry).path, ['items', 'variants', 'fishing_rod', 'item/fishing_rod'])
+  assert.equal(s.resolve(entry).options.exclude, false)
+})

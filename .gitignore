@@ -1,4 +1,6 @@
 /build/
+/editor/node_modules/
+/editor/dist/
 /docs/site/
 /docs/.venv/
 /docs/.cache/

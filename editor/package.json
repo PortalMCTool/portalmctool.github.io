@@ -1,0 +1,21 @@
+{
+  "name": "portal-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@lit-labs/virtualizer": "2.1.1",
+    "@zip.js/zip.js": "2.25.1",
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}
