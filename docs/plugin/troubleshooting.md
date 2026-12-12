@@ -111,6 +111,14 @@ The wrong Minecraft version or overlays are used
 - A new sound with a namespace (`myserver:boom`) is not confirmed to play on Bedrock yet. See the
   [sound limitations](../content/sounds.md#limitations).
 
+## Every texture is magenta and black
+
+That is the placeholder for a texture Portal could not read. Search `diagnostics.txt` for "Texture not found"
+or "could not be decoded" to see which ones. ItemsAdder's `zip.protect-file-from-unzip` breaks the checksums
+of every PNG in its generated pack (the game ignores them, Java's image reader does not). Current Portal
+builds repair those files; if every texture of an ItemsAdder pack turns into the placeholder, update the
+plugin.
+
 ## Custom blocks look vanilla on Bedrock
 
 1. Did Geyser restart? It registers custom blocks when it starts; `/geyser reload` is not enough for them.
