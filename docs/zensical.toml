@@ -56,8 +56,8 @@ extra_css = ["assets/extra.css"]
 
 [project.theme]
 language = "en"
-logo = "assets/images/logo.png"
-favicon = "assets/images/logo.png"
+logo = "https://portalmctool.github.io/assets/logo.png"
+favicon = "https://portalmctool.github.io/assets/logo.png"
 features = [
   "content.action.edit",
   "content.code.annotate",

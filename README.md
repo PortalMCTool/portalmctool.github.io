@@ -1,17 +1,17 @@
 <div align="center">
-  <a href="https://portalmctool.github.io/docs/">
-    <img src="https://portalmctool.github.io/docs/assets/images/logo.png" alt="Logo" width="120" height="120">
+  <a href="https://portalmctool.github.io/">
+    <img src="https://portalmctool.github.io/assets/logo.png" alt="Portal logo" width="120" height="120">
   </a>
 
-<h3>Portal Docs</h3>
+<h3>Portal website</h3>
 
 <p>
-  <b>Documentation for Portal</b><br>
+  <b>Project overview and documentation for Portal</b><br>
   Convert Java resource packs to Bedrock packs for Geyser
 </p>
 
 [![Docs](https://github.com/PortalMCTool/portalmctool.github.io/actions/workflows/docs.yml/badge.svg)](https://github.com/PortalMCTool/portalmctool.github.io/actions/workflows/docs.yml)
-[![Website](https://img.shields.io/badge/docs-online-brightgreen)](https://portalmctool.github.io/docs/)
+[![Website](https://img.shields.io/badge/website-online-brightgreen)](https://portalmctool.github.io/)
 [![Built with Zensical](https://img.shields.io/badge/built_with-Zensical-7C3AED)](https://zensical.org)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
@@ -20,7 +20,8 @@
 ## Project layout
 
 - `docs/` contains the Zensical project. Edit pages and assets in `docs/src/`.
-- `index.html` redirects the site root to `/docs/`.
+- `index.html` is the project homepage.
+- `assets/` contains the shared Portal logo, homepage illustration and feature icons. The build copies this folder to `build/assets/`.
 - `editor/` is reserved for the web editor.
 - `build/` contains the generated site published by GitHub Pages.
 
@@ -40,7 +41,7 @@ python -m http.server 8000 --directory build
 
 ## Edit the documentation
 
-For live reload while writing pages, run the development server from the docs project.
+For live reload while writing pages, run the development server from the docs project. The preview loads the shared logo from the published website.
 
 ```sh
 cd docs
