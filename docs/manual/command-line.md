@@ -59,6 +59,7 @@ paths are resolved from there. The arguments are those of the plugin's
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
 | `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
 | `--no-player-animations` | | Omit the first-person swing, its player entity, and the animation controllers for custom bows, crossbows, shields and tridents. See [`convert.player-animations`](../plugin/configuration.md#convert). |
+| `--no-blocks` | | Do not convert custom blocks. See [Blocks](../content/blocks.md). |
 
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
 are read for that format. A pack that declares no known format uses the latest release, with a warning.
@@ -72,6 +73,7 @@ Mapping, exclusion and item options are set in a content config (`items.modern`,
 output_test/convert/
 ├── portal_pack.mcpack   # for Geyser's packs/
 ├── items_mapping.json   # for Geyser's custom_mappings/
+├── blocks_mapping.json  # for Geyser's custom_mappings/, when the pack has custom blocks
 ├── font_remap.json      # when fonts were moved (the plugin reads its copy in plugins/Portal/)
 ├── diagnostics.txt      # every message
 └── pack/                # the unpacked Bedrock pack
@@ -90,12 +92,14 @@ converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5
 fonts     12 glyphs on 1 pages, 19 characters to replace for Bedrock players
 remap     output_test/convert/font_remap.json (the server applies it; without it those characters show Bedrock's own glyphs)
 sounds    24 definitions, 31 audio files (2.3 MB), names from GeyserMC/mappings@6e7d6c5573
+blocks    2 blocks, 40 states, block states of Minecraft 26.4 (--no-blocks leaves them out)
 armor     3 items are also drawn on the body (equipment of the content config)
 player    3 files: the first-person arm swing and player entity, plus the player's animation controllers (--no-player-animations leaves them out)
 mcpack    output_test/convert/portal_pack.mcpack (812 KB)
 mapping   output_test/convert/items_mapping.json
+blocks    output_test/convert/blocks_mapping.json
 check     every geometry, texture, animation and render controller exists
-in game   copy the .mcpack to Geyser's packs folder and items_mapping.json to its custom_mappings folder, then restart Geyser
+in game   copy the .mcpack to Geyser's packs folder and items_mapping.json and blocks_mapping.json to its custom_mappings folder, then restart Geyser
 messages  0 errors, 14 warnings, 3 infos, all in .../output_test/convert/diagnostics.txt
 ```
 
@@ -103,6 +107,7 @@ It also lists the first 25 warnings, and the files whose path inside the pack is
 (those can fail on Windows Bedrock clients).
 
 The `sounds` line says which copy of Geyser's sound table named the sounds (see
-[Sounds](../content/sounds.md#how-a-sound-reaches-a-bedrock-player)).
+[Sounds](../content/sounds.md#how-a-sound-reaches-a-bedrock-player)). The `blocks` line says which release's
+list of block states the custom blocks were checked against (see [Blocks](../content/blocks.md)).
 
 The exit code is `1` when the pack, the content config or an option cannot be used, or the check fails.

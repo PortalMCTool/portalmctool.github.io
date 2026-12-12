@@ -111,6 +111,20 @@ The wrong Minecraft version or overlays are used
 - A new sound with a namespace (`myserver:boom`) is not confirmed to play on Bedrock yet. See the
   [sound limitations](../content/sounds.md#limitations).
 
+## Custom blocks look vanilla on Bedrock
+
+1. Did Geyser restart? It registers custom blocks when it starts; `/geyser reload` is not enough for them.
+2. `convert.blocks` must be `true`, and the report must count block states. Is
+   `custom_mappings/portal_blocks.json` in Geyser's folder? If `geyser.install` is off, copy
+   `output/blocks_mapping.json` there yourself.
+3. Geyser's `gameplay.enable-custom-content` must be `true`. Geyser's console names a block whose mapping it
+   refused ("Error in registering blocks for custom mapping file").
+4. Search `diagnostics.txt` for `blockstates/<block>.json`. Common reasons:
+    - "not a block of Minecraft ...": the pack's file names a block of another release.
+    - "rotated differently": a multipart state whose models turn by different angles.
+    - "Bedrock cannot show this block model": the model is larger than Bedrock allows.
+5. A state the pack shows like vanilla stays vanilla. See [Blocks](../content/blocks.md#which-states-are-converted).
+
 ## Bedrock players see an old version of the pack
 
 Make sure only one Portal `.mcpack` is in Geyser's `packs/` (an old one stays there when `convert.name`

@@ -84,7 +84,8 @@ several sources into one.
 ```text
 output/
 ├── pack/                # the Bedrock resource pack (sounds in pack/sounds/)
-├── items_mapping.json   # Geyser mapping, format 2
+├── items_mapping.json   # Geyser item mapping, format 2
+├── blocks_mapping.json  # Geyser block mapping, format 1 (only when the pack has custom blocks)
 ├── font_remap.json      # only when glyphs were moved (the plugin keeps a copy in its folder)
 └── portal_pack.mcpack
 ```
@@ -101,13 +102,15 @@ output/
 | `fonts` | `FontOptions.defaults()` | `FontOptions.disabled()` skips fonts; `withRemap`, `withScaling`, `withMaxSheet`. |
 | `sounds` | `SoundOptions.defaults()` | Converts the pack's `sounds.json` with the bundled Geyser sound table. `SoundOptions.disabled()` skips sounds. |
 | `playerAnimations` | `true` | Write the first-person swing with its player entity and the animation controllers for custom bows, crossbows, shields and tridents. |
+| `blocks` | `true` | Turn the block states the pack shows differently from vanilla into Geyser custom blocks. |
 | `uuids` | random | Supplier of manifest UUIDs; inject a fixed one in tests. |
 
 `ConversionResult` counts what was written: `items`, `variants` and the skipped ones, `files`, `fontPages`,
 `fontGlyphs`, `fontRemapped`, `soundEvents` (sound definitions), `soundFiles` (audio files copied),
 `soundBytes` (their size), `playerFiles` (the swing fix with its player entity and, for tagged items,
-the animation controllers) and `armorItems` (items also drawn on the body). `isEmpty()` is `true` only when
-there is no variant, glyph or sound.
+the animation controllers), `armorItems` (items also drawn on the body), `blocks` and `blockStates` (custom
+blocks and their states in `blocks_mapping.json`, at `blockMapping()`). `isEmpty()` is `true` only when there
+is no variant, glyph, sound or block state.
 
 `PackOptions.withTargetFormat(n)` picks the overlays for a resource pack format. `PackFormats.versionOf(n)`
 gives the last Minecraft release of a format, `PackFormats.formatOf(version)` the format of a release, and

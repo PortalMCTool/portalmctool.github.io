@@ -39,9 +39,10 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 | `.armor` | `EquipmentAsset` reads an equipment asset (`equipment/`, or `models/equipment/` for 1.21.2–1.21.3); `ArmorTexture` composes and tints its layers. |
 | `.model` | `ModelResolver` follows parents; `ModelLoader` loads textures. |
 | `.texture` | `TextureLoader`, atlases, layer composition, animation. |
+| `.block` | `BlockScanner` finds the block states a pack shows differently from vanilla (`CustomBlocks`); `BlockStates` is the bundled list of every block state (`java_blocks.json`); `BlockTints` gives the colour of a tinted face. |
 | `.font` | `FontConverter`: glyph sheets and `FontRemap`. |
 | `.sound` | `SoundConverter`: `sounds.json` to Bedrock sound definitions and audio files (`SoundPack`); `SoundTable` is the bundled copy of Geyser's sound table (`geyser_sounds.json`). |
-| `.write` | `BedrockConverter` writes the pack and mapping; `McpackWriter` zips it. |
+| `.write` | `BedrockConverter` writes the pack and the item and block mappings; `McpackWriter` zips it. |
 
 ## Principles
 

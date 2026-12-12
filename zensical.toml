@@ -39,6 +39,7 @@ nav = [
       "content/items/icons.md",
       "content/items/armor.md",
     ] },
+    "content/blocks.md",
     "content/fonts.md",
     "content/sounds.md",
   ] },

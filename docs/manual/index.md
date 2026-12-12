@@ -32,6 +32,7 @@ result to Geyser yourself.
 | Glyphs that keep their character (`U+E200`–`U+F8FF` in the default font) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Moved glyphs (other fonts, other characters) | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } needs the plugin |
 | [Sounds](../content/sounds.md) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
+| [Blocks](../content/blocks.md) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Install into Geyser | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } copy by hand |
 | Download the pack from a link | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | [Content config](../content/config.md) (`portal.json`) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
@@ -51,6 +52,8 @@ Both give you:
 
 - `<pack name>.mcpack`: copy it to Geyser's `packs/` folder.
 - `items_mapping.json`: copy it to Geyser's `custom_mappings/` folder.
+- `blocks_mapping.json` (when the pack has [custom blocks](../content/blocks.md)): copy it to Geyser's
+  `custom_mappings/` folder too.
 - `diagnostics.txt`: every message. See [Reading diagnostics](diagnostics.md).
 
-Then restart Geyser (or run `/geyser reload`).
+Then restart Geyser (or run `/geyser reload`; custom blocks need a restart).

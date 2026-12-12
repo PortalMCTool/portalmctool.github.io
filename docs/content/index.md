@@ -14,7 +14,7 @@ What Portal converts today, and how far:
 | :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. Some vanilla sounds the Bedrock client plays by itself cannot be replaced. |
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. Supports constant and dye tints. |
 | :lucide-panels-top-left: | GUI | :lucide-circle-alert:{ .partial } Partly | Only glyphs drawn in fonts. Menus and container backgrounds are left out. |
-| :lucide-box: | Blocks | :lucide-circle-x:{ .no } Not yet | |
+| :lucide-box: | [Blocks](blocks.md) | :lucide-circle-alert:{ .partial } Partly | Block states the pack shows differently from vanilla (note blocks, tripwire, mushroom blocks...) become Geyser custom blocks, with culling, rotation, tint and animated textures. Multipart states with differently rotated parts and random models are not fully kept. |
 | :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, and llama carpets. Supports dyeable layers on equipped armor. Elytra wings and trims are outside current support. |
 | :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
 | :lucide-languages: | Languages, shaders | :lucide-circle-x:{ .no } Not yet | |
@@ -33,7 +33,9 @@ flowchart TD
     D --> E[Leave out items<br/>items.modern and items.legacy]
     E --> F[Pick the vanilla item of each item<br/>base_item, items.base_item, paper]
     F --> G[Write the Bedrock pack<br/>geometry, textures, attachables, armor, icons, fonts, sounds]
-    G --> H[.mcpack, items_mapping.json, font_remap.json]
+    B --> K[Compare block states<br/>with vanilla]
+    K --> G
+    G --> H[.mcpack, items_mapping.json, blocks_mapping.json, font_remap.json]
 ```
 
 Every lookup of a model or texture tries the pack first and vanilla second, like the game.

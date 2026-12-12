@@ -32,6 +32,7 @@ convert:
     max-sheet: 1024
   sounds: true
   player-animations: true
+  blocks: true
 
 providers:
   itemsadder:
@@ -80,6 +81,12 @@ download:
     Packs with custom bows, crossbows, shields or tridents also get the player's animation controllers. The swing
     fix applies to every attachable, including vanilla armor. Turn this option off when another pack
     replaces these files.
+
+`blocks`
+:   Turn the block states the pack shows differently from vanilla (the note block, tripwire or mushroom
+    states that ItemsAdder, Nexo and others use for custom blocks) into Geyser custom blocks, installed as
+    `custom_mappings/portal_blocks.json`. Geyser registers custom blocks when it starts, so restart the server
+    after a conversion that changed them. See [Blocks](../content/blocks.md).
 
 ### `convert.fonts`
 

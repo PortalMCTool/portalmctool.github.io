@@ -76,11 +76,12 @@ plugins/Portal/
 ├── output/                 # the result of the last conversion
 │   ├── <pack name>.mcpack  # the Bedrock resource pack
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
+│   ├── blocks_mapping.json # the Geyser block mapping (when the pack has custom blocks)
 │   ├── portal_displays.yml # GeyserDisplayEntity mapping for ItemsAdder or Nexo tridents, when present
 │   ├── font_remap.json     # a copy of the remap, to carry to another server
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack
-├── cache/                  # vanilla assets, one <version>.zip per Minecraft version
+├── cache/                  # vanilla assets, one <version>.v2.zip per Minecraft version
 └── download/pack.zip       # the last pack downloaded from a link
 ```
 

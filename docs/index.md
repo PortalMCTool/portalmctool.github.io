@@ -6,14 +6,14 @@ icon: lucide/rocket
 # Portal
 
 Portal turns a **Minecraft Java Edition resource pack** into what **Bedrock players** need on a
-[Geyser](https://geysermc.org) server: a Bedrock resource pack, a Geyser item mapping, and the emoji, custom
-fonts and sounds of the pack.
+[Geyser](https://geysermc.org) server: a Bedrock resource pack, Geyser item and block mappings, and the emoji,
+custom fonts and sounds of the pack.
 
 ```mermaid
 flowchart LR
     A[Java resource pack<br/>.zip, folder or link] --> B[Portal]
     B --> C[.mcpack<br/>Bedrock resource pack]
-    B --> D[items_mapping.json<br/>Geyser custom items]
+    B --> D[items_mapping.json, blocks_mapping.json<br/>Geyser custom items and blocks]
     B --> E[font_remap.json<br/>characters to replace]
     C --> G[Geyser packs/]
     D --> H[Geyser custom_mappings/]
@@ -27,8 +27,10 @@ flowchart LR
 - **Emoji and fonts**: the bitmap glyphs of every font become Bedrock glyph sheets, and the plugin swaps the
   characters Bedrock players receive so they show the right picture.
 - **Sounds**: new sounds and changed vanilla sounds of the pack's `sounds.json`, with their audio files.
+- **Custom blocks**: the note block, tripwire, mushroom and other block states a pack shows differently from
+  vanilla become Geyser custom blocks.
 
-Blocks, GUI, elytra wings and armor trims are not converted yet; armor items are drawn on the body when
+GUI, elytra wings and armor trims are not converted yet; armor items are drawn on the body when
 their equipment is configured. See [Content](content/index.md) for the full list.
 
 [:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/Portal){ .md-button }

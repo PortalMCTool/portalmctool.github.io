@@ -5,13 +5,15 @@ icon: lucide/link
 
 # Geyser
 
-Geyser reads custom items from two places:
+Geyser reads custom items and blocks from two places:
 
 - `packs/`: Bedrock resource packs sent to Bedrock players when they join.
-- `custom_mappings/`: JSON files that tell Geyser which Java item becomes which Bedrock item.
+- `custom_mappings/`: JSON files that tell Geyser which Java item or block state becomes which Bedrock item
+  or block.
 
-See Geyser's own pages on [resource packs](https://geysermc.org/wiki/geyser/packs) and
-[custom items](https://geysermc.org/wiki/geyser/custom-items).
+See Geyser's own pages on [resource packs](https://geysermc.org/wiki/geyser/packs),
+[custom items](https://geysermc.org/wiki/geyser/custom-items) and
+[custom blocks](https://geysermc.org/wiki/geyser/custom-blocks).
 
 ## What Portal copies
 
@@ -21,6 +23,7 @@ With `geyser.install: true` and a known Geyser folder, every successful conversi
 |---|---|
 | `<pack name>.mcpack` | `packs/<pack name>.mcpack` |
 | `items_mapping.json` | `custom_mappings/portal_items.json` |
+| `blocks_mapping.json` ([custom blocks](../content/blocks.md)) | `custom_mappings/portal_blocks.json` |
 | `portal_displays.yml` (ItemsAdder or Nexo trident projectiles) | `extensions/geyserdisplayentity/Mappings/portal_displays.yml` |
 
 A successful automatic install removes Portal's previous mapping file when the new pack has no
@@ -39,7 +42,9 @@ are and you copy them yourself.
 ## Loading it
 
 Restart the server or proxy running Geyser to load all files together. To reload in place, run
-`/geyser reload` and, when using GeyserDisplayEntity, `/geyserdisplayentity reload`.
+`/geyser reload` and, when using GeyserDisplayEntity, `/geyserdisplayentity reload`. Custom blocks are the
+exception: Geyser registers them when it starts, so a conversion that changed them needs a restart. Geyser's
+`gameplay.enable-custom-content` must stay `true` (the default) for custom items and blocks.
 
 Every conversion gives the pack new random UUIDs. This is on purpose: Bedrock clients and Geyser cache a pack
 by UUID and version, so a fixed UUID would show the old content after a re-conversion.
@@ -47,8 +52,8 @@ by UUID and version, so a fixed UUID would show the old content after a re-conve
 ## Geyser on a proxy or standalone
 
 Portal has to run on the Paper server, but it can still produce the files for a Geyser that runs elsewhere:
-set `geyser.install: false` (or point `geyser.folder` to a shared folder) and copy the `.mcpack` and
-`items_mapping.json` to that Geyser's `packs/` and `custom_mappings/`. If the output includes
+set `geyser.install: false` (or point `geyser.folder` to a shared folder) and copy the `.mcpack`,
+`items_mapping.json` and `blocks_mapping.json` to that Geyser's `packs/` and `custom_mappings/`. If the output includes
 `portal_displays.yml`, copy it to `extensions/geyserdisplayentity/Mappings/` on the same Geyser instance.
 
 The text rewriting only works where Portal can ask Floodgate or Geyser whether a player is on Bedrock, so
