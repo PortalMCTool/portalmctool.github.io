@@ -187,7 +187,8 @@ Every entry of `items.modern` and `items.legacy` takes the same fields, except `
 
 ## Blocks
 
-`blocks` tells Portal what to do with a custom block state: leave it out or give it a light level.
+`blocks` tells Portal what to do with a custom block state: leave it out, give it a light level, or
+choose how it is drawn.
 It has two objects:
 
 - `blocks.states` matches the vanilla block state the model replaces. Keys are `*`, a block
@@ -204,6 +205,8 @@ Fields:
 
 - `exclude`: leave that block state out.
 - `light_emission`: the light level, `0` to `15`.
+- `render_method`: how Bedrock draws the texture (`opaque`, `alpha_test`, `alpha_test_single_sided`,
+  `blend`, `double_sided`). When it is not set, Portal picks it from the texture's transparency.
 
 When the pack comes from ItemsAdder or Nexo, the plugin can add `blocks.models` light entries for
 custom blocks whose light level it knows. Your config wins over them.
@@ -216,7 +219,8 @@ custom blocks whose light level it knows. Your config wins over them.
       "minecraft:note_block[instrument=banjo]": { "exclude": true }
     },
     "models": {
-      "example:block/ruby_lamp": { "light_emission": 12 }
+      "example:block/ruby_lamp": { "light_emission": 12 },
+      "example:block/glass": { "render_method": "blend" }
     }
   }
 }
