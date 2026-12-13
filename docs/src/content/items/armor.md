@@ -13,7 +13,7 @@ to draw it on the player or mob while it is worn. Portal does that when the
 
 - The armor texture, from an equipment asset or, for a pack before 1.21.4, a texture you name.
 - The layers of that asset: `humanoid` for the helmet, chestplate and boots, `humanoid_leggings` for
-  leggings. Several layers are stacked in order, like Java does.
+  leggings, and `wings` for [elytra](#elytra). Several layers are stacked in order.
 - Dyeable layers use the stack's dye colour when worn and the equipment asset's colour before dyeing.
 - An attachable that wears the armor: Bedrock's vanilla armor geometry for the slot, the armor
   material and its own render controller. The held-item parts only run while the item is **not**
@@ -109,6 +109,47 @@ For 3D hats, Portal reads ItemsAdder’s `behaviours.hat: true` or Nexo’s `Com
 without an armor asset or layer. The mapping keeps the base item (including `PAPER`), sets the head slot
 and a stack size of one, and the attachable uses the item model’s head transform.
 
+## Elytra
+
+Install [Portal-Geyser](../../plugin/installation.md#geyser-extension) on the Geyser instance
+that serves the pack. Use a Geyser build with custom glider support. Geyser sends a vanilla
+elytra in the chest slot so Bedrock can glide. The extension tells each Bedrock client which
+wing texture to draw on the wearer, including other players.
+
+For a manual conversion, give the item a chest slot and its Java equipment asset ID.
+
+```json title="portal.json"
+{
+  "items": {
+    "modern": {
+      "example:sky_elytra": {
+        "base_item": "elytra",
+        "equipment": { "slot": "chest", "asset": "example:sky" }
+      }
+    }
+  }
+}
+```
+
+In this example, `assets/example/equipment/sky.json` supplies the wings.
+
+```json
+{ "layers": { "wings": [{ "texture": "example:sky" }] } }
+```
+
+Put the wing texture at `assets/example/textures/entity/equipment/wings/sky.png`.
+For a texture-only elytra, use `equipment.texture` with the full texture ID.
+The plugin reads [ItemsAdder's `elytra.wings_texture`](https://wiki.itemsadder.com/adding-content/items/elytra/)
+and Nexo's `Components.equippable.asset_id` and `CustomArmor.elytra` automatically.
+
+The converter embeds the texture indices in the `.mcpack`. No separate wing configuration is
+needed. Install the matching pack and item mapping together. Keep one Portal pack with wings
+per player, since each one replaces `attachables/elytra.json`. Missing or conflicting tables
+and an absent extension all leave the player with vanilla wings.
+
+The Java stack must have `minecraft:glider` and be equippable in the chest slot. The held
+model and inventory icon stay separate from the wings. Wing layers use their undyed colours.
+
 ## Mob armor
 
 Use `equipment.slot: body` with an equipment asset. Nexo supplies this through
@@ -147,7 +188,6 @@ with a dyeable inventory icon.
 
 - Only items with an `equipment` entry are drawn on the body. A vanilla armor item without one keeps
   its icon only, with a warning.
-- No elytra wings: an elytra is converted as its icon only.
 - No armor trims.
 - Mob armor is drawn on adult wolves, horses, zombie horses, llamas and trader llamas.
 

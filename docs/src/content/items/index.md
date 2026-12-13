@@ -59,7 +59,7 @@ configuration): Geyser can only swap in the custom item when the player holds th
   Nexo's stock Java menu draws its navigation buttons on the background. Configure the corresponding
   [chest background](../fonts.md#chest-backgrounds) to show those buttons.
 - Using states include `use_duration` stages for bows, `crossbow/pull` stages for crossbows, and the
-  arrow and rocket models for loaded crossbows. The [Geyser extension](../../plugin/installation.md#geyser-extension-for-quick-charge)
+  arrow and rocket models for loaded crossbows. The [Geyser extension](../../plugin/installation.md#geyser-extension)
   adjusts main-hand crossbow animations to Quick Charge. Portal also reads Nexo packs that give
   the first draw model a threshold of zero.
 - Custom items mapped to `minecraft:trident` raise in the main hand and shake at full charge in first

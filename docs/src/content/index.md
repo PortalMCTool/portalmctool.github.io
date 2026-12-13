@@ -15,7 +15,7 @@ What Portal converts today, and how far:
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. Supports constant and dye tints. |
 | :lucide-panels-top-left: | [GUI](fonts.md#chest-backgrounds) | :lucide-circle-alert:{ .partial } Partly | Configured bitmap characters select Classic chest backgrounds for 1–6 rows. |
 | :lucide-box: | [Blocks](blocks.md) | :lucide-circle-alert:{ .partial } Partly | Block states the pack shows differently from vanilla (note blocks, tripwire, mushroom blocks...) become Geyser custom blocks, with culling, rotation, tint and animated textures. Multipart states with differently rotated parts and random models are not fully kept. |
-| :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, and llama carpets. Supports dyeable layers on equipped armor. Elytra wings and trims are outside current support. |
+| :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, llama carpets and dyeable layers. [Elytra wings](items/armor.md#elytra) require Portal-Geyser. Armor trims are unsupported. |
 | :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
 | :lucide-languages: | Languages, shaders | :lucide-circle-x:{ .no } Not yet | |
 

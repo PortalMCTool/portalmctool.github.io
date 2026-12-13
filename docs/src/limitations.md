@@ -38,7 +38,7 @@ no provider hooks at all.
 ## Not converted
 
 - Entities, languages, shaders and GUI textures, and vanilla blocks retextured without a new block state
-  file. Also elytra wings (an elytra is its icon only), armor trims and armor for baby mobs. Only items,
+  file. Also armor trims and armor for baby mobs. Only items,
   custom blocks, fonts, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
 - Of custom blocks: multipart states whose parts turn by different angles, random model choices (the first
   model is used), `uvlock`, the light a block gives off, and models larger than Bedrock allows. See
@@ -58,7 +58,7 @@ no provider hooks at all.
 Armor is drawn on the player or a supported mob when the content config gives the item an `equipment`
 entry or a provider adds one.
 
-- elytra wings: an elytra is its icon only;
+- [Custom elytra wings](content/items/armor.md#elytra) require Portal-Geyser and use undyed colours.
 - armor trims;
 - body armor for types other than adult wolves, horses, zombie horses, llamas and trader llamas;
 - layers that use the player's own texture.

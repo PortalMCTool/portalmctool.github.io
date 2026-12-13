@@ -78,7 +78,9 @@ The wrong Minecraft version or overlays are used
 2. Does `equipment.asset` exist? It is `assets/<namespace>/equipment/<id>.json` (or
    `models/equipment/` for 1.21.2–1.21.3), in the pack or vanilla. "No equipment asset ..." says it was
    not found.
-3. Does it have the layer of the slot? `humanoid` for head, chest and feet, `humanoid_leggings` for legs.
+3. Check the layer name. Use `humanoid` for head, chest and feet, `humanoid_leggings` for legs,
+   and `wings` for [elytra](../content/items/armor.md#elytra). For custom wings, check that
+   Portal-Geyser logs `Loaded elytra textures` for the pack and that only one pack overrides the elytra.
 4. Does the layer texture exist? Search `diagnostics.txt` for "Texture not found". With ItemsAdder, run
    `/iazip` to regenerate its pack, then convert again: Portal also looks under
    `entity/equipment/<layer>/` when the name is bare.

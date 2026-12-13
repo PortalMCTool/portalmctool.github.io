@@ -49,9 +49,10 @@ To build it yourself, see [Building and testing](../developer/building.md):
 3. Run `/portal convert <pack>` with a link or a path (see [Usage](usage.md)), or `/portal convert` when
    `convert.source` is set.
 
-## Geyser extension for Quick Charge
+## Geyser extension
 
-The extension synchronizes the charge time of custom crossbows. With GeyserDisplayEntity installed,
+The extension synchronizes the charge time of custom crossbows and selects
+[custom elytra wings](../content/items/armor.md#elytra) for each player. With GeyserDisplayEntity installed,
 it also synchronizes the angle of ItemsAdder tridents in flight and after impact. Build it with a JDK 25 toolchain.
 The build uses Geyser 2.12.1-SNAPSHOT.
 
