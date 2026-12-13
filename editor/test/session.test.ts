@@ -56,7 +56,7 @@ test('GUI forces shared exclusion, preserves cell size and restores the manual v
   session.patch(second, { exclude: false })
   assert.equal(session.resolve(first).options.exclude, true)
   assert.deepEqual(session.resolve(second).options.gui, {
-    enable: true, extra: 'keep', rows: 3, offset: [-8, 2], size: [192, 170], hide_title: true,
+    enable: true, extra: 'keep', rows: 3, offset: [-8, 2], size: [192, 170], hide_title: false,
   })
   session.applyJSON('{"format_version":1}')
   session.undo()
@@ -88,6 +88,16 @@ test('invalid JSON cannot commit a partial change', () => {
   assert.throws(() => s.applyJSON('{"gui":{"size":[0,22]}}', first))
   assert.throws(() => s.applyJSON('null', legacy))
   assert.ok(!s.dirty && !s.canUndo)
+})
+
+test('GUI exclusion is mandatory for imports and JSON edits but optional for bitmap glyphs', () => {
+  const s = new EditorSession({})
+  s.applyJSON(JSON.stringify({ fonts: { [glyph.char]: { gui: { enable: true }, exclude: false } } }))
+  assert.equal(s.resolve(first).options.exclude, true)
+  s.applyJSON('{"gui":{"enable":true,"rows":6}}', first)
+  assert.equal(JSON.parse(s.json()).fonts[glyph.char].exclude, true)
+  s.applyJSON('{"gui":{"enable":false},"exclude":false}', first)
+  assert.equal(s.resolve(first).options.exclude, false)
 })
 
 test('fishing rod models have independent rules, scoped by definition and normalized model', () => {

@@ -8,7 +8,7 @@ icon: lucide/file-cog
 A content config tells Portal what each item of a pack should be on Bedrock: which items to leave
 out, which vanilla item each one replaces, what it is called, whether it may be held in the offhand,
 where it appears in the creative menu and, for armor, how it is drawn on the player. It can also add
-raw Geyser item components.
+raw Geyser item components, override [blocks](#blocks), and select [chest backgrounds](#fonts).
 
 ```json title="portal.json"
 {
@@ -215,6 +215,37 @@ Entries in `items.modern`, `items.variants` and `items.legacy` take the same fie
     (`minecraft:equippable`, `minecraft:max_stack_size`) win over this object; a value it would
     replace is reported.
 
+## Fonts
+
+Each key under `fonts` is a single character from a Java bitmap font. JSON accepts either the
+character itself or its Unicode escape. For example, `\uAAAA` selects the bitmap at `U+AAAA`.
+
+```json title="portal.json"
+{
+  "format_version": 1,
+  "fonts": {
+    "\uAAAA": {
+      "gui": {
+        "enable": true,
+        "rows": 3,
+        "offset": [-8, 2],
+        "size": [192, 170],
+        "hide_title": false
+      },
+      "exclude": true
+    },
+    "\uE201": { "exclude": true }
+  }
+}
+```
+
+**Enabling GUI always forces exclusion from the font sheet**, even with `"exclude": false` or
+no `exclude` field. Portal preserves the character in the chest title as the background selector.
+With GUI disabled, `exclude: true` skips the glyph and adds it to the removal list when remapping
+is enabled. Clear `exclude` as well to restore normal font conversion.
+
+See [Chest backgrounds](fonts.md#chest-backgrounds) for positioning and matching.
+
 ## Blocks
 
 `blocks` tells Portal what to do with a custom block state: leave it out, give it a light level, or
@@ -276,7 +307,7 @@ skips it.
 
 | Problem | Message in `diagnostics.txt` |
 |---|---|
-| A key other than `format_version`, `items` and `blocks` at the top | `Unknown key '<key>' is ignored` |
+| A key other than `format_version`, `items`, `blocks` and `fonts` at the top | `Unknown key '<key>' is ignored` |
 | `items` is not an object | `'items' must be an object; ignored` |
 | A key other than `base_item`, `allow_offhand`, `modern` and `legacy` inside `items` | `Unknown key 'items.<key>' is ignored` |
 | `items.modern` is not an object | `'items.modern' must be an object of item ids or patterns; ignored` |

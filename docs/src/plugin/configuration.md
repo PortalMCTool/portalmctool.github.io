@@ -93,7 +93,7 @@ download:
 See [Fonts & Emoji](../content/fonts.md) for what these do.
 
 `enabled`
-:   Turn the pack's fonts into Bedrock glyph sheets.
+:   Convert font sheets and configured [chest backgrounds](../content/fonts.md#chest-backgrounds).
 
 `remap`
 :   Glyphs that cannot stay at their own character are drawn at a free character and listed in

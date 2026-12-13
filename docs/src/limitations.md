@@ -50,7 +50,8 @@ no provider hooks at all.
 - Models drawn by the game's code (`builtin/entity`).
 - Tint sources of items such as potion colours. See [Dye](content/items/armor.md#dye) for `minecraft:dye`,
   and [Blocks](content/blocks.md#tint) for the grass, foliage and water colours of blocks.
-- GUI backgrounds and menus drawn with fonts, TrueType and unihex fonts, characters above `U+FFFF`.
+- Automatic menu detection and non-chest backgrounds. [Chest backgrounds](content/fonts.md#chest-backgrounds) require a configured bitmap marker.
+- TrueType and unihex fonts, characters above `U+FFFF`.
 
 ## Armor
 

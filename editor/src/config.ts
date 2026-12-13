@@ -14,7 +14,7 @@ function get(parent: Options, key: string) {
 }
 
 function pair(value: unknown, min: number): value is Pair {
-  return Array.isArray(value) && value.length === 2 && value.every(n => Number.isInteger(n) && n >= min)
+  return Array.isArray(value) && value.length === 2 && value.every(n => Number.isInteger(n) && n >= min && n <= 2147483647)
 }
 
 export function fontOptions(value: Options) {
@@ -26,11 +26,13 @@ export function fontOptions(value: Options) {
   if ('gui' in result) {
     const gui = object(result.gui)
     if (('enable' in gui && typeof gui.enable !== 'boolean')
-      || ('rows' in gui && ![1, 2, 3, 4, 5, 6].includes(Number(gui.rows)))
+      || ('rows' in gui && (typeof gui.rows !== 'number' || ![1, 2, 3, 4, 5, 6].includes(gui.rows)))
+      || ('hide_title' in gui && typeof gui.hide_title !== 'boolean')
       || ('offset' in gui && !pair(gui.offset, -32768))
       || ('size' in gui && !pair(gui.size, 1))) throw Error('Invalid GUI options. Check rows, size and offset.')
     if (gui.enable) result.exclude = true
   }
+  if ('exclude' in result && typeof result.exclude !== 'boolean') throw Error('Expected a boolean for exclude.')
   return result
 }
 
@@ -39,7 +41,7 @@ export function guiOptions(glyph: Glyph, options: Options) {
   const h = Math.max(1, glyph.height)
   const width = Math.max(1, Math.round(glyph.region[2] / glyph.region[3] * h))
   return {
-    enable: gui.enable === true, rows: Number(gui.rows ?? 3), hide_title: gui.hide_title !== false,
+    enable: gui.enable === true, rows: Number(gui.rows ?? 3), hide_title: gui.hide_title === true,
     offset: (gui.offset ?? [0, 0]) as Pair, size: (gui.size ?? [width, h]) as Pair,
   }
 }

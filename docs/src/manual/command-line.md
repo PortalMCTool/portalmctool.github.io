@@ -93,7 +93,7 @@ Exporting a catalog does not install a pack or change the conversion output. Use
 | `--cache <dir>` | `build/vanilla-cache` | Where vanilla assets are kept. |
 | `--name <name>` | `Portal Pack` | Pack name. The archive is its lower-case form with `_` for spaces. |
 | `--size <px>` | `128` | Inventory icon size for 3D items, 16 to 1024. |
-| `--no-fonts` | | Do not convert fonts. |
+| `--no-fonts` | | Skip font sheets and [chest backgrounds](../content/fonts.md#chest-backgrounds). |
 | `--no-remap` | | Convert only the glyphs that can stay at their own character. |
 | `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |

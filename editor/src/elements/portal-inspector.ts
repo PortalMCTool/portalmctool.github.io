@@ -176,7 +176,7 @@ export class PortalInspector extends EditorElement {
             <p>Height ${entry.glyph.height} · Ascent ${entry.glyph.ascent}</p>
             <p>Bitmap cell <code>${entry.glyph.region.join(', ')}</code></p>
             ${entry.count > 1 ? html`<p class="warn">This character shares its settings across ${entry.count} glyphs.</p>` : ''}
-            <p class="hint">Font and GUI settings are saved in JSON. Conversion support is pending.</p>
+            <p class="hint">Use this character in the chest title to select its Classic background. Match the row count to the menu.</p>
           </section>` : blockFields(opts, patch)}
       <section>
         <button class="btn full" @click=${() => this.emit('edit-json')}>${icon('braces')} Entry JSON</button>

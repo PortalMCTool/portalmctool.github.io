@@ -97,8 +97,36 @@ shows the extra detail; Bedrock cannot on a free sheet. `scaling` decides what t
 :   Keeps every texture pixel and draws the glyph larger than on Java (twice as large for such badges).
     Needs bigger cells, so fewer glyphs fit.
 
+## Chest backgrounds
+
+1. Open the exported `.portal` file in the [editor](https://portalmctool.github.io/editor/).
+2. In **Fonts**, select the Java bitmap used in the menu title and turn on **Use as GUI background**.
+3. Match **Chest rows** to the actual menu. Adjust size and offset against the slot guides.
+4. Export [`portal.json`](config.md#fonts) and convert the **original Java pack** with that config.
+   Keep the marker character in the menu title sent to Bedrock.
+
+Portal writes `ui/chest_screen.json` and a PNG per selected character under `textures/ui/portal/`.
+The marker selects Classic layout for matching chests, including on clients using Pocket UI.
+Ordinary chests keep the player's UI profile. Only one background marker should appear in a title.
+Portal draws the image over the vanilla panel and slot backgrounds. Leave areas transparent
+where you want the original grid to show through, including the player inventory and hotbar.
+Items, selection highlights, titles and the close button stay above the image.
+
+| Setting | Meaning |
+|---|---|
+| `rows` | 1–6, default 3. Small chests use 1–3 and large chests use 4–6. This changes the layout only. |
+| `offset` | `[x, y]` from the panel's top left in GUI pixels. Positive values move right and down. Default `[0, 0]`. |
+| `size` | `[width, height]` in GUI pixels. By default Portal uses the Java bitmap height and keeps the cell's aspect ratio. Transparent margins count. |
+| `hide_title` | Defaults to `false`. Portal removes the marker and keeps the remaining title. Set to `true` to hide the title. |
+
+The Classic panel is 176 pixels wide and `112 + 18 × rows` pixels tall. The first slot starts at
+`[7, 21]`. Java negative-space glyphs and ascent do not determine the background position.
+
+Rules apply to a character across all fonts. If more than one bitmap uses it, Portal prefers
+`minecraft:default`, then the first font ID alphabetically. Use a dedicated private-use character
+for each distinct menu. Disabling font conversion also disables these backgrounds.
+
 ## Not converted
 
-- GUI backgrounds drawn with fonts (custom menus): too large, and they rely on negative spaces Bedrock cannot
-  reproduce.
+- Automatic menu detection, non-chest screens and layouts assembled from multiple background characters.
 - TrueType fonts (`ttf`), `unihex` and `legacy_unicode` providers, and characters above `U+FFFF`.
