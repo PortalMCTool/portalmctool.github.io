@@ -91,7 +91,7 @@
     .island { width: 100% }
     /* Block positions and widths are relative to the original 1402 × 1122 illustration. */
     .grass-left { position: absolute; left: 2.853%; top: 44.296%; width: 9.272% }
-    .grass-right { position: absolute; left: 85.592%; top: 34.225%; width: 9.986% }
+    .bedrock-right { position: absolute; left: 85.592%; top: 34.225%; width: 9.986% }
 
     .features { padding-block: clamp(40px, 3.8vw, 60px) clamp(52px, 5vw, 76px) }
     .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px }
@@ -218,7 +218,7 @@
       }
       .art .island { animation: float 2.8s ease-in-out infinite alternate }
       .art .grass-left { --low: 7.63%; --high: -11.45%; animation: float 1.7s ease-in-out -.3s infinite alternate }
-      .art .grass-right { --low: 4.86%; --high: -17.36%; animation: float 2.1s ease-in-out -2s infinite alternate }
+      .art .bedrock-right { --low: 4.86%; --high: -17.36%; animation: float 2.1s ease-in-out -2s infinite alternate }
       .primary .icon, .sprite { transition: transform .22s ease-out }
       .primary:hover .icon { transform: translateX(3px) }
       .card:is(:hover, :focus-visible) .sprite { transform: translateY(-4px) }
@@ -278,9 +278,9 @@
           </div>
         </div>
         <figure class="art">
-          <img class="island" src="assets/portal-island.webp" width="1402" height="1122" fetchpriority="high" alt="A green portal on a floating island with a grass block on either side">
+          <img class="island" src="assets/portal-island.webp" width="1402" height="1122" fetchpriority="high" alt="A green portal on a floating island with a grass block on the left and a bedrock block on the right">
           <img class="grass-left" src="assets/grass-left.webp" width="130" height="131" alt="">
-          <img class="grass-right" src="assets/grass-right.webp" width="140" height="144" alt="">
+          <img class="bedrock-right" src="assets/bedrock-right.webp" width="140" height="144" alt="">
         </figure>
       </div>
     </section>
