@@ -70,12 +70,29 @@ Appearance cannot be unit tested: after touching the icon renderer, run `:core:r
 
 | Workflow | Runs on | What it does |
 |---|---|---|
-| Test (`test.yml`) | pushes to `main`, pull requests | `./gradlew build` on Ubuntu with JDK 25; uploads test reports on failure. |
+| Test (`test.yml`) | pushes to `main`, pull requests, manual runs | Runs `./gradlew build` on Ubuntu with JDK 25 and uploads test reports on failure. |
 | [Plugin](https://github.com/PortalMCTool/Portal/actions/workflows/plugin.yml) (`plugin.yml`) | pushes to `main`, `v*` tags, pull requests touching either module or shared code, manual runs | Tests both modules, checks the JARs and uploads `portal-plugin` (Paper) and `portal-geyser` (Geyser). Version tags publish both JARs in one release. A hyphen in the version marks a prerelease. |
 | Convert (`ci.yml`) | manual | Converts a pack from a link. See [GitHub Actions](../manual/github-actions.md). |
 | Update data (`update-data.yml`) | every Monday, manual | Regenerates the data files (see below) and opens or updates a pull request on the branch `data/update` when they changed. |
 
 To release, push a tag such as `v0.1.0` or `v0.1.0-rc.1`.
+
+### Skip builds on main
+
+Put a marker in the subject or body of the **last commit** pushed to `main`. For example,
+`Update the data scripts [skip plugin]` runs Test and skips the Plugin job that uploads both JARs.
+
+| Marker | Test | Plugin |
+|---|---|---|
+| `[skip test]` | Skipped | Runs, including the Paper and Geyser tests |
+| `[skip plugin]` | Runs | Skipped |
+| `[skip workflow]` | Skipped | Skipped |
+
+GitHub still lists the runs with the selected jobs marked as skipped. These markers are case-insensitive
+and have no effect on pull requests, release tags, scheduled runs or manual runs.
+
+GitHub also supports [`[skip ci]` for pushes and pull requests](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
+Avoid it on pull requests with required checks because pending checks can block a merge.
 
 ## Data files
 
