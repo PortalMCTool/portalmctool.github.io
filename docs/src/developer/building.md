@@ -30,10 +30,11 @@ If `JAVA_HOME` is not set, set it for the shell first:
 
 | Task | What it does |
 |---|---|
-| `build` | Compiles, tests every module and builds the plugin jar. |
+| `build` | Compiles and tests every module and builds both the Paper plugin and the Geyser extension. |
 | `:types:test :icon-render:test :core:test` | Tests of the library modules. |
 | `:plugin-paper:test` | Tests of the plugin (config, download, conversion, font remap, text rewriting, Bedrock detection). |
 | `:plugin-paper:shadowJar` | Builds `plugin-paper/build/libs/Portal-<version>.jar`, the jar a server loads. |
+| `:extension-geyser:test :extension-geyser:jar` | Tests the Geyser extension and builds `extension-geyser/build/libs/Portal-Geyser-<version>.jar`. |
 | `publishToMavenLocal` | Publishes `types`, `icon-render` and `core`. |
 | `:core:convertPack --args="..."` | Converts a pack and checks the result. See [Command line](../manual/command-line.md). |
 | `:core:renderIcon` | Draws inventory icons of vanilla models (or `--pack <zip>` models) into `output_test/` with a `sheet.png`. |
@@ -70,7 +71,7 @@ Appearance cannot be unit tested: after touching the icon renderer, run `:core:r
 | Workflow | Runs on | What it does |
 |---|---|---|
 | Test (`test.yml`) | pushes to `main`, pull requests | `./gradlew build` on Ubuntu with JDK 25; uploads test reports on failure. |
-| Plugin (`plugin.yml`) | pushes to `main`, `v*` tags, pull requests touching the code | Tests and builds the plugin jar, checks its contents, uploads `portal-plugin`. A tag `vX.Y.Z` creates a GitHub release with the jar (`-` in the version makes it a prerelease). |
+| [Plugin](https://github.com/PortalMCTool/Portal/actions/workflows/plugin.yml) (`plugin.yml`) | pushes to `main`, `v*` tags, pull requests touching either module or shared code, manual runs | Tests both modules, checks the JARs and uploads `portal-plugin` (Paper) and `portal-geyser` (Geyser). Version tags publish both JARs in one release. A hyphen in the version marks a prerelease. |
 | Convert (`ci.yml`) | manual | Converts a pack from a link. See [GitHub Actions](../manual/github-actions.md). |
 | Update data (`update-data.yml`) | every Monday, manual | Regenerates the data files (see below) and opens or updates a pull request on the branch `data/update` when they changed. |
 
