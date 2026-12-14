@@ -217,30 +217,36 @@ Entries in `items.modern`, `items.variants` and `items.legacy` take the same fie
 
 ## Fonts
 
-Each key under `fonts` is a single character from a Java bitmap font. JSON accepts either the
-character itself or its Unicode escape. For example, `\uAAAA` selects the bitmap at `U+AAAA`.
+Group characters by their full Java font ID. Inside each font, use one character or its Unicode
+escape per key. An exact font and character pair replaces the entire rule for that character
+under `*`. A flat character key directly under `fonts` is invalid.
 
 ```json title="portal.json"
 {
   "format_version": 1,
   "fonts": {
-    "\uAAAA": {
-      "gui": {
-        "enable": true,
-        "rows": 3,
-        "offset": [-8, 2],
-        "size": [192, 170],
-        "hide_title": false
-      },
-      "exclude": true
+    "*": { "\uE201": { "exclude": true } },
+    "minecraft:default": {
+      "\uE000": {
+        "gui": {
+          "enable": true,
+          "rows": 3,
+          "offset": [-8, 2],
+          "size": [192, 170],
+          "hide_title": false
+        }
+      }
     },
-    "\uE201": { "exclude": true }
+    "minecraft:uniform": {
+      "\uE000": { "gui": { "enable": true, "rows": 6 } },
+      "\uE201": { "exclude": false }
+    }
   }
 }
 ```
 
 **Enabling GUI always forces exclusion from the font sheet**, even with `"exclude": false` or
-no `exclude` field. Portal preserves the character in the chest title as the background selector.
+no `exclude` field. Portal uses the font of the character in the Java chest title to select the background.
 With GUI disabled, `exclude: true` skips the glyph and adds it to the removal list when remapping
 is enabled. Clear `exclude` as well to restore normal font conversion.
 

@@ -74,13 +74,13 @@ export class EditorSession {
     const match = this.resolve(entry)
     if (!match.exact) return
     const exclusions = new Map(this.current.exclusions)
-    if (entry.kind === 'fonts') exclusions.delete(entry.glyph.char)
+    if (entry.kind === 'fonts') exclusions.delete(JSON.stringify(match.path))
     this.commit(write(this.config, match.path), exclusions)
   }
 
   changeGui(entry: Entry, values: Partial<Gui>) {
     if (entry.kind !== 'fonts') return
-    const options = this.resolve(entry).options
+    const { options, path } = this.resolve(entry)
     const gui = guiOptions(entry.glyph, options)
     const next = { ...object(options.gui ?? {}), ...gui, ...values }
     const enable = next.enable
@@ -89,10 +89,10 @@ export class EditorSession {
       return
     }
     const exclusions = new Map(this.current.exclusions)
-    const char = entry.glyph.char
-    const exclude = enable ? true : exclusions.get(char)
-    if (enable) exclusions.set(char, options.exclude)
-    else exclusions.delete(char)
+    const key = JSON.stringify(path)
+    const exclude = enable ? true : exclusions.get(key)
+    if (enable) exclusions.set(key, options.exclude)
+    else exclusions.delete(key)
     this.edit(entry, { gui: next, exclude }, false, exclusions)
   }
 

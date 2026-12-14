@@ -47,22 +47,46 @@ test('block model rules shadow specific states until removed', () => {
   assert.equal(session.resolve(state).shadow, undefined)
 })
 
-test('GUI forces shared exclusion, preserves cell size and restores the manual value across history', () => {
+test('same character in separate fonts keeps independent GUI options and exclusions across history', () => {
   const session = new EditorSession(parseConfig(JSON.stringify({ fonts: {
-    [glyph.char]: { exculde: false, gui: { extra: 'keep' } },
+    [glyph.font]: { [glyph.char]: { exclude: false, gui: { extra: 'keep' } } },
+    'minecraft:uniform': { [glyph.char]: { exclude: true } },
   } })))
   session.changeGui(first, { enable: true })
-  session.changeGui(second, { offset: [-8, 2] })
+  session.changeGui(first, { offset: [-8, 2] })
+  session.changeGui(second, { enable: true, rows: 6 })
   session.patch(second, { exclude: false })
   assert.equal(session.resolve(first).options.exclude, true)
-  assert.deepEqual(session.resolve(second).options.gui, {
+  assert.equal(session.resolve(second).options.exclude, true)
+  assert.deepEqual(session.resolve(first).options.gui, {
     enable: true, extra: 'keep', rows: 3, offset: [-8, 2], size: [192, 170], hide_title: false,
   })
+  const saved = JSON.parse(session.json()).fonts
+  assert.equal(saved[glyph.font][glyph.char].gui.rows, 3)
+  assert.equal(saved['minecraft:uniform'][glyph.char].gui.rows, 6)
   session.applyJSON('{"format_version":1}')
   session.undo()
   session.changeGui(second, { enable: false })
+  assert.equal(session.resolve(second).options.exclude, true)
+  assert.equal(session.resolve(first).options.exclude, true)
+  session.changeGui(first, { enable: false })
   assert.equal(session.resolve(first).options.exclude, false)
   assert.equal(session.canRedo, false)
+})
+
+test('font fallback is per character, an exact rule wins whole and reset restores the fallback', () => {
+  const s = new EditorSession({ fonts: { '*': { [glyph.char]: { exclude: true } } } })
+  assert.equal(s.resolve(first).rule, 'fonts.*')
+  s.patch(first, { exclude: false })
+  assert.deepEqual(s.resolve(first).path, ['fonts', glyph.font, glyph.char])
+  assert.equal(s.resolve(first).options.exclude, false)
+  assert.equal(s.resolve(second).options.exclude, true)
+  s.applyJSON('{}', first)
+  assert.deepEqual(s.resolve(first).options, {})
+  s.reset(first)
+  assert.equal(s.resolve(first).options.exclude, true)
+  assert.throws(() => s.applyJSON('{"fonts":{"A":{"exclude":true}}}'), /font ID/)
+  assert.throws(() => s.applyJSON('{"fonts":{"minecraft:default":{"AB":{}}}}'), /BMP/)
 })
 
 test('a saved config is clean again after undo, and a new change clears redo', () => {
@@ -92,10 +116,10 @@ test('invalid JSON cannot commit a partial change', () => {
 
 test('GUI exclusion is mandatory for imports and JSON edits but optional for bitmap glyphs', () => {
   const s = new EditorSession({})
-  s.applyJSON(JSON.stringify({ fonts: { [glyph.char]: { gui: { enable: true }, exclude: false } } }))
+  s.applyJSON(JSON.stringify({ fonts: { [glyph.font]: { [glyph.char]: { gui: { enable: true }, exclude: false } } } }))
   assert.equal(s.resolve(first).options.exclude, true)
   s.applyJSON('{"gui":{"enable":true,"rows":6}}', first)
-  assert.equal(JSON.parse(s.json()).fonts[glyph.char].exclude, true)
+  assert.equal(JSON.parse(s.json()).fonts[glyph.font][glyph.char].exclude, true)
   s.applyJSON('{"gui":{"enable":false},"exclude":false}', first)
   assert.equal(s.resolve(first).options.exclude, false)
 })

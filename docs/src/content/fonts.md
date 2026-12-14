@@ -122,9 +122,12 @@ Items, selection highlights, titles and the close button stay above the image.
 The Classic panel is 176 pixels wide and `112 + 18 × rows` pixels tall. The first slot starts at
 `[7, 21]`. Java negative-space glyphs and ascent do not determine the background position.
 
-Rules apply to a character across all fonts. If more than one bitmap uses it, Portal prefers
-`minecraft:default`, then the first font ID alphabetically. Use a dedicated private-use character
-for each distinct menu. Disabling font conversion also disables these backgrounds.
+Each rule applies to one font and character. If `minecraft:default` and `minecraft:uniform`
+both define `U+E000`, they can have different backgrounds. Set the font on the character in the
+Java title. The default font keeps its marker. For shared characters in other fonts, the converter
+reserves a separate marker and records the substitution in `font_remap.json`. The plugin applies
+it for Bedrock players. Without remapping, those additional backgrounds are skipped with a warning.
+Disabling font conversion also disables these backgrounds.
 
 ## Not converted
 

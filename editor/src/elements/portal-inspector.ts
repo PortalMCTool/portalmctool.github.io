@@ -175,7 +175,8 @@ export class PortalInspector extends EditorElement {
             <code>${entry.glyph.font} · ${entry.name}</code>
             <p>Height ${entry.glyph.height} · Ascent ${entry.glyph.ascent}</p>
             <p>Bitmap cell <code>${entry.glyph.region.join(', ')}</code></p>
-            ${entry.count > 1 ? html`<p class="warn">This character shares its settings across ${entry.count} glyphs.</p>` : ''}
+            ${entry.count > 1 ? html`<p class="hint">This character appears in ${entry.count} fonts. Edits apply only to
+              <code>${entry.glyph.font}</code>. Shared GUI markers require font remapping.</p>` : ''}
             <p class="hint">Use this character in the chest title to select its Classic background. Match the row count to the menu.</p>
           </section>` : blockFields(opts, patch)}
       <section>

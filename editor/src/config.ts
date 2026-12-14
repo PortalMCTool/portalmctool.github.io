@@ -19,10 +19,6 @@ function pair(value: unknown, min: number): value is Pair {
 
 export function fontOptions(value: Options) {
   const result = { ...value }
-  if ('exculde' in result) {
-    result.exclude ??= result.exculde
-    delete result.exculde
-  }
   if ('gui' in result) {
     const gui = object(result.gui)
     if (('enable' in gui && typeof gui.enable !== 'boolean')
@@ -64,7 +60,16 @@ export function parseConfig(source: string) {
     Object.values(group ?? {}).forEach(object)
   }
   const fonts = get(config, 'fonts') ?? {}
-  for (const [char, options] of Object.entries(fonts)) fonts[char] = fontOptions(object(options))
+  for (const [font, value] of Object.entries(fonts)) {
+    if (font !== '*' && !/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(font)) {
+      throw Error('Expected fonts → font ID (namespace:path or *) → character.')
+    }
+    const group = object(value)
+    for (const [char, options] of Object.entries(group)) {
+      if (!/^[^\ud800-\udfff]$/.test(char)) throw Error('Expected one BMP character per font entry.')
+      group[char] = fontOptions(object(options))
+    }
+  }
   return config
 }
 
@@ -120,6 +125,7 @@ export function resolver(config: Options) {
   const states = get(blocks, 'states') ?? {}
   const models = get(blocks, 'models') ?? {}
   const fonts = get(config, 'fonts') ?? {}
+  const allFonts = get(fonts, '*') ?? {}
   const matchItem = patterns(modern)
   const matchModel = patterns(models, true)
   const stateRules = Object.keys(states).map(key => ({ key, ...stateParts(key) }))
@@ -128,8 +134,11 @@ export function resolver(config: Options) {
   return (entry: Entry) => {
     const { id } = entry
     if (entry.kind === 'fonts') {
-      const key = entry.glyph.char
-      return matching(fonts, ['fonts'], key, get(fonts, key) ? key : undefined)
+      const { font, char } = entry.glyph
+      const group = get(fonts, font) ?? {}
+      const match = matching(group, ['fonts', font], char, get(group, char) ? char : undefined)
+      const fallback = get(allFonts, char)
+      return match.exact || !fallback ? match : { ...match, rule: 'fonts.*', options: fallback }
     }
     if (entry.kind === 'items') {
       const item = entry.item
