@@ -11,7 +11,7 @@ as `/portal status`.
 | Command | What it does |
 |---|---|
 | `/portal convert [pack] [options]` | Converts a pack in the background. |
-| `/portal export <pack> [options]` | Saves an editor project in `plugins/Portal/output/pack.portal`. |
+| `/portal export <pack> [options]` | Saves an editor project in `plugins/Portal/export/pack.portal`. |
 | `/portal reload` | Reads `config.yml` and `font_remap.json` again. Does not convert. |
 | `/portal status` | Shows whether a conversion runs, the last result and the font remap in use. |
 
@@ -140,7 +140,7 @@ config. If the named file is missing, the export fails. Omit `--config` to use t
 [`/portal convert`](#portal-convert).
 
 The [editor archive](../manual/command-line.md#editor-archive) and `export-diagnostics.txt` go to
-`plugins/Portal/output/`. Export runs on the conversion worker, so only one export or conversion
+`plugins/Portal/export/`. Export runs on the conversion worker, so only one export or conversion
 can run at a time. It leaves the active font remap, Geyser installation and last conversion intact.
 Provider settings are stored as hints alongside the catalog entries, separate from your config.
 

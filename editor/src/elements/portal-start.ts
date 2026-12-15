@@ -39,7 +39,7 @@ export class PortalStart extends EditorElement {
           </div>
           <div class="command row"><code>${cmd}</code>
             <button class="tool" title="Copy command" @click=${() => this.emit('copy-text', cmd)}>${icon('copy')}</button></div>
-          <p>${this.platform === 'Plugin' ? 'Find pack.portal in plugins/Portal/output/.' : 'Find pack.portal in output_test/export/.'}
+          <p>${this.platform === 'Plugin' ? 'Find pack.portal in plugins/Portal/export/.' : 'Find pack.portal in output_test/export/.'}
             <a class="text" target="_blank" rel="noopener" href=${this.platform === 'Plugin' ? '/docs/plugin/usage/#portal-export' : '/docs/manual/command-line/#editor-archive'}>Export guide ${icon('external')}</a></p>
         </section>
       </div>
