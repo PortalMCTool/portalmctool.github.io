@@ -115,7 +115,8 @@ output_test/convert/
 ├── items_mapping.json   # for Geyser's custom_mappings/
 ├── blocks_mapping.json  # for Geyser's custom_mappings/, when the pack has custom blocks
 ├── font_remap.json      # when fonts were moved (the plugin reads its copy in plugins/Portal/)
-├── diagnostics.txt      # every message
+├── path_map.json        # when optimizer.write_path_map is enabled
+├── diagnostics.txt      # messages and optimizer statistics when enabled
 └── pack/                # the unpacked Bedrock pack
 ```
 

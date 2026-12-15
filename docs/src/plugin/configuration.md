@@ -34,6 +34,15 @@ convert:
   player-animations: true
   blocks: true
 
+optimizer:
+  enabled: true
+  shorten-paths: true
+  minify-json: true
+  deduplicate-textures: true
+  compression-level: 6
+  validate: true
+  write-path-map: false
+
 providers:
   itemsadder:
     pack: ""
@@ -109,6 +118,22 @@ See [Fonts & Emoji](../content/fonts.md) for what these do.
 `max-sheet`
 :   The largest glyph sheet side in pixels. `1024` caps a glyph cell at 64 pixels; bigger glyphs shrink or
     are left out.
+
+## `optimizer`
+
+Paper enables the optimizer by default, including on upgrades where this section is missing.
+Use `optimizer.enabled: false` to turn it off server-wide unless a pack enables it explicitly.
+Run `/portal reload` after editing the YAML.
+
+The selected [content config](../content/config.md#pack-optimizer) overrides individual settings.
+For example, with `compression-level: 3` in YAML, a pack can disable path shortening and keep level 3.
+
+```json
+{"optimizer": {"shorten_paths": false}}
+```
+
+Use hyphens in YAML and underscores in JSON. Missing or invalid JSON values keep their YAML defaults.
+A named `--config` replaces the embedded `portal.json` and inherits directly from the server defaults.
 
 ## `providers`
 

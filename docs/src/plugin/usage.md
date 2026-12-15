@@ -100,9 +100,16 @@ This example shows the chat messages for an automatic Geyser install.
 [Portal] Start conversion...
 [Portal] Conversion complete in 8.4 s
 [Portal] 30 items, 61 variants | 12 glyphs | 24 sound events
+[Portal] Optimized: 12.00 MiB → 9.00 MiB (-25.0% unpacked)
+[Portal] Removed 7 duplicate textures | 360 files
+[Portal] Final pack size: 3.25 MiB
 [Portal] Auto installed pack and mapping in plugins/Geyser-Spigot. Reload server to apply
 [Portal] Check more detail in plugins/Portal/output/diagnostics.txt
 ```
+
+With the [optimizer](configuration.md#optimizer) enabled, the percentage compares unpacked sizes.
+The final pack size is the compressed download. See the **Pack Optimizer** section in `diagnostics.txt`
+for the full breakdown.
 
 When automatic installation is disabled, the report gives the output folder and names the files to copy.
 The complete log in `diagnostics.txt` includes the Minecraft version, content config, exclusions,

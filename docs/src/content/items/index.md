@@ -35,6 +35,20 @@ Before 1.21.4: `custom_model_data` overrides
 come from the `pack_format` in `pack.mcmeta` (the last release that used it); `--version` chooses another
 one. The server's own version does not matter.
 
+## Composite and special models
+
+Portal stacks flat `composite` layers in their declared order and combines boxes into one model.
+Mixed models use thin double-sided panels for sprites. The first drawable part supplies the display
+transforms. A composite with more than 1,024 variants is skipped with a warning.
+
+For `special`, a drawable base model takes priority. Otherwise Portal approximates shields, tridents,
+chests, shulker boxes, conduits, decorated pots and heads with static geometry. Player heads use Steve's skin.
+Other renderers can fall back to a layer or particle sprite. Live data such as a player's skin and
+shield patterns is unavailable.
+
+A `bundle/selected_item` layer depends on the current selection in the Java inventory. Portal leaves
+that layer out and keeps the other parts of the composite. A standard bundle uses its closed GUI icon.
+
 ## Choosing the vanilla item
 
 - Overrides already belong to a vanilla item (the model file they are in).

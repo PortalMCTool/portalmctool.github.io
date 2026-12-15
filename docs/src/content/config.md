@@ -215,6 +215,43 @@ Entries in `items.modern`, `items.variants` and `items.legacy` take the same fie
     (`minecraft:equippable`, `minecraft:max_stack_size`) win over this object; a value it would
     replace is reported.
 
+## Pack optimizer
+
+Add an `optimizer` object at the top level of `portal.json`. Paper inherits each omitted setting from
+[config.yml](../plugin/configuration.md#optimizer), where optimization is enabled by default.
+The command line and the Convert workflow default to disabled and use the other values shown below.
+
+```json
+{
+  "optimizer": {
+    "enabled": true,
+    "shorten_paths": true,
+    "minify_json": true,
+    "deduplicate_textures": true,
+    "compression_level": 6,
+    "validate": true,
+    "write_path_map": false
+  }
+}
+```
+
+Set only `{"optimizer":{"enabled":false}}` to disable optimization for one pack. Explicit `false` and `0` override server values.
+
+| Setting | Effect |
+| --- | --- |
+| `shorten_paths` | Gives generated models, attachables, animations, render controllers, culling files, textures and audio short, stable names. Preserves fixed client paths and Geyser identifiers. |
+| `minify_json` | Removes JSON formatting inside the pack. External mappings stay readable. |
+| `deduplicate_textures` | Shares byte-identical PNGs and TGA masks within each asset category. |
+| `compression_level` | Sets ZIP compression from 0 to 9. Higher levels can take longer. |
+| `validate` | Checks references and mappings before packaging. A failed check stops installation. |
+| `write_path_map` | Writes `path_map.json` beside the archive for debugging. It can reveal original asset names. |
+
+The **Pack Optimizer** section at the end of `diagnostics.txt` reports file counts, duplicate
+textures, longest paths, JSON and unpacked sizes, ZIP level, validation status and final archive size.
+The percentage measures the change in unpacked size. Compare the final archive size with an
+unoptimized run to measure download savings. Diagnostics and the optional path map stay outside the pack.
+Short names do not prevent extraction of assets.
+
 ## Fonts
 
 Group characters by their full Java font ID. Inside each font, use one character or its Unicode

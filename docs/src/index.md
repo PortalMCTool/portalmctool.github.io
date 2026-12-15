@@ -31,7 +31,7 @@ flowchart LR
   vanilla become Geyser custom blocks.
 
 Armor appears on the body when its equipment is configured. [Custom elytra wings](content/items/armor.md#elytra)
-require Portal-Geyser. GUI and armor trims remain unsupported. See [Content](content/index.md) for the full list.
+require Portal-Geyser. GUI and armor trims have partial support. See [Content](content/index.md) for the full list.
 
 [:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/Portal){ .md-button }
 [:lucide-download: Releases](https://github.com/PortalMCTool/Portal/releases){ .md-button }

@@ -184,11 +184,21 @@ When worn, layers marked `dyeable` in the Java equipment asset use Bedrock's lea
 materials. Layers with a fixed colour in the equipment asset keep that colour, including on items
 with a dyeable inventory icon.
 
+## Armor trims
+
+Portal reads `paletted_permutations` from vanilla and pack atlases. An item definition with a
+`trim_material` select can use a different recoloured sprite for each material, including darker
+variants. Pack textures and palettes override the vanilla files.
+
+When humanoid armor is worn, the controller uses Bedrock's trim texture if the client supplies it.
+Otherwise it uses the normal or dyed equipment texture. This requires the trim to reach the client
+through Geyser and has not been verified in game. Portal does not export custom Java pattern artwork
+to Bedrock's trim system.
+
 ## Limits
 
 - Only items with an `equipment` entry are drawn on the body. A vanilla armor item without one keeps
   its icon only, with a warning.
-- No armor trims.
 - Mob armor is drawn on adult wolves, horses, zombie horses, llamas and trader llamas.
 
 If the armor does not show up, see

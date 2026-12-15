@@ -39,8 +39,9 @@ The artifact `bedrock-pack` (kept for 14 days) contains:
 - `items_mapping.json`: for Geyser's `custom_mappings/`.
 - `blocks_mapping.json` (when the pack has [custom blocks](../content/blocks.md)): for Geyser's
   `custom_mappings/`.
-- `diagnostics.txt`: every message. See [Reading diagnostics](diagnostics.md).
+- `diagnostics.txt`: every message and the [optimizer](../content/config.md#pack-optimizer) summary when enabled. See [Reading diagnostics](diagnostics.md).
 - `report.txt`: the console summary.
+- `path_map.json` when the optimizer writes a debug path map.
 
 !!! note "Private links"
 

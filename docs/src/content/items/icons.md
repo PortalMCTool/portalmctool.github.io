@@ -51,4 +51,4 @@ See [Dye](armor.md#dye) for the Geyser requirement.
 ## Not handled
 
 - Other tint sources, including biome grass and `custom_model_data.colors`.
-- Models drawn by the game's code (`builtin/entity`, such as chests and shields), which are not converted.
+- Arbitrary `builtin/entity` models outside the [supported special renderers](index.md#composite-and-special-models).
