@@ -66,7 +66,8 @@ configuration): Geyser can only swap in the custom item when the player holds th
 ## What converts
 
 - 3D models (elements, rotations including the 1.21.11 `x`/`y`/`z` angles and `rescale`) and flat sprites
-  (with all their layers).
+  (with all their layers). Portal centres each flat sprite and scales it to 16 × 16 model units, so a
+  64 × 64 texture gives the item more detail without making it larger.
 - Animated textures (`.mcmeta`), including per-frame durations.
 - Hand and head positions from the model's `display` settings.
 - Explicit `minecraft:empty` item models use a transparent icon and keep their mapped inventory slots.

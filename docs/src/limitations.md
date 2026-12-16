@@ -41,7 +41,7 @@ no provider hooks at all.
   file. Also armor for baby mobs. Only items,
   custom blocks, fonts, languages, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
 - Of custom blocks: multipart states whose parts turn by different angles, random model choices (the first
-  model is used), `uvlock`, the light a block gives off, and models larger than Bedrock allows. See
+  model is used), the light a block gives off, and models larger than Bedrock allows. See
   [Blocks](content/blocks.md#limitations).
 - The vanilla sounds the Bedrock client plays by itself (a pack cannot replace them), vanilla audio files
   and sound subtitles. See [Sounds](content/sounds.md#limitations).

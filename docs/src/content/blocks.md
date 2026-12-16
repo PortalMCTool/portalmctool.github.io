@@ -50,14 +50,15 @@ release, the release Geyser follows. A weekly job proposes an update when a rele
 ## How a model becomes a Bedrock block
 
 - **A full cube** (one element from `0,0,0` to `16,16,16`, every face with the whole texture) uses Bedrock's own
-  cube shape. Bedrock then hides faces between neighbouring blocks and shades the block like a vanilla one.
+  cube shape unless it needs custom geometry for rotated textures.
 - **Any other model** becomes a Bedrock block geometry, one cube per Java element. Each face keeps its own
   texture. A model with no elements (`minecraft:empty`) becomes an invisible block (a transparent full cube).
 - **Culling**: each face with a `cullface` gets a Bedrock culling rule, so it is hidden when a full, opaque
   block covers that side, as on Java. Leaves cull only against other leaves, and glass/panes cull only against
   glass of the same kind. A state that replaces a solid vanilla block also culls faces between the custom
   blocks that replace that block.
-- **Rotation**: the `x` and `y` of a block state (90, 180, 270) rotate the block.
+- **Rotation** follows the block state's `x` and `y` angles (90, 180, 270). With `uvlock: true`, Portal
+  adjusts each face's texture coordinates to keep the texture aligned with the world as the block turns.
 - **Transparency**: a texture with fully transparent pixels is drawn cut out, one with partly transparent
   pixels is blended, any other is opaque. A block that is not a solid opaque cube lets light through.
 - **Animated textures** are animated on Bedrock too, with Java's frame order and timing.
@@ -91,7 +92,6 @@ biome, water, redstone dust. A tinted face of a note block's model stays white. 
   always shows the first one (an info in `diagnostics.txt` counts them).
 - **Multipart with different rotations.** A `multipart` state whose models turn by different angles cannot be
   one Bedrock geometry; it is skipped with a warning (vanilla fences, walls and fire are built like that).
-- **`uvlock`** cannot be expressed in Geyser's block mapping: the textures of a rotated block turn with it.
 - **Size.** Bedrock refuses a block model longer than 30 pixels on any side, or that reaches further than 30
   pixels from the block; such a model is skipped with a warning.
 - **Light.** A block that gives off light in a way Portal cannot see (not the vanilla state it replaces and not
