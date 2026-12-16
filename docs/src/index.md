@@ -27,6 +27,7 @@ flowchart LR
 - **Emoji and fonts**: the bitmap glyphs of every font become Bedrock glyph sheets, and the plugin swaps the
   characters Bedrock players receive so they show the right picture.
 - **Sounds**: new sounds and changed vanilla sounds of the pack's `sounds.json`, with their audio files.
+- **Languages**: `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied.
 - **Custom blocks**: the note block, tripwire, mushroom and other block states a pack shows differently from
   vanilla become Geyser custom blocks.
 

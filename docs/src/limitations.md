@@ -37,9 +37,9 @@ no provider hooks at all.
 
 ## Not converted
 
-- Entities, languages, shaders and GUI textures, and vanilla blocks retextured without a new block state
+- Entities, shaders and GUI textures, and vanilla blocks retextured without a new block state
   file. Also armor for baby mobs. Only items,
-  custom blocks, fonts, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
+  custom blocks, fonts, languages, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
 - Of custom blocks: multipart states whose parts turn by different angles, random model choices (the first
   model is used), `uvlock`, the light a block gives off, and models larger than Bedrock allows. See
   [Blocks](content/blocks.md#limitations).

@@ -33,6 +33,7 @@ convert:
   sounds: true
   player-animations: true
   blocks: true
+  languages: true
 
 optimizer:
   enabled: true
@@ -96,6 +97,12 @@ download:
     states that ItemsAdder, Nexo and others use for custom blocks) into Geyser custom blocks, installed as
     `custom_mappings/portal_blocks.json`. Geyser registers custom blocks when it starts, so restart the server
     after a conversion that changed them. See [Blocks](../content/blocks.md).
+
+`languages`
+:   Convert the pack's `assets/<namespace>/lang/*.json` files into Geyser locale overrides
+    (`locales/overrides/<locale>.json`, merged safely so manual entries are preserved) and Bedrock
+    `texts/*.lang` files, with remapped font glyphs applied. Geyser loads locale overrides when it starts, so
+    restart the server after a conversion that changed them. See [Languages](../content/languages.md).
 
 ### `convert.fonts`
 

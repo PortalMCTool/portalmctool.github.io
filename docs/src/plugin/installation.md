@@ -79,11 +79,13 @@ extension is absent.
 plugins/Portal/
 ├── config.yml
 ├── font_remap.json         # the remap in use (when the last conversion made one)
+├── managed_locales.json    # translation keys Portal manages in Geyser's locales/overrides/
 ├── content_configs/        # your content configs: <name>.json, used with --config <name>
 ├── output/                 # the result of the last conversion
 │   ├── <pack name>.mcpack  # the Bedrock resource pack
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
 │   ├── blocks_mapping.json # the Geyser block mapping (when the pack has custom blocks)
+│   ├── locales/            # Geyser <locale>.json overrides (when the pack has lang files)
 │   ├── portal_displays.yml # GeyserDisplayEntity mapping for ItemsAdder or Nexo tridents, when present
 │   ├── font_remap.json     # a copy of the remap, to carry to another server
 │   ├── diagnostics.txt     # every message of the conversion

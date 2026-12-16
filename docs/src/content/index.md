@@ -12,12 +12,13 @@ What Portal converts today, and how far:
 | :lucide-sword: | [Items](items/index.md) | :lucide-circle-check:{ .ok } Supported | 1.21.4+ item definitions and `custom_model_data` overrides; 3D models, sprites, animated textures, using and charging states. |
 | :lucide-smile: | [Fonts & Emoji](fonts.md) | :lucide-circle-check:{ .ok } Supported | Bitmap fonts become Bedrock glyph sheets. Moved glyphs need the [plugin](../plugin/index.md) to show. |
 | :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. Some vanilla sounds the Bedrock client plays by itself cannot be replaced. |
+| :lucide-languages: | [Languages](languages.md) | :lucide-circle-check:{ .ok } Supported | `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied. |
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. Supports constant and dye tints. |
 | :lucide-panels-top-left: | [GUI](fonts.md#chest-backgrounds) | :lucide-circle-alert:{ .partial } Partly | Configured bitmap characters select Classic chest backgrounds for 1–6 rows. |
 | :lucide-box: | [Blocks](blocks.md) | :lucide-circle-alert:{ .partial } Partly | Block states the pack shows differently from vanilla (note blocks, tripwire, mushroom blocks...) become Geyser custom blocks, with culling, rotation, tint and animated textures. Multipart states with differently rotated parts and random models are not fully kept. |
 | :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, llama carpets and dyeable layers. [Elytra wings](items/armor.md#elytra) require Portal-Geyser. [Armor trims](items/armor.md#armor-trims) support palette icons and native Bedrock rendering where available. |
 | :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
-| :lucide-languages: | Languages, shaders | :lucide-circle-x:{ .no } Not yet | |
+| :lucide-sparkles: | Shaders | :lucide-circle-x:{ .no } Not yet | |
 
 ## The pipeline
 
@@ -35,7 +36,7 @@ flowchart TD
     F --> G[Write the Bedrock pack<br/>geometry, textures, attachables, armor, icons, fonts, sounds]
     B --> K[Compare block states<br/>with vanilla]
     K --> G
-    G --> H[.mcpack, items_mapping.json, blocks_mapping.json, font_remap.json]
+    G --> H[.mcpack, items_mapping.json, blocks_mapping.json, locales/*.json, font_remap.json]
 ```
 
 Every lookup of a model or texture tries the pack first and vanilla second, like the game.

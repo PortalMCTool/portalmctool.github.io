@@ -27,8 +27,9 @@ you the result as a download. Nothing needs to be installed.
 | `icon_size` | `128` | Inventory icon size, 16 to 1024. |
 
 These are the same as the [command line options](command-line.md#options). Provider names, `--overlay`, the
-font options, `--no-sounds` and `--no-blocks` are not available here: fonts, [sounds](../content/sounds.md)
-and [blocks](../content/blocks.md) are always converted. Items are left out or mapped with `items.modern`, `items.legacy` and `items.base_item` of the
+font options, `--no-sounds`, `--no-blocks` and `--no-languages` are not available here: fonts,
+[sounds](../content/sounds.md), [blocks](../content/blocks.md) and [languages](../content/languages.md) are
+always converted. Items are left out or mapped with `items.modern`, `items.legacy` and `items.base_item` of the
 content config, not with a workflow input.
 
 ## Result
@@ -39,6 +40,8 @@ The artifact `bedrock-pack` (kept for 14 days) contains:
 - `items_mapping.json`: for Geyser's `custom_mappings/`.
 - `blocks_mapping.json` (when the pack has [custom blocks](../content/blocks.md)): for Geyser's
   `custom_mappings/`.
+- `locales/*.json` (when the pack has [language files](../content/languages.md)): for Geyser's
+  `locales/overrides/`.
 - `diagnostics.txt`: every message and the [optimizer](../content/config.md#pack-optimizer) summary when enabled. See [Reading diagnostics](diagnostics.md).
 - `report.txt`: the console summary.
 - `path_map.json` when the optimizer writes a debug path map.

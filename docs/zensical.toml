@@ -42,6 +42,7 @@ nav = [
     "content/blocks.md",
     "content/fonts.md",
     "content/sounds.md",
+    "content/languages.md",
   ] },
   "limitations.md",
   { "Developer" = [

@@ -11,7 +11,7 @@ icon: lucide/blocks
 |---|---|---|
 | `types` | `portal-types` | Data records: Java models and overrides, the 1.21.4+ item definition tree, Geyser predicates, `pack.mcmeta` and texture `.mcmeta`, and a configured Gson (`PortalGson`). |
 | `icon-render` | `portal-icon-render` | A software renderer that draws a model as a Java inventory slot would (`IconRenderer`). No window, deterministic, thread-safe. |
-| `core` | `portal-core` | The converter: reading packs, vanilla assets, models and textures, building items, writing the Bedrock pack, fonts, sounds, `.mcpack`. |
+| `core` | `portal-core` | The converter: reading packs, vanilla assets, models and textures, building items, writing the Bedrock pack, fonts, languages, sounds, `.mcpack`. |
 | `plugin-paper` | not published | The Paper plugin `Portal`: config, `/portal`, Geyser install, text rewriting with PacketEvents. Ships as `Portal-<version>.jar`. |
 | `extension-geyser` | not published | The Geyser extension `Portal-Geyser`: custom crossbow charge timing, custom elytra textures, and display pitch sync. Ships as `Portal-Geyser-<version>.jar`. |
 
@@ -42,6 +42,7 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 | `.texture` | `TextureLoader`, atlases, layer composition, animation. |
 | `.block` | `BlockScanner` finds the block states a pack shows differently from vanilla (`CustomBlocks`); `BlockStates` is the bundled list of every block state (`java_blocks.json`); `BlockTints` gives the colour of a tinted face. |
 | `.font` | `FontConverter`: glyph sheets and `FontRemap`. |
+| `.lang` | `LangConverter`: `assets/<ns>/lang/*.json` to Geyser locale overrides (`locales/*.json`) and Bedrock `texts/*.lang`, with font remaps applied (`LangPack`). |
 | `.sound` | `SoundConverter`: `sounds.json` to Bedrock sound definitions and audio files (`SoundPack`); `SoundTable` is the bundled copy of Geyser's sound table (`geyser_sounds.json`). |
 | `.write` | `BedrockConverter` writes the pack and the item and block mappings; `McpackWriter` zips it. |
 
