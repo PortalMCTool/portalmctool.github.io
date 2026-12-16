@@ -1,1 +1,16 @@
+# Enforce LF line endings across platforms, except Windows batch scripts.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+gradlew text eol=lf
 *.sh text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.zip binary
+*.jar binary
+*.mcpack binary
