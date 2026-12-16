@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.portal:pack-converter-core:0.1.0-SNAPSHOT")
+    implementation("dev.portal:portal-core:0.1.0-SNAPSHOT")
 }
 ```
 
