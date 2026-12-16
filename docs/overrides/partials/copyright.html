@@ -1,0 +1,10 @@
+<a class="portal-brand" href="{{ config.extra.homepage }}">
+  {% include "partials/logo.html" %}
+  {{ config.site_name }}
+</a>
+<span>Made with <a href="https://zensical.org/">Zensical</a></span>
+<div class="portal-footer-links">
+  <a href="{{ 'limitations/' | url }}">Limitations</a>
+  <a href="{{ config.repo_url }}/issues">Report an issue</a>
+  <a href="{{ config.repo_url }}/blob/main/LICENSE" title="{{ config.copyright }}">GPL-3.0</a>
+</div>

@@ -1,0 +1,55 @@
+:root {
+  color-scheme: dark;
+  --bg: #141518;
+  --panel: #1b1c20;
+  --line: #303136;
+  --edge: #393b42;
+  --ink: #f1f2f5;
+  --sub: #b1b4bf;
+  --muted: #91949f;
+  --lime: #afe77b;
+  --accent: var(--lime);
+  --accent-hover: #c5fa98;
+  --tint: #2c3829;
+  --hover: #282a30;
+  --surface: #222328;
+  --inset: #101114;
+  --mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fff;
+  --panel: #f6f7f8;
+  --line: #e5e6ea;
+  --edge: #d4d6db;
+  --ink: #1b1c20;
+  --sub: #505461;
+  --muted: #626674;
+  --accent: #38671c;
+  --accent-hover: #254811;
+  --tint: #e5f4d8;
+  --hover: #e9ebef;
+  --surface: #fff;
+  --inset: #eff1f4;
+}
+
+portal-theme { display: flex; flex: none; }
+portal-theme button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+  border-radius: 8px;
+}
+portal-theme button:hover { background: var(--hover); }
+portal-theme svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

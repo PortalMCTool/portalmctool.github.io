@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {# Start in Portal dark mode, preserving saved choices including system mode. #}
+  {% for option in config.theme.palette %}
+    {% if option.media == "(prefers-color-scheme: dark)" %}
+      <script>
+        if (!__md_get("__palette")) __md_set("__palette", { index: {{ loop.index0 }} })
+      </script>
+    {% endif %}
+  {% endfor %}
+  <script>
+    // Keep an open docs tab in sync with the homepage and editor.
+    function syncPalette() {
+      const saved = __md_get("__palette")
+      const input = document.getElementById("__palette_" + saved?.index)
+      if (input?.nextElementSibling.hidden) input.click()
+    }
+    window.addEventListener("storage", event => {
+      if (event.key === __md_scope.pathname + ".__palette") syncPalette()
+    })
+    window.addEventListener("pageshow", event => { if (event.persisted) syncPalette() })
+  </script>
+{% endblock %}

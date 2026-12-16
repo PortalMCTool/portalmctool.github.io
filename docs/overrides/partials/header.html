@@ -1,0 +1,33 @@
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner" aria-label="{{ lang.t('header') }}">
+    <a class="portal-brand" href="{{ config.extra.homepage }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+      {{ config.site_name }}
+    </a>
+    <div class="portal-links">
+      {% include "partials/site-links.html" %}
+    </div>
+
+    {% include "partials/palette.html" %}
+    {% include "partials/javascripts/palette.html" %}
+    <label class="md-header__button md-icon" for="__search">
+      {% include ".icons/" ~ config.theme.icon.search ~ ".svg" %}
+      <span class="md-visually-hidden">{{ lang.t('search') }}</span>
+    </label>
+    {% include "partials/search.html" %}
+
+    <a class="portal-button portal-github" href="{{ config.repo_url }}" aria-label="GitHub">
+      {% include ".icons/" ~ config.theme.icon.repo ~ ".svg" %}
+      <span>GitHub</span>
+      {% include ".icons/lucide/arrow-up-right.svg" %}
+    </a>
+    <a class="portal-button portal-editor" href="/editor/">
+      Open editor
+      {% include ".icons/lucide/arrow-right.svg" %}
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      {% include ".icons/" ~ config.theme.icon.menu ~ ".svg" %}
+      <span class="md-visually-hidden">{{ lang.t('nav') }}</span>
+    </label>
+  </nav>
+</header>

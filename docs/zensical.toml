@@ -56,6 +56,8 @@ extra_css = ["assets/extra.css"]
 
 [project.theme]
 language = "en"
+custom_dir = "overrides"
+font = false
 logo = "https://portalmctool.github.io/assets/logo.png"
 favicon = "https://portalmctool.github.io/assets/logo.png"
 features = [
@@ -77,24 +79,30 @@ features = [
 [project.theme.icon]
 repo = "fontawesome/brands/github"
 
-[[project.extra.social]]
-icon = "fontawesome/brands/github"
-link = "https://github.com/PortalMCTool"
+[project.extra]
+homepage = "/"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Switch to light mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 

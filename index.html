@@ -3,39 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#141518">
   <title>Portal · Minecraft resource pack converter for Geyser</title>
   <meta name="description" content="Convert Minecraft Java resource packs into Bedrock packs and Geyser mappings. Use Portal on a Paper server, from the command line, or with GitHub Actions.">
   <link rel="canonical" href="https://portalmctool.github.io/">
   <link rel="icon" href="assets/logo.png">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/theme.css">
   <style>
     :root {
-      --bg: #141518;
-      --panel: #1b1c20;
-      --line: #303136;
-      --edge: #393b42;
-      --text: #f1f2f5;
-      --muted: #b1b4bf;
-      --lime: #afe77b;
-      --mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
       --header: 72px;
     }
     * { box-sizing: border-box }
     html { scroll-padding-top: var(--header); scroll-behavior: smooth }
     body {
-      margin: 0; background: var(--bg); color: var(--text);
+      margin: 0; background: var(--bg); color: var(--ink);
       font: 16px/1.55 Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none }
     button { border: 0; padding: 0; background: none; cursor: pointer; color: inherit; font: inherit }
-    :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
     h1, h2, h3, p, figure, pre { margin: 0 }
     h1, h2, h3, .brand { font-family: Inter, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif }
     h2 { font-size: clamp(25px, 2.25vw, 32px); line-height: 1.2; letter-spacing: -.04em; font-weight: 650 }
     h3 { font-size: 19px; line-height: 1.35; letter-spacing: -.025em; font-weight: 630 }
-    p { color: var(--muted) }
+    p { color: var(--sub) }
     code { font-family: var(--mono); font-size: .94em }
     .wrap { width: min(1160px, 86%); margin-inline: auto }
     .row, .btn, .brand, .link { display: flex; align-items: center }
@@ -43,30 +37,31 @@
     .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
     .btn {
       display: inline-flex; justify-content: center; gap: 10px; font-size: 15px; font-weight: 600;
-      background: #222328; border: 1px solid var(--edge); border-radius: 8px; min-height: 46px;
+      background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; min-height: 46px;
       padding: 0 20px; box-shadow: 0 2px 3px #0002; white-space: nowrap;
       transition: border-color .15s, background .15s;
     }
-    .btn:hover { background: #2b2d33; border-color: #52555f }
+    .btn:hover { background: var(--hover); border-color: var(--muted) }
     .primary { background: var(--lime); border-color: var(--lime); color: #15200d; font-weight: 650; gap: 14px }
     .primary:hover { background: #c2f694; border-color: #c2f694 }
-    .link { display: inline-flex; gap: 7px; color: var(--lime); font-size: 14px; font-weight: 550 }
+    .link { display: inline-flex; gap: 7px; color: var(--accent); font-size: 14px; font-weight: 550 }
     .link .icon { width: 16px; transition: transform .15s }
     .link:hover .icon { transform: translateX(3px) }
-    .link:hover { color: #c5fa98 }
+    .link:hover { color: var(--accent-hover) }
 
-    header { background: #1b1c20; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2 }
+    header { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2 }
     .bar { height: calc(var(--header) - 1px) }
     .brand { gap: 10px; font-weight: 700; font-size: 23px; letter-spacing: -.05em }
     .brand img { display: block; width: 39px; height: 39px }
     nav { display: flex; align-self: stretch; gap: clamp(22px, 2.7vw, 40px); margin-left: clamp(44px, 5vw, 80px) }
-    nav a { display: flex; align-items: center; color: var(--muted); position: relative; font-size: 14px; font-weight: 520 }
-    nav a:hover, footer a:hover { color: var(--text) }
-    nav a[aria-current] { color: var(--lime) }
-    nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--lime) }
+    nav a { display: flex; align-items: center; color: var(--sub); position: relative; font-size: 14px; font-weight: 520 }
+    nav a:hover, footer a:hover { color: var(--ink) }
+    nav a[aria-current] { color: var(--accent) }
+    nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent) }
     .bar .btn { min-height: 36px; padding: 0 13px; font-size: 14px; gap: 8px }
-    .repo { margin-left: auto; font-weight: 550 }
-    .repo .external { color: var(--muted); width: 14px }
+    portal-theme { margin-left: auto }
+    .repo { margin-left: 10px; font-weight: 550 }
+    .repo .external { color: var(--sub); width: 14px }
     .bar .primary { margin-left: 10px }
     .bar .primary .icon { width: 16px }
     .menu { display: none }
@@ -76,14 +71,14 @@
     .hero { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); overflow: hidden }
     .hero::before {
       content: ""; position: absolute; pointer-events: none; z-index: -1;
-      inset: 0; background: radial-gradient(circle, #393c42 1px, transparent 1.2px) center / 22px 22px;
+      inset: 0; background: radial-gradient(circle, light-dark(#b7bdc8, #393c42) 1px, transparent 1.2px) center / 22px 22px;
       mask-image: linear-gradient(90deg, #0001, #0002 33%, #000b 68%, #0008 92%, #0003);
     }
     .intro { display: grid; align-items: center; grid-template-columns: 53% 47%; padding-block: clamp(40px, 3.7vw, 64px) }
-    .eyebrow { gap: 10px; color: var(--lime); font: 600 12px/1.45 var(--mono); letter-spacing: .115em; text-transform: uppercase }
+    .eyebrow { gap: 10px; color: var(--accent); font: 600 12px/1.45 var(--mono); letter-spacing: .115em; text-transform: uppercase }
     .eyebrow .icon { width: 19px; height: 19px }
     h1 { margin: 18px 0 22px; font-weight: 700; font-size: clamp(44px, 5.14vw, 70px); line-height: 1.055; letter-spacing: -.055em }
-    h1 span { color: var(--lime) }
+    h1 span { color: var(--accent) }
     .lead { max-width: 492px; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.62; text-wrap: pretty }
     .actions { margin-top: 30px; flex-wrap: wrap; gap: 12px }
     .art { position: relative; width: min(100%, 536px); justify-self: center }
@@ -99,32 +94,32 @@
       position: relative; padding: clamp(19px, 1.75vw, 26px); background: var(--panel); border: 1px solid var(--line);
       border-radius: 12px; transition: background .18s, border-color .18s;
     }
-    .card .icon { position: absolute; top: 21px; right: 20px; color: #8e929e; transition: color .18s, transform .18s }
-    .card:hover, .card:focus-visible { background: #202227; border-color: #58684e }
-    .card:hover .icon { color: var(--lime); transform: translate(2px,-2px) }
+    .card .icon { position: absolute; top: 21px; right: 20px; color: var(--muted); transition: color .18s, transform .18s }
+    .card:hover, .card:focus-visible { background: light-dark(#f2f7ed, #202227); border-color: light-dark(#90ae79, #58684e) }
+    .card:hover .icon { color: var(--accent); transform: translate(2px,-2px) }
     .sprite { display: block; width: 48px; height: 48px; image-rendering: pixelated; filter: drop-shadow(0 4px 3px #0004) }
     .card h3 { margin: 18px 0 7px }
     .card p, .method p { font-size: 15px; line-height: 1.55 }
 
     .start { border-top: 1px solid var(--line); padding-block: clamp(44px, 5vw, 76px) }
-    .tabs { display: flex; padding: 4px; background: #101114; border: 1px solid var(--line); border-radius: 9px }
-    .tabs button { padding: 8px 15px; font-size: 14px; font-weight: 550; border-radius: 6px; color: var(--muted) }
-    .tabs button:hover { color: white }
-    .tabs [aria-selected="true"] { color: var(--text); background: #303138; box-shadow: 0 1px 3px #0004 }
+    .tabs { display: flex; padding: 4px; background: var(--inset); border: 1px solid var(--line); border-radius: 9px }
+    .tabs button { padding: 8px 15px; font-size: 14px; font-weight: 550; border-radius: 6px; color: var(--sub) }
+    .tabs button:hover { color: var(--ink) }
+    .tabs [aria-selected="true"] { color: var(--ink); background: light-dark(#fff, #303138); box-shadow: 0 1px 3px #0004 }
     .method { margin-top: 30px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 7%; align-items: center }
     .method p { margin: 9px 0 15px }
-    .method p code { color: #d7dae3 }
-    .snippet { overflow: hidden; border: 1px solid var(--edge); border-radius: 10px; background: #101114 }
-    .snippet .row { padding: 5px 12px 5px 18px; min-height: 46px; background: var(--panel); color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--line) }
-    .snippet pre { font: 15px/1.65 var(--mono); color: var(--lime); white-space: pre-wrap; overflow-wrap: anywhere; padding: 24px 19px }
+    .method p code { color: light-dark(#333742, #d7dae3) }
+    .snippet { overflow: hidden; border: 1px solid var(--edge); border-radius: 10px; background: var(--inset) }
+    .snippet .row { padding: 5px 12px 5px 18px; min-height: 46px; background: var(--panel); color: var(--sub); font-size: 13px; border-bottom: 1px solid var(--line) }
+    .snippet pre { font: 15px/1.65 var(--mono); color: var(--accent); white-space: pre-wrap; overflow-wrap: anywhere; padding: 24px 19px }
     .copy { display: inline-flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 5px }
-    .copy:hover { background: #303138; color: var(--text) }
+    .copy:hover { background: light-dark(#fff, #303138); color: var(--ink) }
     .copy .icon { width: 15px; height: 15px }
-    .config { margin-top: 36px; color: var(--muted); font-size: 14px }
-    .config a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px }
-    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px }
+    .config { margin-top: 36px; color: var(--sub); font-size: 14px }
+    .config a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--sub); font-size: 14px }
     .footer-links { gap: 24px; flex-wrap: wrap }
-    footer .brand { font-size: 18px; color: var(--text); gap: 7px }
+    footer .brand { font-size: 18px; color: var(--ink); gap: 7px }
     footer .brand img { width: 28px; height: 28px }
     [hidden] { display: none !important }
     @media (max-width: 1050px) {
@@ -149,7 +144,7 @@
       .actions .btn { font-size: 13px; padding-inline: 12px; min-height: 42px }
       .method { gap: 5% }
     }
-    @media (max-width: 740px) {
+    @media (max-width: 800px) {
       .menu { display: grid; place-items: center; width: 38px; height: 38px; margin: 0 -6px 0 10px }
       .menu .icon { width: 22px; height: 22px }
       nav { display: none; position: absolute; inset: 100% 0 auto; background: var(--panel); padding: 8px 5% 14px; margin: 0; border-block: 1px solid var(--line); box-shadow: 0 8px 16px #0003 }
@@ -157,6 +152,8 @@
       nav a { min-height: 44px; font-size: 15px }
       nav a[aria-current]::after { display: none }
       .bar .primary { font-size: 13px; padding-inline: 10px }
+    }
+    @media (max-width: 740px) {
       .intro { grid-template-columns: 1fr; text-align: center; padding-block: 48px 34px; gap: 32px }
       .eyebrow, .actions { justify-content: center }
       .eyebrow { font-size: 11px }
@@ -185,15 +182,21 @@
       .tabs button { padding: 9px 4px; flex: auto; font-size: 13px }
       .snippet pre { font-size: 14px }
     }
+    @media (max-width: 420px) {
+      .bar .repo { margin-left: 2px }
+      .bar .primary .icon { display: none }
+      .menu { margin-left: 4px }
+    }
     @media (max-width: 380px) {
       .bar .repo { width: 28px; background: none; border: 0; box-shadow: none }
       .bar .primary { margin-left: 6px }
-      .bar .primary .icon { display: none }
-      .menu { margin-left: 4px }
       .actions .btn { padding-inline: 10px; font-size: 13px; gap: 6px }
       .actions .icon { width: 15px }
       .tabs button { font-size: 12px }
       .eyebrow { font-size: 10px }
+    }
+    @media (max-width: 350px) {
+      .bar .repo { display: none }
     }
     @media screen and (prefers-reduced-motion: no-preference) {
       .pending:not(:focus-within) { opacity: 0; translate: 0 18px }
@@ -247,6 +250,7 @@
         <a href="#quick-start">Quick start</a>
         <a href="docs/">Documentation</a>
       </nav>
+      <portal-theme></portal-theme>
       <a class="btn repo" href="https://github.com/PortalMCTool/Portal" aria-label="GitHub">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.11.81-.26.81-.57v-2.27c-3.32.72-4.02-1.42-4.02-1.42-.54-1.38-1.33-1.75-1.33-1.75-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.64-.3-5.43-1.33-5.43-5.9 0-1.3.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.18 0 0 1-.32 3.28 1.23a11.4 11.4 0 0 1 5.97 0C17.35 4.78 18.35 5.1 18.35 5.1c.65 1.66.24 2.88.12 3.18a4.6 4.6 0 0 1 1.23 3.22c0 4.58-2.8 5.59-5.45 5.89.43.37.81 1.1.81 2.22v3.32c0 .31.22.68.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg>
         <span>GitHub</span> <svg class="icon external" aria-hidden="true"><use href="#out"/></svg>

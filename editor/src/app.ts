@@ -13,6 +13,7 @@ import { sections } from './elements/portal-gallery.ts'
 import './elements/portal-inspector.ts'
 import './elements/portal-start.ts'
 import './elements/portal-json.ts'
+import '../../assets/theme.js'
 import './style.css'
 import './workspace.css'
 import logo from '../../assets/logo.png'
@@ -185,12 +186,13 @@ export class PortalEditor extends EditorElement {
       ${g ? html`<span class="divider desktop"></span>
         <button class="pack row desktop" @click=${() => this.pick()} title="Open another pack">${icon('package')}<span>${this.filename}</span>${icon('down')}</button>
         <span class="spacer"></span>
+        <portal-theme></portal-theme>
         <button class="tool" title="Undo (Ctrl+Z)" ?disabled=${!this.session.canUndo} @click=${() => this.history(false)}>${icon('undo')}</button>
         <button class="tool" title="Redo (Ctrl+Y)" ?disabled=${!this.session.canRedo} @click=${() => this.history(true)}>${icon('redo')}</button>
         <span class="divider desktop"></span>
         <button class="btn" aria-label="View JSON" @click=${() => { this.draft = 'file' }}>${icon('code')}<span>View JSON</span></button>
         <button class="btn primary" aria-label="Export JSON" @click=${this.download}>${icon('download')}<span>Export JSON</span></button>
-      ` : html`<span class="spacer"></span>${docs}`}
+      ` : html`<span class="spacer"></span><portal-theme></portal-theme>${docs}`}
     </header>`
   }
 
