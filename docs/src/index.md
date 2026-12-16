@@ -36,6 +36,7 @@ require Portal-Geyser. GUI and armor trims have partial support. See [Content](c
 
 [:fontawesome-brands-github: Source code](https://github.com/PortalMCTool/Portal){ .md-button }
 [:lucide-download: Releases](https://github.com/PortalMCTool/Portal/releases){ .md-button }
+[:fontawesome-brands-discord: Discord](https://discord.gg/jMHvPAZstD){ .md-button }
 
 ## Choose your way
 

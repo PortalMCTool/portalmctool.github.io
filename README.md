@@ -12,6 +12,7 @@
 
 [![Docs](https://github.com/PortalMCTool/portalmctool.github.io/actions/workflows/docs.yml/badge.svg)](https://github.com/PortalMCTool/portalmctool.github.io/actions/workflows/docs.yml)
 [![Website](https://img.shields.io/badge/website-online-brightgreen)](https://portalmctool.github.io/)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/jMHvPAZstD)
 [![Built with Zensical](https://img.shields.io/badge/built_with-Zensical-7C3AED)](https://zensical.org)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 

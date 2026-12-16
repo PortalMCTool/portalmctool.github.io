@@ -82,6 +82,7 @@ repo = "fontawesome/brands/github"
 
 [project.extra]
 homepage = "/"
+discord = "https://discord.gg/jMHvPAZstD"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
