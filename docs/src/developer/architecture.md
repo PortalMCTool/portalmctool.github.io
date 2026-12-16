@@ -66,7 +66,7 @@ dev.portal.plugin            PortalPlugin, PortalConfig (checked config.yml)
 dev.portal.plugin.convert    ConvertRequest, ConvertService, ConvertReport, GeyserInstaller, Providers
 dev.portal.plugin.provider   ProviderContent (armor of ItemsAdder and Nexo)
 dev.portal.plugin.font       FontRemapTable, ComponentRewriter
-dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, BedrockDetector
+dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, SignTextRewriter, BedrockDetector
 dev.portal.plugin.command    PortalCommand, ConvertArguments
 ```
 

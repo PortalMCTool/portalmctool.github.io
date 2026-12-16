@@ -175,8 +175,9 @@ to another location, that config still comes from the installed plugin.
 
 `rewrite`
 :   Rewrite the text sent to Bedrock players with the font remap (chat, titles, boss bars, scoreboards,
-    tab list, containers, item names and lore, entity names). Players are recognised through Floodgate or
-    Geyser; Java players are never touched. See [Fonts & Emoji](../content/fonts.md#what-the-server-rewrites).
+    tab list, containers, item names, lore, books and nested shulker/bundle items, entity names, and signs).
+    Players are recognised through Floodgate or Geyser; Java players are never touched. See
+    [Fonts & Emoji](../content/fonts.md#what-the-server-rewrites).
 
 ## `download`
 

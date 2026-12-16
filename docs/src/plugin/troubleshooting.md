@@ -98,8 +98,8 @@ The wrong Minecraft version or overlays are used
 - Floodgate or Geyser-Spigot must be on the same server, or no player counts as Bedrock. The console warns
   "Neither Floodgate nor Geyser is loaded" in that case.
 - The Bedrock player must have accepted the resource pack.
-- Some places are not rewritten (signs, sidebar lines made of player names, items inside shulker boxes and
-  bundles, text sent by plugins as plain strings). See [Limitations](../limitations.md).
+- Some places are not rewritten (text sent by plugins as plain strings outside supported packets, or
+  containers nested deeper than 4 levels). See [Limitations](../limitations.md).
 
 ## Sounds do not play on Bedrock
 

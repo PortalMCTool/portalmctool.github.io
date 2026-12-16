@@ -15,8 +15,8 @@ Portal is early software. This page lists what is not done, and what is done but
       controller and icon a file refers to exists, mapping ids are unique), but **not loaded in a real
       Bedrock client**. In-game details such as the size of sprites larger than 16 × 16, hand positions and
       icons are unconfirmed.
-    - The plugin has been loaded and has converted a pack on Paper 1.21.11, but the **text rewriting has not
-      met a real Bedrock player**.
+    - The plugin has been loaded and has converted a pack on Paper 1.21.11, but **text rewriting has not
+      met a real Bedrock player** and **Folia support has not been tested on a live Folia server yet**.
     - A pack with moved glyphs has not been tried in a client yet. Glyph size and position were measured on
       Bedrock with test sheets, not with a converted pack.
     - The rotation of elements turned around the Y axis follows Blockbench's Bedrock export; if such parts
@@ -41,8 +41,8 @@ no provider hooks at all.
   file. Also armor for baby mobs. Only items,
   custom blocks, fonts, languages, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
 - Of custom blocks: multipart states whose parts turn by different angles, random model choices (the first
-  model is used), the light a block gives off, and models larger than Bedrock allows. See
-  [Blocks](content/blocks.md#limitations).
+  model is used), light not declared by the vanilla state, a provider or the content config, and models
+  larger than Bedrock allows. See [Blocks](content/blocks.md#limitations).
 - The vanilla sounds the Bedrock client plays by itself (a pack cannot replace them), vanilla audio files
   and sound subtitles. See [Sounds](content/sounds.md#limitations).
 - Live bundle selections, dynamic special-renderer data and conditions Geyser cannot test.
@@ -83,11 +83,12 @@ The item itself still converts (model, icon, mapping) when the armor cannot be d
 
 ## Server side
 
-- Not rewritten: signs, sidebar lines made of entity names, items nested in containers or bundles, text
-  sent as plain strings.
+- Not rewritten: text sent as plain strings outside supported packets, and nested containers deeper than
+  4 levels.
 - Text typed by Bedrock players is not mapped back.
-- Folia is not supported. Proxies (Velocity, BungeeCord) are not supported: the plugin runs on the Paper
-  server that has Geyser-Spigot or Floodgate.
+- Folia is supported (`folia-supported: true` using Paper's region schedulers), though not yet verified on
+  a live Folia server. Proxies (Velocity, BungeeCord) are not supported: the plugin runs on the Paper or
+  Folia server that has Geyser-Spigot or Floodgate.
 - Geyser is not reloaded automatically after a conversion, and nothing converts on its own: run
   `/portal convert` when the pack changes.
 - The Minecraft version comes from the pack's `pack_format`. A pack that declares the wrong format is

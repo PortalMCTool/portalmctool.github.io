@@ -39,9 +39,13 @@ Moving a glyph is only half the job: a message still contains the old character.
 text it sends **to Bedrock players only**, using `font_remap.json`:
 
 - system, player and disguised chat; titles, subtitles and the action bar;
-- boss bars; scoreboard objectives, team prefixes and suffixes, score display names;
+- boss bars; scoreboard objectives, team prefixes and suffixes, score display names, fixed score formats,
+  and legacy 1.20.3+ sidebar entries (promoted to display names without changing score identifiers);
 - tab list header, footer and player names;
-- container titles; item names, lore and written book pages;
+- container titles; item names, lore, written book pages, and items nested inside shulker boxes and bundles
+  (up to 4 levels deep);
+- signs and hanging signs (in both block entity updates and chunk data, for pre-1.21.5 JSON and 1.21.5+
+  NBT text components);
 - entity names and text displays; the disconnect message.
 
 It keeps track of the font of each part of a message, like the game does, so the same character can be a
@@ -54,9 +58,8 @@ what you carry to another server.
 A Java player's packets are not decoded at all. For Bedrock players, a message without any listed character
 is passed on untouched.
 
-**Not rewritten:** signs, sidebar lines made of entity or player names, items inside containers and bundles,
-and text that other plugins send as plain strings. Those show the original character, which on Bedrock is
-usually a wrong symbol.
+**Not rewritten:** text that plugins send as plain strings outside supported packets, and containers nested
+deeper than 4 levels. Those show the original character, which on Bedrock is usually a wrong symbol.
 
 Text typed by a Bedrock player is not mapped back. Chat plugins that turn `:smile:` into an emoji on the
 server still work, because the rewrite happens on the way out.

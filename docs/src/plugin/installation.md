@@ -9,7 +9,7 @@ icon: lucide/download
 
 | What | Version | Notes |
 |---|---|---|
-| Server | Paper 1.21.x | Built against Paper 1.21.11 and tried there. Folia is not supported. |
+| Server | Paper / Folia 1.21.x | Built against Paper 1.21.11 and tried there. Folia is supported via Paper's region schedulers (not yet tested on a live Folia server). |
 | Java | 21 or newer | The jar is compiled for Java 21. |
 | [PacketEvents](https://github.com/retrooper/packetevents/releases) | 2.14.0 | **Required.** Install the plugin jar for Spigot/Paper from its GitHub releases. |
 | Geyser-Spigot and/or Floodgate | any recent | Optional, but without one of them nobody counts as a Bedrock player and no text is rewritten. |
@@ -19,7 +19,7 @@ icon: lucide/download
     Use the plugin jar from the PacketEvents GitHub releases. The `packetevents-spigot` artifact on the
     CodeMC Maven repository is a thin library jar without the API and does not load as a plugin.
 
-Portal must run on the server where Geyser-Spigot or Floodgate knows the players (a Paper backend). It does
+Portal must run on the server where Geyser-Spigot or Floodgate knows the players (a Paper or Folia backend). It does
 not run on a proxy such as Velocity or BungeeCord.
 
 The first conversion downloads the vanilla Minecraft client jar from Mojang to read vanilla models and
