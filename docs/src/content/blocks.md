@@ -57,8 +57,11 @@ release, the release Geyser follows. A weekly job proposes an update when a rele
   block covers that side, as on Java. Leaves cull only against other leaves, and glass/panes cull only against
   glass of the same kind. A state that replaces a solid vanilla block also culls faces between the custom
   blocks that replace that block.
-- **Rotation** follows the block state's `x` and `y` angles (90, 180, 270). With `uvlock: true`, Portal
-  adjusts each face's texture coordinates to keep the texture aligned with the world as the block turns.
+- **Rotation** follows the block state's `x` and `y` angles in multiples of 90 degrees. With `uvlock: true`,
+  Portal keeps the texture aligned with the world as the block turns.
+- **Multipart blocks** can combine parts that face different directions. For example, a fence can use
+  one upright post and the same rail model rotated to connect north and east. Portal rotates each part
+  and its culling directions, applies its own `uvlock` setting, then combines the parts into one model.
 - **Transparency**: a texture with fully transparent pixels is drawn cut out, one with partly transparent
   pixels is blended, any other is opaque. A block that is not a solid opaque cube lets light through.
 - **Animated textures** are animated on Bedrock too, with Java's frame order and timing.
@@ -90,8 +93,8 @@ biome, water, redstone dust. A tinted face of a note block's model stays white. 
 
 - **Random models.** A state that lists several models picks one at random on Java. Bedrock cannot, so it
   always shows the first one (an info in `diagnostics.txt` counts them).
-- **Multipart with different rotations.** A `multipart` state whose models turn by different angles cannot be
-  one Bedrock geometry; it is skipped with a warning (vanilla fences, walls and fire are built like that).
+- **Rotation angles.** Portal skips a state if any part's blockstate `x` or `y` angle is not a multiple
+  of 90 degrees. This restriction does not apply to element rotations inside the model.
 - **Size.** Bedrock refuses a block model longer than 30 pixels on any side, or that reaches further than 30
   pixels from the block; such a model is skipped with a warning.
 - **Light.** A block that gives off light in a way Portal cannot see (not the vanilla state it replaces and not

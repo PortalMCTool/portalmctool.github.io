@@ -131,7 +131,8 @@ plugin.
    refused ("Error in registering blocks for custom mapping file").
 4. Search `diagnostics.txt` for `blockstates/<block>.json`. Common reasons:
     - "not a block of Minecraft ...": the pack's file names a block of another release.
-    - "rotated differently": a multipart state whose models turn by different angles.
+    - "x and y must be multiples of 90" means at least one model has an unsupported blockstate angle.
+      Check the `x` and `y` values of each part. Different parts can use different angles.
     - "Bedrock cannot show this block model": the model is larger than Bedrock allows.
 5. A state the pack shows like vanilla stays vanilla. See [Blocks](../content/blocks.md#which-states-are-converted).
 

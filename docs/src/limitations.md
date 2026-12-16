@@ -40,9 +40,9 @@ no provider hooks at all.
 - Entities, shaders and GUI textures, and vanilla blocks retextured without a new block state
   file. Also armor for baby mobs. Only items,
   custom blocks, fonts, languages, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
-- Of custom blocks: multipart states whose parts turn by different angles, random model choices (the first
-  model is used), light not declared by the vanilla state, a provider or the content config, and models
-  larger than Bedrock allows. See [Blocks](content/blocks.md#limitations).
+- For custom blocks, Portal uses the first model in a random selection and skips blockstate rotations
+  outside multiples of 90 degrees or models larger than Bedrock allows. Light emission must come from
+  the vanilla state, a provider or the content config. See [Blocks](content/blocks.md#limitations).
 - The vanilla sounds the Bedrock client plays by itself (a pack cannot replace them), vanilla audio files
   and sound subtitles. See [Sounds](content/sounds.md#limitations).
 - Live bundle selections, dynamic special-renderer data and conditions Geyser cannot test.
