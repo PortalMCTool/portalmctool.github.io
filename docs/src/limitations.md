@@ -31,8 +31,10 @@ Portal is early software. This page lists what is not done, and what is done but
 
 Portal converts one pack per run. It can read [ItemsAdder, Nexo and datapack metadata](plugin/usage.md#providers)
 for that pack. Only an ItemsAdder source also reads `contents/*/resourcepack` folders.
-The [datapack provider](plugin/configuration.md#datapacks) reads static item metadata from recipes and
-loot tables. It skips commands, external modifier references and conditional component changes.
+The [datapack provider](plugin/configuration.md#datapacks) reads static item metadata from recipes,
+loot tables and [literal items in functions](content/config.md#provider-configs). It skips command macros,
+runtime lookups, external modifier references and conditional loot component changes.
+Portal never executes commands or evaluates whether an `execute` condition is true.
 Recipes, world generation and other gameplay mechanics stay on the Java server.
 Other item plugins (Oraxen...) are not read: convert their pack as a
 plain resource pack with a [content config](content/config.md). A [manual conversion](manual/index.md) has

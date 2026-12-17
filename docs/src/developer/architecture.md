@@ -74,9 +74,10 @@ dev.portal.plugin.command    PortalCommand, ConvertArguments
 provider order, config name and version. `PortalPlugin` captures plugin data folders on the server thread.
 On the `ConvertService` worker, `Providers` resolves the source and its fallback folders. Once the source
 and vanilla assets are open, `ProviderInput` chains the selected metadata using `ContentConfig.withFallback`.
-`DatapackProvider` resolves folders and exclusions, then `DatapackScanner` reads recipe and loot table
-JSON using the target Minecraft data format for overlays. Both commands use the same resolution
-rules. `convert` and `ConvertArguments` have no Bukkit types, so they are tested
+`DatapackProvider` resolves folders and exclusions. `DatapackScanner` uses the target Minecraft data
+format for overlays and combines recipes, loot tables and literal stacks from `DatapackFunction`.
+Both commands use the same resolution rules.
+`convert` and `ConvertArguments` have no Bukkit types, so they are tested
 without a server. The packet listener checks the packet
 type and whether the player is on Bedrock (Floodgate, then Geyser, through reflection) before decoding
 anything, so Java players cost one lookup per handled packet. The font table is a 65,536-bit set per font;

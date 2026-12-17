@@ -180,7 +180,7 @@ matching **resource pack**, or use `ia` or `nexo` if that plugin already include
   or a ZIP such as `world/datapacks/gems.zip`. A path like `world/datapacks/gems` selects just that folder.
 - Use `world/datapacks/*` to select direct children, or `world/datapacks/*.zip` to select only ZIPs.
   Portal processes the list in order and sorts each pattern's matches by filename. Earlier packs win
-  when they contain the same recipe or loot table path.
+  when they contain the same recipe, loot table or `.mcfunction` path.
 - `excludes` uses the same server-relative paths and patterns. Include the extension to skip a ZIP.
   Exclusions apply to the whole list. Portal reads each selected path once.
 - A plain `- datapack` uses `world/datapacks/*` and no exclusions. Set `folders: []` to read nothing.
