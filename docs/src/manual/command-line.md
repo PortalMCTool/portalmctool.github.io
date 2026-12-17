@@ -62,7 +62,7 @@ without starting a server.
 The input can be a ZIP file, a directory or an HTTPS link. The task accepts `--config`,
 `--overlay`, `--version`, `--format`, `--out`, `--cache`, `--name` and `--size` from the
 [options below](#options). Only the [plugin command](../plugin/usage.md#portal-export)
-can resolve ItemsAdder and Nexo providers. An explicit config replaces the embedded one.
+can resolve ItemsAdder, Nexo and datapack providers. An explicit config replaces the embedded one.
 If neither exists, the project starts with an empty version 1 config.
 
 `pack.portal` is a ZIP archive. Its catalog includes excluded entries so you can enable them again.

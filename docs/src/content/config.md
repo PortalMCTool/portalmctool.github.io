@@ -53,7 +53,7 @@ Portal uses **one** user config, never a mix of two:
    there is one.
 3. **Otherwise, nothing**: no item is left out and no item option is set.
 
-The plugin can also read ItemsAdder and Nexo metadata for any source. It checks those entries
+The plugin can also read ItemsAdder, Nexo and datapack metadata for any source. It checks those entries
 **below** yours (see [Provider configs](#provider-configs)).
 The report of each conversion says which config was used.
 
@@ -160,6 +160,13 @@ For Nexo, `material` in the item's YAML, including values inherited from item te
 item ID derived from `Pack.model`. Several materials can share the same item definition.
 For armor that uses Custom Model Data, Portal matches the declared `Pack.custom_model_data` or model
 path within the armor's base material.
+
+For [datapacks](../plugin/configuration.md#datapacks), Portal reads static recipe results and loot table
+item entries with inline `set_components`. For example, a result with `id: "minecraft:diamond"` and
+`minecraft:item_model: "gems:ruby"` sets the base of `assets/gems/items/ruby.json` to `minecraft:diamond`.
+Portal also reads `equippable` slots and equipment assets. For a vanilla item definition, an integer
+`custom_model_data` or the first value of `floats` can select an exact threshold for equipment.
+Using another vanilla item's model leaves that definition's original base item in place.
 
 Providers can also match a model across item IDs. In `portal.json`, use
 [`items.variants`](#itemsvariants) to target the model under a specific item ID.

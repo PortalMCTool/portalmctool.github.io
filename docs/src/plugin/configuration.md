@@ -147,7 +147,7 @@ A named `--config` replaces the embedded `portal.json` and inherits directly fro
 ## `providers`
 
 This optional top-level list selects metadata for both `convert` and `export`. For example, to read
-ItemsAdder and Nexo settings for one pre-merged pack, add the list alongside `convert`.
+ItemsAdder, Nexo and datapack settings for one pre-merged pack, add the list alongside `convert`.
 
 ```yaml
 convert:
@@ -156,15 +156,35 @@ convert:
 providers:
   - itemsadder
   - nexo
+  - datapack:
+      folders: ["world/datapacks/*"]
+      excludes: ["world/datapacks/skipdp"]
 ```
 
 The first matching provider wins below your content config. `ia` and `itemsadder` mean the same plugin.
-Providers read their installed plugin's files. Adding one to this list does not add any resource packs.
+ItemsAdder and Nexo read their installed plugin's files. The source pack needs to contain the assets
+for all selected providers.
 
 - Omit `providers` to follow the source plugin, or use no metadata for a file or link.
 - Set `providers: []` to disable metadata even for plugin sources.
-- Use [`--providers ia,nexo` or `--providers none`](usage.md#providers) to override the list for one run.
+- Use [`--providers ia,datapack` or `--providers none`](usage.md#providers) to change the order or selection
+  for one run. The command keeps the datapack paths configured here.
 - A malformed list or unknown name triggers a warning and restores automatic selection for the whole list.
+
+### Datapacks
+
+Use `datapack` for [item metadata](../content/config.md#provider-configs). Set `convert.source` to the
+matching **resource pack**, or use `ia` or `nexo` if that plugin already includes the assets.
+
+- Each `folders` entry selects **one datapack**, either a folder containing `pack.mcmeta` and `data/`
+  or a ZIP such as `world/datapacks/gems.zip`. A path like `world/datapacks/gems` selects just that folder.
+- Use `world/datapacks/*` to select direct children, or `world/datapacks/*.zip` to select only ZIPs.
+  Portal processes the list in order and sorts each pattern's matches by filename. Earlier packs win
+  when they contain the same recipe or loot table path.
+- `excludes` uses the same server-relative paths and patterns. Include the extension to skip a ZIP.
+  Exclusions apply to the whole list. Portal reads each selected path once.
+- A plain `- datapack` uses `world/datapacks/*` and no exclusions. Set `folders: []` to read nothing.
+  Portal scans the selected files even if the server has disabled a datapack. Exclude those packs explicitly.
 
 ### Updating an existing config
 

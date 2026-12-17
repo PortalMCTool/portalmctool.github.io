@@ -36,7 +36,7 @@ Choose one resource pack. You can read item and block settings from several plug
 `--providers <list|none>`
 :   Give the plugins in priority order, separated by commas without spaces. For example,
     `--providers ia,nexo` reads ItemsAdder first and Nexo second. This replaces the top-level `providers` list
-    for one run. Use `--providers none` to ignore plugin metadata. See [Providers](#providers).
+    for one run. Use `--providers none` to ignore all provider metadata. See [Providers](#providers).
 
 `--config <name>`
 :   Use `plugins/Portal/content_configs/<name>.json` as the [content config](../content/config.md) instead of
@@ -59,6 +59,7 @@ given once. Tab completion offers options, provider names, files in `content_con
 /portal convert packs/server --version 1.21.4
 /portal convert ia --config server
 /portal convert ia --providers ia,nexo
+/portal convert ia --providers ia,datapack
 /portal convert plugins/ItemsAdder/output/generated.zip --providers ia
 /portal convert packs/merged.zip --providers nexo,ia
 /portal convert nexo --providers none
@@ -77,10 +78,12 @@ already contains those assets. Portal reads one pack per run.
 | `/portal convert pack.zip` | `pack.zip` | None |
 | `/portal convert ia --providers nexo` | ItemsAdder | Nexo |
 | `/portal convert pack.zip --providers ia,nexo` | `pack.zip` | ItemsAdder, then Nexo |
+| `/portal convert pack.zip --providers datapack` | `pack.zip` | Datapack item metadata |
 
-Use `ia` or `itemsadder` for ItemsAdder and `nexo` for Nexo. The first occurrence of each plugin
+Use `ia` or `itemsadder` for ItemsAdder, `nexo` for Nexo and `datapack` for
+[datapack folders and ZIPs](configuration.md#datapacks). The first occurrence of each provider
 sets its priority. A matching [content config](../content/config.md#provider-configs) entry takes
-priority over both. When providers give different settings for the same key, Portal reports the
+priority over all providers. When providers give different settings for the same key, Portal reports the
 conflict in `diagnostics.txt` or `export-diagnostics.txt`.
 
 With `ia` or `nexo` as the source, Portal [finds the generated pack](configuration.md#convert)
@@ -88,8 +91,9 @@ in that plugin's data folder. Only an ItemsAdder **source** adds fallback assets
 `contents/*/resourcepack`. Those folders remain available with `--providers none`.
 Passing the ZIP path directly with `--providers ia` reads ItemsAdder metadata and uses only the ZIP's assets.
 
-A metadata provider only needs its installed plugin's configuration files. If a provider you listed
-is missing, Portal warns and continues with the others. The source pack itself must be available.
+`datapack` can only appear in the provider list or `--providers`. It keeps the configured `folders`
+and `excludes` when you change provider order. If a selected plugin or datapack path is missing,
+Portal warns and continues with the others. The source pack itself must be available.
 
 ### What happens
 
@@ -156,6 +160,7 @@ Relative paths start at the server root, just as they do for `/portal convert`.
 /portal export ia --config portal
 /portal export nexo --version 1.21.4
 /portal export packs/merged.zip --providers ia,nexo
+/portal export packs/merged.zip --providers ia,datapack
 ```
 
 `--config portal` selects `plugins/Portal/content_configs/portal.json` and replaces the pack's own

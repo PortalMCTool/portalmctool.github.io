@@ -64,7 +64,7 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 ```text
 dev.portal.plugin            PortalPlugin, PortalConfig (checked config.yml)
 dev.portal.plugin.convert    ConvertRequest, ConvertService, ConvertReport, GeyserInstaller
-dev.portal.plugin.provider   Providers, PackSourceProvider, ContentProvider, ItemsAdderProvider, NexoProvider
+dev.portal.plugin.provider   Providers, PackSourceProvider, ContentProvider, ItemsAdderProvider, NexoProvider, DatapackProvider
 dev.portal.plugin.font       FontRemapTable, ComponentRewriter
 dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, SignTextRewriter, BedrockDetector
 dev.portal.plugin.command    PortalCommand, ConvertArguments
@@ -72,8 +72,10 @@ dev.portal.plugin.command    PortalCommand, ConvertArguments
 
 `ConvertArguments` parses `convert` and `export` into a `ConvertRequest` with a single source, optional
 provider order, config name and version. `PortalPlugin` captures plugin data folders on the server thread.
-On the `ConvertService` worker, `Providers` resolves the source and its fallback folders, then chains the
-selected providers' metadata using `ContentConfig.withFallback`. Both commands use the same resolution
+On the `ConvertService` worker, `Providers` resolves the source and its fallback folders. Once the source
+and vanilla assets are open, `ProviderInput` chains the selected metadata using `ContentConfig.withFallback`.
+`DatapackProvider` resolves folders and exclusions, then `DatapackScanner` reads recipe and loot table
+JSON using the target Minecraft data format for overlays. Both commands use the same resolution
 rules. `convert` and `ConvertArguments` have no Bukkit types, so they are tested
 without a server. The packet listener checks the packet
 type and whether the player is on Bedrock (Floodgate, then Geyser, through reflection) before decoding
