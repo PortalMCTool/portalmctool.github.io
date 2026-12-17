@@ -63,16 +63,18 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 
 ```text
 dev.portal.plugin            PortalPlugin, PortalConfig (checked config.yml)
-dev.portal.plugin.convert    ConvertRequest, ConvertService, ConvertReport, GeyserInstaller, Providers
-dev.portal.plugin.provider   ProviderContent (armor of ItemsAdder and Nexo)
+dev.portal.plugin.convert    ConvertRequest, ConvertService, ConvertReport, GeyserInstaller
+dev.portal.plugin.provider   Providers, PackSourceProvider, ContentProvider, ItemsAdderProvider, NexoProvider
 dev.portal.plugin.font       FontRemapTable, ComponentRewriter
 dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, SignTextRewriter, BedrockDetector
 dev.portal.plugin.command    PortalCommand, ConvertArguments
 ```
 
-`/portal convert` is read by `ConvertArguments` into a `ConvertRequest` (source, config name, version,
-provider content, overlay folders). `PortalPlugin` resolves a provider name, then `ConvertService` runs the
-conversion on its own thread. `convert` and `ConvertArguments` have no Bukkit types, so they are tested
+`ConvertArguments` parses `convert` and `export` into a `ConvertRequest` with a single source, optional
+provider order, config name and version. `PortalPlugin` captures plugin data folders on the server thread.
+On the `ConvertService` worker, `Providers` resolves the source and its fallback folders, then chains the
+selected providers' metadata using `ContentConfig.withFallback`. Both commands use the same resolution
+rules. `convert` and `ConvertArguments` have no Bukkit types, so they are tested
 without a server. The packet listener checks the packet
 type and whether the player is on Bedrock (Floodgate, then Geyser, through reflection) before decoding
 anything, so Java players cost one lookup per handled packet. The font table is a 65,536-bit set per font;

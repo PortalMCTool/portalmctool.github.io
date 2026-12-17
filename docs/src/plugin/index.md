@@ -47,8 +47,8 @@ Follow the pages in order the first time:
     ```
 
 4. Run `/portal convert pack.zip --config server` (or just `/portal convert pack.zip`) and wait for the report
-   in chat. With ItemsAdder or Nexo, `/portal convert ia` or `/portal convert nexo` converts their pack and
-   reads their armor config too.
+   in chat. By default, `/portal convert ia` or `/portal convert nexo` uses that plugin's pack and metadata.
+   For a merged pack, use `/portal convert pack.zip --providers ia,nexo` to read [both plugins](usage.md#providers).
 5. Run `/geyser reload` (or restart) so Geyser loads the new pack and mapping.
 
 Can't install a plugin? See [Manual convert](../manual/index.md) for what you lose.

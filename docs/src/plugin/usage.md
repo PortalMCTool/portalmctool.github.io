@@ -18,10 +18,10 @@ as `/portal status`.
 ## `/portal convert`
 
 ```text
-/portal convert [pack link, path or provider] [--config <name>] [--version <minecraft version>]
+/portal convert [pack link, path or provider] [--providers <list|none>] [--config <name>] [--version <minecraft version>]
 ```
 
-Everything that can change from one conversion to the next is given here, not kept in `config.yml`.
+Choose one resource pack. You can read item and block settings from several plugins during the same run.
 
 `<pack>` (optional)
 :   One of:
@@ -32,6 +32,11 @@ Everything that can change from one conversion to the next is given here, not ke
     - a provider: `ia` or `itemsadder` for ItemsAdder, `nexo` for Nexo. See [Providers](#providers).
 
     Left out, `convert.source` in `config.yml` decides. A path cannot contain spaces.
+
+`--providers <list|none>`
+:   Give the plugins in priority order, separated by commas without spaces. For example,
+    `--providers ia,nexo` reads ItemsAdder first and Nexo second. This replaces `convert.providers`
+    for one run. Use `--providers none` to ignore plugin metadata. See [Providers](#providers).
 
 `--config <name>`
 :   Use `plugins/Portal/content_configs/<name>.json` as the [content config](../content/config.md) instead of
@@ -44,8 +49,7 @@ Everything that can change from one conversion to the next is given here, not ke
     `pack.mcmeta`. The server's own version is not used, so a server with ViaVersion converts for the pack.
 
 Options can come in any order, before or after the pack, as `--option value` or `--option=value`. Each may be
-given once. Tab completion offers the options, the files in `content_configs/` and the known Minecraft
-versions.
+given once. Tab completion offers options, provider names, files in `content_configs/` and Minecraft versions.
 
 ### Examples
 
@@ -54,26 +58,36 @@ versions.
 /portal convert https://www.dropbox.com/s/abc123/pack.zip?dl=0 --config server
 /portal convert packs/server --version 1.21.4
 /portal convert ia --config server
+/portal convert ia --providers ia,nexo
+/portal convert packs/merged.zip --providers nexo,ia
+/portal convert nexo --providers none
 /portal convert --config server
 ```
 
 ### Providers
 
-`ia` (or `itemsadder`) and `nexo` convert the pack of that plugin:
+The **source** supplies the assets. **Providers** supply settings such as base items, equipment,
+projectile displays and block light. If your server uses assets from both plugins, choose a pack that
+already contains those assets. Portal reads one pack per run.
 
-- The pack is `providers.<provider>.pack` from `config.yml` when set; otherwise the plugin finds the
-  generated pack in the provider's data folder. For ItemsAdder it checks `data/resource_pack` and
-  then the newest ZIP in `output/`. For Nexo it checks `pack/pack.zip`, `pack.zip` and `pack/`
-  in that order. A pack directory must contain `assets/` and `pack.mcmeta`.
-- The armor config of the provider is read from its YAML and used **below** your `portal.json`: an entry
-  of your file always wins. Provider entries can also match the model of a variant, since ItemsAdder
-  generates every variant of an item under one vanilla item.
-- `/portal convert nexo` also reads the `material` of each Nexo item from `items/`. It uses that material
-  as the vanilla base for its generated item definition, including custom `Components.item_model` IDs.
-- For ItemsAdder, the folders `contents/*/resourcepack` are read below the generated pack, so a texture
-  the generated pack did not copy (armor layers, for one) is still found.
-- When the plugin is not installed and no pack is configured, the command says to set
-  `providers.<provider>.pack` or convert a pack directly.
+| Command with default settings | Pack | Metadata in priority order |
+|---|---|---|
+| `/portal convert ia` | ItemsAdder | ItemsAdder |
+| `/portal convert pack.zip` | `pack.zip` | None |
+| `/portal convert ia --providers nexo` | ItemsAdder | Nexo |
+| `/portal convert pack.zip --providers ia,nexo` | `pack.zip` | ItemsAdder, then Nexo |
+
+Use `ia` or `itemsadder` for ItemsAdder and `nexo` for Nexo. The first occurrence of each plugin
+sets its priority. A matching [content config](../content/config.md#provider-configs) entry takes
+priority over both. When providers give different settings for the same key, Portal reports the
+conflict in `diagnostics.txt` or `export-diagnostics.txt`.
+
+When a plugin supplies the pack, Portal checks [its configured pack location](configuration.md#providers)
+before searching its data folder. Only an ItemsAdder **source** also supplies fallback assets from
+`contents/*/resourcepack`. Those folders remain available with `--providers none`.
+
+A metadata provider only needs its installed plugin's configuration files. If a provider you listed
+is missing, Portal warns and continues with the others. The source pack itself must be available.
 
 ### What happens
 
@@ -85,8 +99,8 @@ The conversion runs on its own thread; the server keeps running. Only one runs a
 2. The Minecraft version is chosen: `--version`, else the pack's `pack_format`, else the latest release (with
    a warning).
 3. The vanilla assets of that version are read from `cache/`, or downloaded once from Mojang.
-4. The content config is read: `--config`, else the pack's `portal.json`, else none. The config of the
-   provider, if any, is added below it.
+4. Portal reads the selected `--config` file or the pack's `portal.json`, then uses the selected providers
+   as fallbacks in order.
 5. Items, blocks, fonts and sounds are converted into `plugins/Portal/output/`, replacing the previous result.
 6. Portal writes the `.mcpack` and any mappings. With `geyser.install` enabled and a known Geyser folder,
    Portal also installs these files. See [Geyser file locations](geyser.md#what-portal-copies).
@@ -125,11 +139,10 @@ warnings and errors. See [Reading diagnostics](../manual/diagnostics.md).
 |---|---|
 | `No pack to convert: name one in the command or set convert.source in config.yml` | No pack was given and `convert.source` is blank. |
 | `More than one pack was given` | Two arguments without `--`, often a path with a space. |
-| `Unknown option '--x'` | Only `--config` and `--version` exist. |
+| `Unknown option '--x'` | Use `--providers`, `--config` or `--version`. |
+| `Unknown content provider` | Check for an unknown name or an empty entry. Use `none` on its own. |
 | `--config was given twice` / `--config needs a value` | Each option takes exactly one value. |
 | `The ItemsAdder plugin is not installed: ...` / `No pack of ItemsAdder was found in ...` | A provider was named but its pack could not be found; set `providers.<provider>.pack`. |
-
-Each of these is followed by the usage line.
 
 ## `/portal export`
 
@@ -139,11 +152,12 @@ Use a pack path, an HTTPS link or a [provider](#providers). The pack argument is
 /portal export pack.zip
 /portal export ia --config portal
 /portal export nexo --version 1.21.4
+/portal export packs/merged.zip --providers ia,nexo
 ```
 
 `--config portal` selects `plugins/Portal/content_configs/portal.json` and replaces the pack's own
 config. If the named file is missing, the export fails. Omit `--config` to use the pack's
-`portal.json` or start with an empty config. The optional `--version` works as it does for
+`portal.json` or start with an empty config. Both `--version` and `--providers` work as they do for
 [`/portal convert`](#portal-convert).
 
 The [editor archive](../manual/command-line.md#editor-archive) and `export-diagnostics.txt` go to

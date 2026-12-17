@@ -80,10 +80,10 @@ configuration): Geyser can only swap in the custom item when the player holds th
 - Custom items mapped to `minecraft:trident` raise in the main hand and shake at full charge in first
   person. With player animations enabled, the third-person player raises the throwing arm.
   Portal uses the pack's `using_item` model or legacy `throwing` override when present.
-  For ItemsAdder, use `/portal convert ia`. Portal recognizes generated `namespace:ia_auto/<item>`
+  With the [ItemsAdder provider](../../plugin/usage.md#providers), Portal recognizes generated `namespace:ia_auto/<item>`
   definitions and uses the pack's `display_context` GUI model for the inventory icon. The flying and embedded trident both use the normal
   model's `head` transform. Install Portal-Geyser on the Geyser instance to synchronize the angle
-  during flight and on impact. For Nexo, use `/portal convert nexo` to read its projectile model and
+  during flight and on impact. The Nexo provider reads its projectile model and
   `display_transform`. Both providers need GeyserDisplayEntity and its resource pack to render item
   displays on Bedrock. [GeyserDisplayEntity](https://github.com/GeyserExtensionists/GeyserDisplayEntity)
 - Armor on the body when the content config gives the item an `equipment` entry: the layers of its

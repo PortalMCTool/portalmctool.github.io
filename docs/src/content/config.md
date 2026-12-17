@@ -53,8 +53,8 @@ Portal uses **one** user config, never a mix of two:
    there is one.
 3. **Otherwise, nothing**: no item is left out and no item option is set.
 
-When the pack comes from a provider (`ia`, `itemsadder` or `nexo`), the plugin also reads that
-plugin's files and puts their entries **below** yours (see [Provider configs](#provider-configs)).
+The plugin can also read ItemsAdder and Nexo metadata for any source. It checks those entries
+**below** yours (see [Provider configs](#provider-configs)).
 The report of each conversion says which config was used.
 
 ## Matching entries
@@ -145,13 +145,13 @@ it would display differently from Java. The entry is still read for its other fi
 
 ### Provider configs
 
-When the pack is a provider, the plugin reads what ItemsAdder or Nexo says about the armor of its
-items and adds those entries below your config. An entry of your file always wins; a field is not
-merged across the two configs either. The one exception is the display entity of a thrown trident:
-the plugin still shows the item on it whatever you set, so that part keeps coming from the provider.
+Portal checks your entries first, then the [selected providers](../plugin/usage.md#providers)
+in order. The first matching entry wins as a whole, including for armor and base items.
+The one exception is a thrown trident's display entity. Your file cannot set it, so Portal keeps
+the display settings of the first matching provider.
 
 Because your entry wins whole, a pattern such as `"*"` or `"myserver:*"` also hides the armor, base
-item or display entity the provider gives the items it matches. Portal reports each such pattern
+item or other item options a provider gives the items it matches. Portal reports each such pattern
 once in `diagnostics.txt`; give those items their own exact entries, or narrow the pattern.
 
 For Nexo, `material` in the item's YAML, including values inherited from item templates, provides

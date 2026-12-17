@@ -9,7 +9,7 @@ Portal is configured in three places:
 
 | Where | What | Changes |
 |---|---|---|
-| [`/portal convert`](usage.md#portal-convert) | The pack (or provider), the content config and the Minecraft version of one conversion. | Every run |
+| [`/portal convert`](usage.md#portal-convert) | The source pack, metadata providers, content config and Minecraft version for one conversion. | Every run |
 | [Content config](../content/config.md) (`portal.json`) | What each item is: left out, base item, name, offhand, creative menu, equipment (armor), raw components. | Per pack |
 | `plugins/Portal/config.yml` (this page) | The default pack, provider packs, and how the pack is built (icons, fonts, sounds, player animations), Geyser, text rewriting, downloads. | Rarely |
 
@@ -78,6 +78,23 @@ download:
     relative to `plugins/Portal/` (or absolute), or an `https://` link. `/portal convert <pack>`
     overrides it. Blank means the command has to name one.
 
+`providers` (optional)
+:   An ordered list of plugins supplying metadata for both `convert` and `export`. Omit this key
+    to use the source plugin alone, or no providers for a path or link. An empty list (`[]`)
+    disables plugin metadata. An explicit list also applies when a command names a different source.
+    Override it with [`--providers`](usage.md#providers) for a single run.
+
+    For example, to use both plugins with a ZIP you have already merged, set these keys under `convert`.
+
+    ```yaml
+    convert:
+      source: "packs/merged.zip"
+      providers: [itemsadder, nexo]
+    ```
+
+    The first matching provider wins. `ia` is an alias for `itemsadder`. A malformed list or unknown
+    name triggers a warning and restores automatic selection for the whole list.
+
 `sounds`
 :   Turn the pack's `sounds.json` into Bedrock sounds and copy the audio files into the pack. A new sound
     plays on Bedrock under the name the server uses (`myserver:boom`); a changed vanilla sound replaces the
@@ -144,9 +161,8 @@ A named `--config` replaces the embedded `portal.json` and inherits directly fro
 
 ## `providers`
 
-Used when `/portal convert` names a provider (`ia`, `itemsadder` or `nexo`), or when `convert.source` is
-one. The plugin reads the provider's files for armor and its pack folders (see
-[Usage](usage.md#providers)).
+These settings locate a plugin's pack when it is the source for `convert` or `export`.
+Selecting a plugin in `convert.providers` alone does not load its pack or its fallback folders.
 
 `itemsadder.pack`
 :   Where the ItemsAdder pack is: a path relative to `plugins/Portal/` (or absolute), an `https://` link,
@@ -155,10 +171,10 @@ one. The plugin reads the provider's files for armor and its pack folders (see
     its pack lives elsewhere.
 
 `nexo.pack`
-:   The same for Nexo. Blank finds `pack/` in its folder, else `pack/pack.zip` or `pack.zip`.
+:   The same for Nexo. Blank checks `pack/pack.zip`, `pack.zip` and the unpacked `pack/` folder in order.
 
-The provider's data folder is also where its armor config is read from; with the pack of a provider set
-to another location, that config still comes from the installed plugin.
+Selected providers always read metadata from their installed plugin's data folder, even when the pack
+comes from another location.
 
 ## `geyser`
 
