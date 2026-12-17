@@ -162,24 +162,30 @@ For armor that uses Custom Model Data, Portal matches the declared `Pack.custom_
 path within the armor's base material.
 
 For [datapacks](../plugin/configuration.md#datapacks), Portal reads static recipe results and loot table
-item entries with inline `set_components`. For example, a result with `id: "minecraft:diamond"` and
-`minecraft:item_model: "gems:ruby"` sets the base of `assets/gems/items/ruby.json` to `minecraft:diamond`.
-Portal also reads `equippable` slots and equipment assets. For a vanilla item definition, an integer
-`custom_model_data` or the first value of `floats` can select an exact threshold for equipment.
-Using another vanilla item's model leaves that definition's original base item in place.
+item entries, including `set_components`, static `set_custom_model_data`, `sequence` and `reference`
+modifiers resolved from the selected datapacks' `item_modifier` files (or pre-1.21 plural directories
+`recipes`, `loot_tables`, `item_modifiers`, `functions` for targets before 1.21). For example, a result
+with `id: "minecraft:diamond"` and `minecraft:item_model: "gems:ruby"` sets the base of
+`assets/gems/items/ruby.json` to `minecraft:diamond`. Portal also reads `equippable` slots, equipment
+assets (`asset_id` or 1.21.2–1.21.3 `model`), and flat armor `protection` from `attribute_modifiers`. For a
+vanilla item (either a 1.21.4+ `items/` definition or a legacy `models/item/` override), an integer
+`custom_model_data` or the first value of `floats` can select an exact threshold for equipment. Using
+another vanilla item's model leaves that definition's original base item in place.
 
-Portal also reads literal items in `data/<namespace>/function/*.mcfunction` and its subfolders.
-For example, this command maps `gems:ruby` to `minecraft:diamond` without a separate `portal.json` entry.
+Portal also reads literal items in `data/<namespace>/function/*.mcfunction` (or `functions/` before 1.21)
+and its subfolders. For example, this command maps `gems:ruby` to `minecraft:diamond` without a separate
+`portal.json` entry.
 
 ```mcfunction
 execute as @a run give @s minecraft:diamond[minecraft:item_model="gems:ruby"]
 ```
 
 The reader recognizes `give`, `item replace ... with` and complete item stacks in `summon`, `data merge`,
-`data modify ... value`, `setblock` and `fill`. It can read item displays and passengers. Updates to
-individual components and values nested in `custom_data` are ignored. Portal scans each
-function independently, including functions the server may never call. Recipe and loot table entries
-take precedence over a function for the same item and base within one datapack.
+`data modify ... value`, `setblock` and `fill`. It can read item displays, passengers, container items,
+vault keys and villager trades. Updates to individual components and values nested in `custom_data` are
+ignored. Portal scans each function independently, including functions the server may never call. Recipe
+and loot table entries across the selected datapacks take precedence over functions for the same item and
+base.
 
 Providers can also match a model across item IDs. In `portal.json`, use
 [`items.variants`](#itemsvariants) to target the model under a specific item ID.
