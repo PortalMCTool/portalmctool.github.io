@@ -19,7 +19,8 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
 :   The command itself is wrong; see [When the command is refused](usage.md#when-the-command-is-refused).
 
 "The pack '...' does not exist"
-:   The path is relative to `plugins/Portal/`, not to the server folder.
+:   Relative paths start in the server's working directory. If the ZIP is inside the Portal plugin
+    folder, use `/portal convert plugins/Portal/pack.zip`. Check the path printed in the error.
 
 "Only https links are accepted"
 :   Use an `https://` link.

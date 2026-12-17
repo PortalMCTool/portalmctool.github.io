@@ -11,10 +11,14 @@ Portal is configured in three places:
 |---|---|---|
 | [`/portal convert`](usage.md#portal-convert) | The source pack, metadata providers, content config and Minecraft version for one conversion. | Every run |
 | [Content config](../content/config.md) (`portal.json`) | What each item is: left out, base item, name, offhand, creative menu, equipment (armor), raw components. | Per pack |
-| `plugins/Portal/config.yml` (this page) | The default pack, provider packs, and how the pack is built (icons, fonts, sounds, player animations), Geyser, text rewriting, downloads. | Rarely |
+| `plugins/Portal/config.yml` (this page) | The default pack, metadata provider order, conversion options, Geyser, text rewriting and downloads. | Rarely |
 
 Run `/portal reload` after editing `config.yml`. A value that cannot be used is replaced by its default and a
 warning is written to the console.
+
+Relative paths in `config.yml` and plugin commands start at the **server root**, the directory where
+the Java process starts. Absolute paths also work. `--config server` is a config name and still selects
+`plugins/Portal/content_configs/server.json`. Portal keeps downloads, cache and output in its data folder.
 
 ## Default file
 
@@ -44,12 +48,6 @@ optimizer:
   validate: true
   write-path-map: false
 
-providers:
-  itemsadder:
-    pack: ""
-  nexo:
-    pack: ""
-
 geyser:
   install: true
   folder: ""
@@ -74,26 +72,13 @@ download:
     picture with more pixels.
 
 `source`
-:   The pack to convert when the command names none: a provider (`ia`, `itemsadder`, `nexo`), a path
-    relative to `plugins/Portal/` (or absolute), or an `https://` link. `/portal convert <pack>`
-    overrides it. Blank means the command has to name one.
+:   The pack to convert when the command names none. Choose a path such as `packs/merged.zip`,
+    an HTTPS link or a plugin name. `/portal convert <pack>` overrides this setting.
+    Leave it blank to require a pack argument.
 
-`providers` (optional)
-:   An ordered list of plugins supplying metadata for both `convert` and `export`. Omit this key
-    to use the source plugin alone, or no providers for a path or link. An empty list (`[]`)
-    disables plugin metadata. An explicit list also applies when a command names a different source.
-    Override it with [`--providers`](usage.md#providers) for a single run.
-
-    For example, to use both plugins with a ZIP you have already merged, set these keys under `convert`.
-
-    ```yaml
-    convert:
-      source: "packs/merged.zip"
-      providers: [itemsadder, nexo]
-    ```
-
-    The first matching provider wins. `ia` is an alias for `itemsadder`. A malformed list or unknown
-    name triggers a warning and restores automatic selection for the whole list.
+    - `ia` or `itemsadder` looks for `data/resource_pack` in the ItemsAdder folder, then the newest ZIP
+      in `output/`, then the newest ZIP in the plugin folder itself.
+    - `nexo` checks `pack/pack.zip`, `pack.zip` and the unpacked `pack/` folder in the Nexo folder, in order.
 
 `sounds`
 :   Turn the pack's `sounds.json` into Bedrock sounds and copy the audio files into the pack. A new sound
@@ -161,20 +146,33 @@ A named `--config` replaces the embedded `portal.json` and inherits directly fro
 
 ## `providers`
 
-These settings locate a plugin's pack when it is the source for `convert` or `export`.
-Selecting a plugin in `convert.providers` alone does not load its pack or its fallback folders.
+This optional top-level list selects metadata for both `convert` and `export`. For example, to read
+ItemsAdder and Nexo settings for one pre-merged pack, add the list alongside `convert`.
 
-`itemsadder.pack`
-:   Where the ItemsAdder pack is: a path relative to `plugins/Portal/` (or absolute), an `https://` link,
-    or blank. Blank finds `data/resource_pack` in the ItemsAdder folder, or else the newest zip in its
-    `output/` folder (or in its folder). Set it when ItemsAdder is not installed on the same server, or
-    its pack lives elsewhere.
+```yaml
+convert:
+  source: "packs/merged.zip"
 
-`nexo.pack`
-:   The same for Nexo. Blank checks `pack/pack.zip`, `pack.zip` and the unpacked `pack/` folder in order.
+providers:
+  - itemsadder
+  - nexo
+```
 
-Selected providers always read metadata from their installed plugin's data folder, even when the pack
-comes from another location.
+The first matching provider wins below your content config. `ia` and `itemsadder` mean the same plugin.
+Providers read their installed plugin's files. Adding one to this list does not add any resource packs.
+
+- Omit `providers` to follow the source plugin, or use no metadata for a file or link.
+- Set `providers: []` to disable metadata even for plugin sources.
+- Use [`--providers ia,nexo` or `--providers none`](usage.md#providers) to override the list for one run.
+- A malformed list or unknown name triggers a warning and restores automatic selection for the whole list.
+
+### Updating an existing config
+
+Move `convert.providers` to the top level. Remove the old `providers.<plugin>.pack` entries and put
+the desired path or URL in `convert.source`. Portal warns about old keys and ignores them.
+For example, change `../ItemsAdder/output/generated.zip` to `plugins/ItemsAdder/output/generated.zip`
+and list `itemsadder` under `providers` to keep reading its metadata. Use `source: ia` if you also
+need the fallback assets from `contents/*/resourcepack`.
 
 ## `geyser`
 

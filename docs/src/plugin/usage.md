@@ -28,14 +28,14 @@ Choose one resource pack. You can read item and block settings from several plug
 
     - an `https://` link to a zip. Dropbox and Google Drive share links are turned into direct
       downloads; the link must work without signing in. Plain `http://` is refused.
-    - a zip or folder relative to `plugins/Portal/` (or absolute).
+    - a ZIP or folder relative to the server root (the Java working directory), or an absolute path.
     - a provider: `ia` or `itemsadder` for ItemsAdder, `nexo` for Nexo. See [Providers](#providers).
 
     Left out, `convert.source` in `config.yml` decides. A path cannot contain spaces.
 
 `--providers <list|none>`
 :   Give the plugins in priority order, separated by commas without spaces. For example,
-    `--providers ia,nexo` reads ItemsAdder first and Nexo second. This replaces `convert.providers`
+    `--providers ia,nexo` reads ItemsAdder first and Nexo second. This replaces the top-level `providers` list
     for one run. Use `--providers none` to ignore plugin metadata. See [Providers](#providers).
 
 `--config <name>`
@@ -59,6 +59,7 @@ given once. Tab completion offers options, provider names, files in `content_con
 /portal convert packs/server --version 1.21.4
 /portal convert ia --config server
 /portal convert ia --providers ia,nexo
+/portal convert plugins/ItemsAdder/output/generated.zip --providers ia
 /portal convert packs/merged.zip --providers nexo,ia
 /portal convert nexo --providers none
 /portal convert --config server
@@ -82,9 +83,10 @@ sets its priority. A matching [content config](../content/config.md#provider-con
 priority over both. When providers give different settings for the same key, Portal reports the
 conflict in `diagnostics.txt` or `export-diagnostics.txt`.
 
-When a plugin supplies the pack, Portal checks [its configured pack location](configuration.md#providers)
-before searching its data folder. Only an ItemsAdder **source** also supplies fallback assets from
+With `ia` or `nexo` as the source, Portal [finds the generated pack](configuration.md#convert)
+in that plugin's data folder. Only an ItemsAdder **source** adds fallback assets from
 `contents/*/resourcepack`. Those folders remain available with `--providers none`.
+Passing the ZIP path directly with `--providers ia` reads ItemsAdder metadata and uses only the ZIP's assets.
 
 A metadata provider only needs its installed plugin's configuration files. If a provider you listed
 is missing, Portal warns and continues with the others. The source pack itself must be available.
@@ -142,11 +144,12 @@ warnings and errors. See [Reading diagnostics](../manual/diagnostics.md).
 | `Unknown option '--x'` | Use `--providers`, `--config` or `--version`. |
 | `Unknown content provider` | Check for an unknown name or an empty entry. Use `none` on its own. |
 | `--config was given twice` / `--config needs a value` | Each option takes exactly one value. |
-| `The ItemsAdder plugin is not installed: ...` / `No pack of ItemsAdder was found in ...` | A provider was named but its pack could not be found; set `providers.<provider>.pack`. |
+| `The ItemsAdder plugin is not installed` / `No pack of ItemsAdder was found` | Generate the pack in the plugin folder or give the pack path or URL directly. |
 
 ## `/portal export`
 
 Use a pack path, an HTTPS link or a [provider](#providers). The pack argument is required.
+Relative paths start at the server root, just as they do for `/portal convert`.
 
 ```text
 /portal export pack.zip

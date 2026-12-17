@@ -29,7 +29,7 @@ Follow the pages in order the first time:
 
 1. Put `Portal-<version>.jar` (from the [releases](https://github.com/PortalMCTool/Portal/releases)) and
    the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or Floodgate, and start the server once.
-2. Copy your pack to `plugins/Portal/pack.zip`.
+2. Save `pack.zip` in the server root, the directory you start Java from.
 3. If the pack has ModelEngine models, or items outside the `minecraft` namespace, put a content config in
    `plugins/Portal/content_configs/server.json`:
 

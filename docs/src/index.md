@@ -83,7 +83,7 @@ require Portal-Geyser. GUI and armor trims have partial support. See [Content](c
 
 1. Put `Portal-<version>.jar` and the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or
    Floodgate, and start the server once.
-2. Copy your pack to `plugins/Portal/pack.zip`, or use a direct link to it.
+2. Save `pack.zip` in the server root (the directory you start Java from), or use a direct link to it.
 3. Run `/portal convert pack.zip`. Add `--config <name>` to use a [content config](content/config.md), for
    example to leave out ModelEngine models.
 4. Run `/geyser reload` so Geyser loads the new pack.
