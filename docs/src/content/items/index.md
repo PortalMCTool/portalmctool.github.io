@@ -86,10 +86,14 @@ configuration): Geyser can only swap in the custom item when the player holds th
   during flight and on impact. The Nexo provider reads its projectile model and
   `display_transform`. Both providers need GeyserDisplayEntity and its resource pack to render item
   displays on Bedrock. [GeyserDisplayEntity](https://github.com/GeyserExtensionists/GeyserDisplayEntity)
+- Custom items mapped to a vanilla spear (`wooden_spear` through `netherite_spear`) or carrying a
+  `minecraft:kinetic_weapon` component in the content config keep their Java `firstperson_righthand` rest
+  pose and perform spear thrust, kinetic charge/couch, sway and hit recoil animations around the Java hand
+  pivot in first person, alongside Bedrock's third-person spear arm, swimming and crawling poses.
 - Armor on the body when the content config gives the item an `equipment` entry: the layers of its
   equipment asset are drawn with Bedrock's armor geometry. See [Armor](armor.md).
-- Player animations: custom bows, crossbows, shields and tridents move the player's arms like the vanilla ones
-  (drawing, charging, blocking), and custom items swing in first person. See
+- Player animations: custom bows, crossbows, shields, tridents and spears move the player's arms like the
+  vanilla ones (drawing, charging, blocking, throwing, thrusting), and custom items swing in first person. See
   [`convert.player-animations`](../../plugin/configuration.md#convert).
 - Conditions Geyser can test:
 

@@ -154,6 +154,11 @@ Because your entry wins whole, a pattern such as `"*"` or `"myserver:*"` also hi
 item or other item options a provider gives the items it matches. Portal reports each such pattern
 once in `diagnostics.txt`; give those items their own exact entries, or narrow the pattern.
 
+For ItemsAdder, `material` (or `resource.material`, defaulting to `paper` when omitted) provides
+`base_item` for modern 1.21.4+ definitions (`graphics`, `item_model` or top-level `material`). Portal
+matches `<namespace>:<item>`, the generated `<namespace>:ia_auto/<item>` definition and any explicit
+`item_model`, and resolves `equipments` and `armors_rendering` across separate YAML files and namespaces.
+
 For Nexo, `material` in the item's YAML, including values inherited from item templates, provides
 `base_item` for its 1.21.4+ definitions. Portal uses
 `Components.item_model` when set. Otherwise, it matches the default `nexo:<item_id>` and the generated

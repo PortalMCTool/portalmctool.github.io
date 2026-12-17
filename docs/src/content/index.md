@@ -28,7 +28,7 @@ flowchart TD
     V --> O[Apply the overlays<br/>for that format]
     O --> B[Vanilla assets<br/>from Mojang, cached]
     B --> CC[Read the content config<br/>--config, else portal.json of the pack]
-    CC --> P[Provider config and pack folders<br/>ItemsAdder / Nexo, below the user config]
+    CC --> P[Provider config and pack folders<br/>ItemsAdder / Nexo / Datapack, below the user config]
     P --> C[Scan items<br/>1.21.4+ definitions and custom_model_data overrides]
     C --> D[Build variants<br/>Geyser predicates, using / charging states]
     D --> E[Leave out items<br/>items.modern and items.legacy]

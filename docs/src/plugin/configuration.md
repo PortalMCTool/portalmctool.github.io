@@ -87,10 +87,11 @@ download:
     See [Sounds](../content/sounds.md).
 
 `player-animations`
-:   Make custom bows, crossbows, shields and tridents move the player's arms like the vanilla ones (drawing,
-    charging, blocking), and make custom items swing in first person. Every pack with a converted item
-    gets the swing animation and `entity/player.entity.json`, which supplies the swing's rotation factor.
-    Packs with custom bows, crossbows, shields or tridents also get the player's animation controllers. The swing
+:   Make custom bows, crossbows, shields, tridents and spears move the player's arms like the vanilla ones
+    (drawing, charging, blocking, throwing, thrusting), and make custom items swing in first person. Every pack
+    with a converted item gets the swing animation and `entity/player.entity.json`, which supplies the swing's
+    rotation factor. Packs with custom bows, crossbows, shields, tridents or spears also get the player's
+    animation controllers (and `animations/animation.portal.spear.json` when a custom spear converts). The swing
     fix applies to every attachable, including vanilla armor. Turn this option off when another pack
     replaces these files.
 

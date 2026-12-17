@@ -99,7 +99,8 @@ With ItemsAdder or Nexo, the plugin reads the armor of their items itself and ad
 
 - **ItemsAdder**: `equipments` (modern) or `armors_rendering` (older), the `equipment.id` of the item
   (or `specific_properties.armor.custom_armor`), the slot, and the protection from
-  `equipment.slot_attribute_modifiers.armor`.
+  `equipment.slot_attribute_modifiers.armor`. Shared `equipments` and `armors_rendering` definitions can
+  live in separate YAML files or namespaces; `equipments` takes priority when both define the same ID.
 - **Nexo** uses `Components.equippable.asset_id` or `model` to read the shared equipment asset
   from the generated Java pack, with `CustomArmor.id` as the default for a shared set. Portal can also
   read `CustomArmor.layer1` or `layer2` (including the older `Pack.CustomArmor` paths).

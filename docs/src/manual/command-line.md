@@ -98,7 +98,7 @@ Exporting a catalog does not install a pack or change the conversion output. Use
 | `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
 | `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
-| `--no-player-animations` | | Omit the first-person swing, its player entity, and the animation controllers for custom bows, crossbows, shields and tridents. See [`convert.player-animations`](../plugin/configuration.md#convert). |
+| `--no-player-animations` | | Omit the first-person swing, its player entity, the custom spear grip animation, and the animation controllers for custom bows, crossbows, shields, tridents and spears. See [`convert.player-animations`](../plugin/configuration.md#convert). |
 | `--no-blocks` | | Do not convert custom blocks. See [Blocks](../content/blocks.md). |
 | `--no-languages` | | Do not convert language files. See [Languages](../content/languages.md). |
 
