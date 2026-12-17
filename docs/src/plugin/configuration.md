@@ -161,7 +161,8 @@ providers:
       excludes: ["world/datapacks/skipdp"]
 ```
 
-The first matching provider wins below your content config. `ia` and `itemsadder` mean the same plugin.
+The first matching provider wins below your content config. `ia` and `itemsadder` mean the same plugin,
+and `dp` is a shorthand for `datapack` (including in `- dp:` map entries).
 ItemsAdder and Nexo read their installed plugin's files. The source pack needs to contain the assets
 for all selected providers.
 
@@ -183,7 +184,7 @@ matching **resource pack**, or use `ia` or `nexo` if that plugin already include
   when they contain the same recipe, loot table or `.mcfunction` path.
 - `excludes` uses the same server-relative paths and patterns. Include the extension to skip a ZIP.
   Exclusions apply to the whole list. Portal reads each selected path once.
-- A plain `- datapack` uses `world/datapacks/*` and no exclusions. Set `folders: []` to read nothing.
+- A plain `- datapack` (or `- dp`) uses `world/datapacks/*` and no exclusions. Set `folders: []` to read nothing.
   Portal scans the selected files even if the server has disabled a datapack. Exclude those packs explicitly.
 
 ### Updating an existing config

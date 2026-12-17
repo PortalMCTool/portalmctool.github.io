@@ -80,7 +80,7 @@ already contains those assets. Portal reads one pack per run.
 | `/portal convert pack.zip --providers ia,nexo` | `pack.zip` | ItemsAdder, then Nexo |
 | `/portal convert pack.zip --providers datapack` | `pack.zip` | Datapack item metadata |
 
-Use `ia` or `itemsadder` for ItemsAdder, `nexo` for Nexo and `datapack` for
+Use `ia` or `itemsadder` for ItemsAdder, `nexo` for Nexo and `dp` or `datapack` for
 [datapack folders and ZIPs](configuration.md#datapacks). The first occurrence of each provider
 sets its priority. A matching [content config](../content/config.md#provider-configs) entry takes
 priority over all providers. When providers give different settings for the same key, Portal reports the
