@@ -14,7 +14,7 @@ export const sections = {
   items: { title: 'Items', icon: 'box', tabs: ['All', 'Modern', 'Legacy', 'Variants'], sizes: [110, 148, 188] },
   blocks: { title: 'Blocks', icon: 'blocks', tabs: ['Models', 'States'], sizes: [130, 170, 216] },
   fonts: { title: 'Fonts', icon: 'font', tabs: ['All', 'Bitmap', 'GUI'], sizes: [150, 204, 260] },
-  biomes: { title: 'Biomes', icon: 'biomes', tabs: ['All', 'Datapack', 'Standalone'], sizes: [148, 188, 232] },
+  biomes: { title: 'Biomes', icon: 'biomes', tabs: ['All', 'Discovered', 'Standalone'], sizes: [148, 188, 232] },
 } as const
 
 @customElement('portal-gallery')
@@ -93,7 +93,7 @@ export class PortalGallery extends EditorElement {
       renderItem: (entry, index) => entry ? this.card(entry, index) : html``,
     })}</div>` : html`<div class="empty">${icon(section === 'biomes' ? 'biomes' : 'search')}
       <h2>${total ? 'No matches' : `No ${section} in this pack`}</h2>
-      ${section === 'biomes' && !total ? html`<p>Export with <code>--providers dp</code> (or <code>--datapack</code>) to scan datapack biomes, or define a custom biome directly.</p>
+      ${section === 'biomes' && !total ? html`<p>Run <code>/portal export</code> on your Paper server (or pass <code>--datapack</code> on the CLI) to include active custom biomes, or define one directly.</p>
         <button class="btn primary" @click=${() => this.emit('add-biome')}>${icon('plus')} Add custom biome</button>` : ''}
       ${total ? html`<button class="btn" @click=${() => this.change(clearFilters)}>Clear filters</button>` : ''}
     </div>`}`

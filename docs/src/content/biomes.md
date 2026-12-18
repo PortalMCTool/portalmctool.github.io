@@ -19,17 +19,18 @@ the [command line](../manual/command-line.md#options).
 
 ## Where biomes come from
 
-Portal resolves custom biomes in priority order (`portal.json` > source pack > ordered datapacks):
+Portal resolves custom biomes in priority order (`portal.json` > source pack > server biome registry / CLI datapacks):
 
 1. **[Content config](config.md#biomes)** (`biomes` section in `portal.json`): overrides discovered biomes, leaves
-   biomes out (`exclude: true`), or defines standalone custom biomes (for example, biomes injected at runtime by a
-   worldgen plugin or mod without a datapack file).
+   biomes out (`exclude: true`), or defines standalone custom biomes.
 2. **Embedded `data/` inside the source pack**: `data/<namespace>/worldgen/biome/**/*.json` when a combined
    resource and data pack is converted directly.
-3. **Datapacks**:
-   - On Paper, `world/datapacks/*` (or the `folders` and `excludes` configured for the `datapack` provider) is
-     scanned **only when `providers` includes `datapack` (`dp`)**, such as `--providers dp` or `providers: [ia, dp]`.
-   - On the command line, pass one or more `--datapack <dir|zip>` flags to `convertPack` or `exportPack`.
+3. **Server biome registry (Paper plugin) or `--datapack` (CLI)**:
+   - **On Paper** (`convert.biomes: true`): Portal reads the server's live `minecraft:worldgen/biome` registry
+     directly in memory (Paper 1.20.5+). This automatically captures **both** enabled worldgen datapacks (such as
+     Terralith or Stellarity, regardless of world folder name or overlays) **and** runtime world-generation plugins
+     that inject biomes in memory (such as TerraformGenerator, Terra or Iris) — no `--providers` flag is required.
+   - **On the command line**: pass one or more `--datapack <dir|zip>` flags to `convertPack` or `exportPack`.
 
 ## What is converted
 

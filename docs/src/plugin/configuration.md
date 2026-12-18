@@ -109,10 +109,11 @@ download:
     restart the server after a conversion that changed them. See [Languages](../content/languages.md).
 
 `biomes`
-:   Convert custom worldgen biomes (from datapacks when `providers` includes `datapack`/`dp`, embedded `data/` in
-    the source pack, or `biomes` in `portal.json`) into `custom_mappings/portal_biomes.json`, and copy custom
-    `256 × 256` `grass.png`, `foliage.png` and `dry_foliage.png` colormaps into the Bedrock pack. Requires Geyser
-    with custom biome support; restart Geyser after changing custom biomes. See [Biomes](../content/biomes.md).
+:   Convert custom worldgen biomes (from the server's live biome registry — covering enabled datapacks as well as
+    worldgen plugins such as TerraformGenerator, Terra or Iris — plus embedded `data/` in the source pack and
+    `biomes` in `portal.json`) into `custom_mappings/portal_biomes.json`, and copy custom `256 × 256` `grass.png`,
+    `foliage.png` and `dry_foliage.png` colormaps into the Bedrock pack. Requires Geyser with custom biome support;
+    restart Geyser after changing custom biomes. See [Biomes](../content/biomes.md).
 
 ### `convert.fonts`
 
