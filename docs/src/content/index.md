@@ -11,6 +11,7 @@ What Portal converts today, and how far:
 |---|---|---|---|
 | :lucide-sword: | [Items](items/index.md) | :lucide-circle-check:{ .ok } Supported | 1.21.4+ item definitions and `custom_model_data` overrides; 3D models, sprites, animated textures, using and charging states. |
 | :lucide-smile: | [Fonts & Emoji](fonts.md) | :lucide-circle-check:{ .ok } Supported | Bitmap fonts become Bedrock glyph sheets. Moved glyphs need the [plugin](../plugin/index.md) to show. |
+| :lucide-message-square: | [Item tooltips](tooltips.md) | :lucide-circle-alert:{ .partial } Partly | Custom default and per-item frames. Named styles need the Paper plugin. |
 | :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. Some vanilla sounds the Bedrock client plays by itself cannot be replaced. |
 | :lucide-languages: | [Languages](languages.md) | :lucide-circle-check:{ .ok } Supported | `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied. |
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. Supports constant and dye tints. |
@@ -33,7 +34,7 @@ flowchart TD
     C --> D[Build variants<br/>Geyser predicates, using / charging states]
     D --> E[Leave out items<br/>items.modern and items.legacy]
     E --> F[Pick the vanilla item of each item<br/>base_item, items.base_item, paper]
-    F --> G[Write the Bedrock pack<br/>geometry, textures, attachables, armor, icons, fonts, sounds]
+    F --> G[Write the Bedrock pack<br/>geometry, textures, attachables, armor, icons, fonts, tooltips, sounds]
     B --> K[Compare block states<br/>with vanilla]
     K --> G
     G --> H[.mcpack, items_mapping.json, blocks_mapping.json, locales/*.json, font_remap.json]

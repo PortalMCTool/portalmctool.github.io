@@ -37,6 +37,7 @@ convert:
   sounds: true
   player-animations: true
   blocks: true
+  tooltips: true
   languages: true
 
 optimizer:
@@ -100,6 +101,10 @@ download:
     states that ItemsAdder, Nexo and others use for custom blocks) into Geyser custom blocks, installed as
     `custom_mappings/portal_blocks.json`. Geyser registers custom blocks when it starts, so restart the server
     after a conversion that changed them. See [Blocks](../content/blocks.md).
+
+`tooltips`
+:   Convert [item tooltip frames and backgrounds](../content/tooltips.md). Named styles also need
+    `text.rewrite`. The default frame can work independently of the font and text settings.
 
 `languages`
 :   Convert the pack's `assets/<namespace>/lang/*.json` files into Geyser locale overrides
@@ -213,7 +218,8 @@ need the fallback assets from `contents/*/resourcepack`.
 :   Rewrite the text sent to Bedrock players with the font remap (chat, titles, boss bars, scoreboards,
     tab list, containers, item names, lore, books and nested shulker/bundle items, entity names, and signs).
     Players are recognised through Floodgate or Geyser; Java players are never touched. See
-    [Fonts & Emoji](../content/fonts.md#what-the-server-rewrites).
+    [Fonts & Emoji](../content/fonts.md#what-the-server-rewrites). This also applies the lore markers for
+    [named tooltip styles](../content/tooltips.md).
 
 ## `download`
 

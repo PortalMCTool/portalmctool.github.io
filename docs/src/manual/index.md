@@ -16,6 +16,8 @@ result to Geyser yourself.
       moved to other characters (`font_remap.json`). Only the plugin, running on the server, swaps those
       characters in the text sent to Bedrock players. Without it they see Bedrock's own symbols instead of
       your emoji.
+    - **Named [item tooltips](../content/tooltips.md) need Portal on Paper.** Install the matching
+      `font_remap.json` on Paper to let the plugin tag outgoing items with their style.
     - **Nothing is installed or reloaded for you.** Copy the files into Geyser and reload it after every
       conversion.
     - **No automatic re-conversion** when the pack changes.

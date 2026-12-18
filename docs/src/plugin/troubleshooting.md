@@ -114,6 +114,14 @@ The wrong Minecraft version or overlays are used
 - A new sound with a namespace (`myserver:boom`) is not confirmed to play on Bedrock yet. See the
   [sound limitations](../content/sounds.md#limitations).
 
+## All items have the same tooltip
+
+- Check the namespace and path of the item's [tooltip style](../content/tooltips.md). For
+  `example:rare/ice`, look for `assets/example/textures/gui/sprites/tooltip/rare/ice_frame.png`.
+- Check the tooltip count in `/portal status`, the `tooltip_styles` entries in
+  `plugins/Portal/font_remap.json` and the `text.rewrite` setting. Named styles need visible lore.
+- Reconnect with the matching Bedrock pack and test without other inventory UI packs.
+
 ## Every texture is magenta and black
 
 That is the placeholder for a texture Portal could not read. Search `diagnostics.txt` for "Texture not found"

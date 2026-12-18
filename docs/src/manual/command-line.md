@@ -100,6 +100,7 @@ Exporting a catalog does not install a pack or change the conversion output. Use
 | `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
 | `--no-player-animations` | | Omit the first-person swing, its player entity, the custom spear grip animation, and the animation controllers for custom bows, crossbows, shields, tridents and spears. See [`convert.player-animations`](../plugin/configuration.md#convert). |
 | `--no-blocks` | | Do not convert custom blocks. See [Blocks](../content/blocks.md). |
+| `--no-tooltips` | | Skip [inventory tooltips](../content/tooltips.md), including the default and all named styles. |
 | `--no-languages` | | Do not convert language files. See [Languages](../content/languages.md). |
 
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
@@ -116,7 +117,7 @@ output_test/convert/
 ├── items_mapping.json   # for Geyser's custom_mappings/
 ├── blocks_mapping.json  # for Geyser's custom_mappings/, when the pack has custom blocks
 ├── locales/             # for Geyser's locales/overrides/, when the pack has language files
-├── font_remap.json      # when fonts were moved (the plugin reads its copy in plugins/Portal/)
+├── font_remap.json      # glyph changes and named tooltip markers for plugins/Portal/
 ├── path_map.json        # when optimizer.write_path_map is enabled
 ├── diagnostics.txt      # messages and optimizer statistics when enabled
 └── pack/                # the unpacked Bedrock pack
@@ -133,7 +134,7 @@ excluded  modelengine (212 definitions); items.modern of portal.json changes thi
 built     30 items
 converted 30 items, 61 variants (0 items and 2 variants skipped), 412 files in 5321 ms
 fonts     12 glyphs on 1 pages, 19 characters to replace for Bedrock players
-remap     output_test/convert/font_remap.json (the server applies it; without it those characters show Bedrock's own glyphs)
+remap     output_test/convert/font_remap.json (copy to plugins/Portal/ and run /portal reload)
 sounds    24 definitions, 31 audio files (2.3 MB), names from GeyserMC/mappings@6e7d6c5573
 blocks    2 blocks, 40 states, block states of Minecraft 26.4 (--no-blocks leaves them out)
 languages 2 locales, 48 entries (--no-languages leaves them out)

@@ -41,6 +41,7 @@ nav = [
     ] },
     "content/blocks.md",
     "content/fonts.md",
+    "content/tooltips.md",
     "content/sounds.md",
     "content/languages.md",
   ] },

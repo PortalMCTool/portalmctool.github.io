@@ -87,7 +87,7 @@ output/
 ├── items_mapping.json   # Geyser item mapping, format 2
 ├── blocks_mapping.json  # Geyser block mapping, format 1 (only when the pack has custom blocks)
 ├── locales/             # Geyser <locale>.json overrides (only when the pack has language files)
-├── font_remap.json      # only when glyphs were moved (the plugin keeps a copy in its folder)
+├── font_remap.json      # glyph changes and named tooltip markers
 └── portal_pack.mcpack
 ```
 
@@ -104,11 +104,12 @@ output/
 | `sounds` | `SoundOptions.defaults()` | Converts the pack's `sounds.json` with the bundled Geyser sound table. `SoundOptions.disabled()` skips sounds. |
 | `playerAnimations` | `true` | Write the first-person swing with its player entity and the animation controllers for custom bows, crossbows, shields and tridents. |
 | `blocks` | `true` | Turn the block states the pack shows differently from vanilla into Geyser custom blocks. |
+| `tooltips` | `true` | Convert [tooltip sprites](../content/tooltips.md) and allocate private-use markers for named styles. |
 | `languages` | `LangOptions.defaults()` | Convert `lang/*.json` into Geyser `locales/*.json` and Bedrock `texts/*.lang`. `LangOptions.disabled()` skips languages. |
 | `uuids` | random | Supplier of manifest UUIDs; inject a fixed one in tests. |
 
 `ConversionResult` counts what was written: `items`, `variants` and the skipped ones, `files`, `fontPages`,
-`fontGlyphs`, `fontRemapped`, `soundEvents` (sound definitions), `soundFiles` (audio files copied),
+`fontGlyphs`, `fontRemapped`, `tooltipStyles` (including the default), `soundEvents` (sound definitions), `soundFiles` (audio files copied),
 `soundBytes` (their size), `playerFiles` (the swing fix with its player entity and, for tagged items,
 the animation controllers), `armorItems` (items also drawn on the body), `blocks` and `blockStates` (custom
 blocks and their states in `blocks_mapping.json`, at `blockMapping()`), `langLocales` and `langEntries` (Java

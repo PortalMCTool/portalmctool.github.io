@@ -46,7 +46,7 @@ no provider hooks at all.
 
 - Entities, shaders and GUI textures, and vanilla blocks retextured without a new block state
   file. Also armor for baby mobs. Only items,
-  custom blocks, fonts, languages, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
+  custom blocks, fonts, [tooltips](content/tooltips.md), languages, sounds, armor on the body and the pack icon are converted. See [Armor](#armor).
 - For custom blocks, Portal uses the first model in a random selection and skips blockstate rotations
   outside multiples of 90 degrees or models larger than Bedrock allows. Light emission must come from
   the vanilla state, a provider or the content config. See [Blocks](content/blocks.md#limitations).

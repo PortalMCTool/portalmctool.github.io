@@ -7,14 +7,14 @@ icon: lucide/rocket
 
 Portal turns a **Minecraft Java Edition resource pack** into what **Bedrock players** need on a
 [Geyser](https://geysermc.org) server: a Bedrock resource pack, Geyser item and block mappings, and the emoji,
-custom fonts and sounds of the pack.
+custom fonts, [item tooltips](content/tooltips.md) and sounds of the pack.
 
 ```mermaid
 flowchart LR
     A[Java resource pack<br/>.zip, folder or link] --> B[Portal]
     B --> C[.mcpack<br/>Bedrock resource pack]
     B --> D[items_mapping.json, blocks_mapping.json<br/>Geyser custom items and blocks]
-    B --> E[font_remap.json<br/>characters to replace]
+    B --> E[font_remap.json<br/>glyphs and tooltip markers]
     C --> G[Geyser packs/]
     D --> H[Geyser custom_mappings/]
     E --> P[Portal rewrites text<br/>for Bedrock players]

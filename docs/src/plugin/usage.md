@@ -107,10 +107,10 @@ The conversion runs on its own thread; the server keeps running. Only one runs a
 3. The vanilla assets of that version are read from `cache/`, or downloaded once from Mojang.
 4. Portal reads the selected `--config` file or the pack's `portal.json`, then uses the selected providers
    as fallbacks in order.
-5. Items, blocks, fonts and sounds are converted into `plugins/Portal/output/`, replacing the previous result.
+5. Portal converts items, blocks, fonts, [tooltips](../content/tooltips.md), languages and sounds into `plugins/Portal/output/`, replacing the previous result.
 6. Portal writes the `.mcpack` and any mappings. With `geyser.install` enabled and a known Geyser folder,
    Portal also installs these files. See [Geyser file locations](geyser.md#what-portal-copies).
-7. After a successful install, the new font remap is saved to `plugins/Portal/font_remap.json` and
+7. After a successful install, glyph changes and named tooltip markers are saved to `plugins/Portal/font_remap.json` and
    applied to Bedrock players. With automatic installation disabled, this happens when the conversion
    succeeds.
 
@@ -185,8 +185,8 @@ Content configs are read at each conversion, so editing a file in `content_confi
 ```text
 Portal 0.1.0-SNAPSHOT
 Conversion: idle
-Last conversion since start: 18 items, 148 variants, 4 glyphs, 24 sounds, 40 block states
-Font remap: 7 characters replaced, 0 dropped (plugins/Portal/font_remap.json)
+Last conversion since start: 18 items, 148 variants, 4 glyphs, 0 GUI backgrounds, 0 tooltip styles, 24 sounds, 40 block states, 0 translations
+Font remap: 7 characters replaced, 0 dropped, 0 tooltip styles (plugins/Portal/font_remap.json)
 Text rewriting for Bedrock players: on
 ```
 
