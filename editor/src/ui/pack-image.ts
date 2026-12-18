@@ -1,8 +1,8 @@
 import { html, nothing } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 import { EditorElement } from './base.ts'
-import type { Project } from '../archive.ts'
-import { icon } from '../icons.ts'
+import type { Project } from '../project/archive.ts'
+import { icon } from './icons.ts'
 
 @customElement('pack-image')
 export class PackImage extends EditorElement {

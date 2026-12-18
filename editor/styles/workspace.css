@@ -58,7 +58,8 @@ pack-image img { width: 100%; height: 100%; position: absolute; object-fit: cont
 .badge { position: absolute; top: 8px; right: 8px; padding: 4px; display: flex; border-radius: 5px; color: var(--accent); background: var(--tint); font: 600 10px var(--mono) }
 .badge.Excluded { color: light-dark(#952e20, #ffb7aa); background: light-dark(#ffe6e1, #3f2c2d) }
 .badge svg { width: 13px; height: 13px }
-.empty { display: flex; flex: 1; flex-direction: column; gap: 15px; color: var(--sub); align-items: center; justify-content: center }
+.empty { display: flex; flex: 1; flex-direction: column; gap: 15px; color: var(--sub); align-items: center; justify-content: center; text-align: center }
+.empty p { max-width: 44ch; font-size: 13px; color: var(--muted) }
 .empty svg { width: 32px; height: 32px }
 
 .edit .titlebar { background: var(--bar); min-height: 60px; padding-inline: var(--pad); border-bottom: 1px solid var(--line); gap: 6px }
@@ -107,7 +108,7 @@ pack-image img { width: 100%; height: 100%; position: absolute; object-fit: cont
 .pair input { width: 100%; outline: 0; font-family: var(--mono) }
 gui-canvas { display: block; position: absolute; inset: 0 }
 gui-canvas .empty { height: 100% }
-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: move; outline-offset: -2px }
+gui-canvas canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: move; outline-offset: -2px }
 canvas.pan { cursor: grab }
 canvas.pan:active { cursor: grabbing }
 .view-mode, .toolbar { position: absolute; left: 50%; transform: translateX(-50%); background: light-dark(#fff, #202126); border-color: var(--edge); box-shadow: 0 5px 16px #0003 }

@@ -2,22 +2,25 @@ import { html, type PropertyValues } from 'lit'
 import { virtualize } from '@lit-labs/virtualizer/virtualize.js'
 import { grid } from '@lit-labs/virtualizer/layouts/grid.js'
 import { customElement, property, state } from 'lit/decorators.js'
-import { EditorElement } from './base.ts'
-import type { Entry } from '../catalog.ts'
-import { clearFilters, type CatalogView, type Filters } from '../catalog-view.ts'
-import { icon, type Icon } from '../icons.ts'
-import './pack-image.ts'
+import { EditorElement } from '../ui/base.ts'
+import { biomePalette } from '../biomes/biome-visuals.ts'
+import type { Entry } from './catalog.ts'
+import { clearFilters, type CatalogView, type Filters } from './catalog-view.ts'
+import { icon, type Icon } from '../ui/icons.ts'
+import '../biomes/biome-scene.ts'
+import '../ui/pack-image.ts'
 
 export const sections = {
   items: { title: 'Items', icon: 'box', tabs: ['All', 'Modern', 'Legacy', 'Variants'], sizes: [110, 148, 188] },
   blocks: { title: 'Blocks', icon: 'blocks', tabs: ['Models', 'States'], sizes: [130, 170, 216] },
   fonts: { title: 'Fonts', icon: 'font', tabs: ['All', 'Bitmap', 'GUI'], sizes: [150, 204, 260] },
+  biomes: { title: 'Biomes', icon: 'biomes', tabs: ['All', 'Datapack', 'Standalone'], sizes: [148, 188, 232] },
 } as const
 
 @customElement('portal-gallery')
 export class PortalGallery extends EditorElement {
   @property({ attribute: false }) view!: CatalogView
-  @state() private scale = { items: 1, blocks: 1, fonts: 1 }
+  @state() private scale = { items: 1, blocks: 1, fonts: 1, biomes: 1 }
 
   protected willUpdate(changes: PropertyValues<this>) {
     const previous = changes.get('view')
@@ -47,7 +50,10 @@ export class PortalGallery extends EditorElement {
     const scoped = entry.kind === 'items' && entry.variant
     const title = scoped ? entry.item.id + ' · ' + entry.id : entry.id
     return html`<button class="tile" title=${title + ' · ' + state} @click=${() => this.emit('open-entry', i)}>
-      <pack-image .images=${this.view.project.images} .path=${entry.icon}></pack-image>
+      ${entry.kind === 'biomes'
+        ? html`<biome-scene thumbnail class="biome-thumb"
+            .palette=${biomePalette(entry.biome, this.view.resolve(entry).options)}></biome-scene>`
+        : html`<pack-image .images=${this.view.project.images} .path=${entry.icon}></pack-image>`}
       ${badge ? html`<span class=${'badge ' + state} aria-label=${state}>${badge}</span>` : ''}
       <strong>${entry.name}</strong>
       <small>${entry.subtitle}</small>
@@ -59,9 +65,11 @@ export class PortalGallery extends EditorElement {
     const { scale } = this
     const { title, tabs, sizes } = sections[section]
     const width = sizes[scale[section]]
-    const height = section === 'fonts' ? Math.round(width * 0.68 + 56) : width + 24
+    const height = section === 'fonts' || section === 'biomes' ? Math.round(width * 0.68 + 56) : width + 24
     return html`<div class="titlebar row">
       <h1>${title}</h1><span class="count">${rows.length.toLocaleString()}</span>
+      ${section === 'biomes' ? html`<button class="btn" @click=${() => this.emit('add-biome')}>
+        ${icon('plus')}<span>Add biome</span></button>` : ''}
       <div class="segment">${tabs.map((label, i) => html`<button aria-pressed=${i === tab}
         @click=${() => this.change({ ...clearFilters, tab: i })}>${label}</button>`)}</div>
     </div>
@@ -83,7 +91,10 @@ export class PortalGallery extends EditorElement {
       layout: grid({ itemSize: { width: `${width}px`, height: `${height}px` },
         flex: { preserve: 'height' }, gap: '12px', padding: '1px 2px 20px 1px' }),
       renderItem: (entry, index) => entry ? this.card(entry, index) : html``,
-    })}</div>` : html`<div class="empty">${icon('search')}<h2>${total ? 'No matches' : `No ${section} in this pack`}</h2>
+    })}</div>` : html`<div class="empty">${icon(section === 'biomes' ? 'biomes' : 'search')}
+      <h2>${total ? 'No matches' : `No ${section} in this pack`}</h2>
+      ${section === 'biomes' && !total ? html`<p>Export with <code>--providers dp</code> (or <code>--datapack</code>) to scan datapack biomes, or define a custom biome directly.</p>
+        <button class="btn primary" @click=${() => this.emit('add-biome')}>${icon('plus')} Add custom biome</button>` : ''}
       ${total ? html`<button class="btn" @click=${() => this.change(clearFilters)}>Clear filters</button>` : ''}
     </div>`}`
   }

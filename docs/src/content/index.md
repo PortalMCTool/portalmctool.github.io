@@ -16,6 +16,7 @@ What Portal converts today, and how far:
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. Supports constant and dye tints. |
 | :lucide-panels-top-left: | [GUI](fonts.md#chest-backgrounds) | :lucide-circle-alert:{ .partial } Partly | Configured bitmap characters select Classic chest backgrounds for 1–6 rows. |
 | :lucide-box: | [Blocks](blocks.md) | :lucide-circle-alert:{ .partial } Partly | Block states the pack shows differently from vanilla become Geyser custom blocks with culling, tint and animated textures. Multipart models can rotate each part independently. For random model choices, Portal uses the first model. |
+| :lucide-mountain-snow: | [Biomes](biomes.md) | :lucide-circle-check:{ .ok } Supported | Custom worldgen biomes become Geyser custom biome mappings (`biomes_mapping.json`) with sky, fog, water, vegetation colors and Nether spore/ash precipitation, plus custom `256 × 256` grass, foliage and dry foliage colormaps. |
 | :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, llama carpets and dyeable layers. [Elytra wings](items/armor.md#elytra) require Portal-Geyser. [Armor trims](items/armor.md#armor-trims) support palette icons and native Bedrock rendering where available. |
 | :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
 | :lucide-sparkles: | Shaders | :lucide-circle-x:{ .no } Not yet | |
@@ -36,7 +37,7 @@ flowchart TD
     F --> G[Write the Bedrock pack<br/>geometry, textures, attachables, armor, icons, fonts, sounds]
     B --> K[Compare block states<br/>with vanilla]
     K --> G
-    G --> H[.mcpack, items_mapping.json, blocks_mapping.json, locales/*.json, font_remap.json]
+    G --> H[.mcpack, items_mapping.json, blocks_mapping.json, biomes_mapping.json, locales/*.json, font_remap.json]
 ```
 
 Every lookup of a model or texture tries the pack first and vanilla second, like the game.

@@ -38,6 +38,7 @@ convert:
   player-animations: true
   blocks: true
   languages: true
+  biomes: true
 
 optimizer:
   enabled: true
@@ -106,6 +107,12 @@ download:
     (`locales/overrides/<locale>.json`, merged safely so manual entries are preserved) and Bedrock
     `texts/*.lang` files, with remapped font glyphs applied. Geyser loads locale overrides when it starts, so
     restart the server after a conversion that changed them. See [Languages](../content/languages.md).
+
+`biomes`
+:   Convert custom worldgen biomes (from datapacks when `providers` includes `datapack`/`dp`, embedded `data/` in
+    the source pack, or `biomes` in `portal.json`) into `custom_mappings/portal_biomes.json`, and copy custom
+    `256 × 256` `grass.png`, `foliage.png` and `dry_foliage.png` colormaps into the Bedrock pack. Requires Geyser
+    with custom biome support; restart Geyser after changing custom biomes. See [Biomes](../content/biomes.md).
 
 ### `convert.fonts`
 

@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { catalog, type Glyph } from '../src/catalog.ts'
-import { parseConfig } from '../src/config.ts'
-import { EditorSession } from '../src/session.ts'
+import { biomePalette, defaultBedrockId } from '../src/biomes/biome-visuals.ts'
+import { catalog, type Glyph } from '../src/catalog/catalog.ts'
+import { parseConfig } from '../src/config/config.ts'
+import { EditorSession } from '../src/config/session.ts'
 
 const icon = 'icon.png'
 const glyph: Glyph = {
@@ -160,4 +161,47 @@ test('editing a variant respects existing unqualified keys', () => {
   s.patch(entry, { exclude: false })
   assert.deepEqual(s.resolve(entry).path, ['items', 'variants', 'fishing_rod', 'item/fishing_rod'])
   assert.equal(s.resolve(entry).options.exclude, false)
+})
+
+test('biome rules resolve specificity, support clearing precipitation, and allow adding standalone biomes', () => {
+  const { biomes: [crags] } = catalog([], [], [], [{
+    id: 'stellarity:cave/crystal_crags',
+    sky_color: '#1a0a2e',
+    water_color: '#6b4ce6',
+    precipitation: { type: 'minecraft:blue_spores', density: 0.25 },
+  }])
+  const s = new EditorSession(parseConfig(JSON.stringify({
+    biomes: {
+      '*': { water_surface_opacity: 0.4 },
+      'stellarity:*': { water_surface_opacity: 0.65, tags: ['the_end'] },
+    },
+  })))
+  assert.equal(s.resolve(crags).rule, 'stellarity:*')
+  assert.equal(s.resolve(crags).options.water_surface_opacity, 0.65)
+  assert.equal(defaultBedrockId(crags.id), 'geyser_auto:(sha256)')
+  assert.equal(defaultBedrockId('stellarity:crystal_crags'), 'stellarity:crystal_crags')
+
+  // Override sky_color and explicitly clear datapack precipitation with null
+  s.patch(crags, { sky_color: '#223344', precipitation: null })
+  assert.deepEqual(s.resolve(crags).exact, {
+    water_surface_opacity: 0.65,
+    tags: ['the_end'],
+    sky_color: '#223344',
+    precipitation: null,
+  })
+  assert.equal(crags.kind, 'biomes')
+  const palette = biomePalette(crags.biome, s.resolve(crags).options)
+  assert.equal(palette.sky, '#223344')
+  assert.equal(palette.water, '#6b4ce6')
+  assert.equal(palette.precipitation, undefined)
+
+  // Add a standalone biome and verify undo restores cleanly
+  const addedId = s.addBiome('plains')
+  assert.equal(addedId, 'minecraft:plains')
+  assert.deepEqual((s.config.biomes as Record<string, unknown>)['minecraft:plains'], {})
+  s.undo()
+  assert.equal((s.config.biomes as Record<string, unknown>)['minecraft:plains'], undefined)
+
+  assert.throws(() => s.addBiome('Bad Biome!'), /biome ID/)
+  assert.throws(() => s.applyJSON('{"biomes":{"BadKey":{}}}'), /biome ID/)
 })

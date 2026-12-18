@@ -60,9 +60,9 @@ without starting a server.
     ```
 
 The input can be a ZIP file, a directory or an HTTPS link. The task accepts `--config`,
-`--overlay`, `--version`, `--format`, `--out`, `--cache`, `--name` and `--size` from the
+`--overlay`, `--datapack`, `--version`, `--format`, `--out`, `--cache`, `--name` and `--size` from the
 [options below](#options). Only the [plugin command](../plugin/usage.md#portal-export)
-can resolve ItemsAdder, Nexo and datapack providers. An explicit config replaces the embedded one.
+can resolve ItemsAdder, Nexo and datapack providers automatically. An explicit config replaces the embedded one.
 If neither exists, the project starts with an empty version 1 config.
 
 `pack.portal` is a ZIP archive. Its catalog includes excluded entries so you can enable them again.
@@ -73,6 +73,7 @@ If neither exists, the project starts with an empty version 1 config.
 | `portal.json` | Your editable config, including patterns and unrecognized fields. |
 | `items.json` | Modern definitions and legacy custom model data entries with their variants. |
 | `blocks.json` | Changed block states, their model parts and a preview of the first model. |
+| `biomes.json` | Discovered custom biomes with their climate, colors, fog and ambient precipitation defaults. |
 | `fonts.json` | Java font IDs, characters, bitmap regions, heights and ascents. |
 | `icons/` | Rendered PNG thumbnails for items, blocks and glyphs. |
 | `textures/fonts/` | Original bitmap sheets with transparent padding preserved. |
@@ -87,6 +88,7 @@ Exporting a catalog does not install a pack or change the conversion output. Use
 | `<pack>` | required | A zip, a folder or an `https://` link (Dropbox and Google Drive share links work; it is saved in `<out>/download/`). `--pack <pack>` also works. |
 | `--config <name\|path>` | the pack's `portal.json` | The [content config](../content/config.md): `content_configs/<name>.json` in the repository root, or a file path. Replaces the pack's `portal.json`; without either nothing is excluded or mapped. |
 | `--overlay <dir>` | none | Read a pack folder below the pack, for files it does not have (repeatable). This is what the plugin does with `contents/*/resourcepack` of ItemsAdder. |
+| `--datapack <dir\|zip>` | none | Scan a datapack folder or ZIP for `data/<namespace>/worldgen/biome/*.json` definitions (repeatable). See [Biomes](../content/biomes.md). |
 | `--version <v>` | from `pack_format` | Minecraft version, for example `1.21.4`: vanilla assets and overlays. |
 | `--format <n>` | from `pack_format` | Resource pack format to read the overlays for; also picks the version. `--version` wins over it. |
 | `--out <dir>` | `output_test/convert` | Where the result goes. The previous pack and mapping there are replaced. |
@@ -101,6 +103,7 @@ Exporting a catalog does not install a pack or change the conversion output. Use
 | `--no-player-animations` | | Omit the first-person swing, its player entity, the custom spear grip animation, and the animation controllers for custom bows, crossbows, shields, tridents and spears. See [`convert.player-animations`](../plugin/configuration.md#convert). |
 | `--no-blocks` | | Do not convert custom blocks. See [Blocks](../content/blocks.md). |
 | `--no-languages` | | Do not convert language files. See [Languages](../content/languages.md). |
+| `--no-biomes` | | Do not convert custom biome mappings or biome colormaps. See [Biomes](../content/biomes.md). |
 
 By default the Minecraft version is the one of the `pack_format` in the pack's `pack.mcmeta`, and the overlays
 are read for that format. A pack that declares no known format uses the latest release, with a warning.
@@ -115,6 +118,7 @@ output_test/convert/
 ├── portal_pack.mcpack   # for Geyser's packs/
 ├── items_mapping.json   # for Geyser's custom_mappings/
 ├── blocks_mapping.json  # for Geyser's custom_mappings/, when the pack has custom blocks
+├── biomes_mapping.json  # for Geyser's custom_mappings/, when custom biomes were converted
 ├── locales/             # for Geyser's locales/overrides/, when the pack has language files
 ├── font_remap.json      # when fonts were moved (the plugin reads its copy in plugins/Portal/)
 ├── path_map.json        # when optimizer.write_path_map is enabled

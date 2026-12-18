@@ -1,0 +1,52 @@
+.welcome { display: flex; flex: 1; min-height: 0; overflow: auto; padding: 40px 20px; position: relative; isolation: isolate }
+.welcome::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--dots); mask-image: radial-gradient(ellipse, #000 18%, transparent 77%) }
+.start { margin: auto; width: min(100%, 636px); animation: rise .38s ease-out }
+.dropzone {
+  text-align: center; border: 1px dashed light-dark(#92ab82, #596551); border-radius: 17px; padding: 54px 20px 36px;
+  background: radial-gradient(ellipse 82% 88% at 50% 4%, light-dark(#dff1d3, #27302680), transparent), var(--panel);
+  box-shadow: 0 12px 36px #0002;
+}
+.dropzone h1 { font-size: clamp(25px, 3vw, 30px); letter-spacing: -.045em }
+.dropzone p { margin: 10px auto 23px; color: var(--sub); font-size: 15px }
+.dropzone code { color: var(--accent); font-size: .94em }
+.dropzone .btn { height: 44px; margin: auto; font-size: 14px; padding: 0 24px; gap: 10px; border-radius: 8px }
+.privacy { font-size: 12px; color: var(--muted); margin-top: 18px; gap: 6px; justify-content: center }
+.privacy svg { width: 13px; height: 13px }
+.art { display: flex; align-items: center; justify-content: center; margin: 0 auto 32px }
+.art span {
+  display: grid; place-items: center; width: 72px; height: 76px; border-radius: 13px; position: relative;
+  border: 1px solid var(--edge); background: linear-gradient(155deg, light-dark(#fff, #313439), light-dark(#e7eaef, #202126));
+  box-shadow: inset 0 1px #ffffff08, 0 10px 18px #0003;
+  transform: translate(5px, 4px) rotate(-13deg);
+}
+.art span:nth-child(2) { width: 88px; height: 90px; z-index: 1; transform: translateY(-7px); border-color: light-dark(#a8c790, #5d7053); background: linear-gradient(155deg, light-dark(#f1fbe9, #384631), light-dark(#d9efc7, #242c24)) }
+.art span:nth-child(3) { transform: translate(-5px, 4px) rotate(13deg) }
+.art img { width: 61%; image-rendering: pixelated; filter: drop-shadow(0 5px 2px #0002); animation: float 2.6s ease-in-out infinite alternate }
+.art span:nth-child(2) img { width: 68%; animation-delay: -.9s }
+.art span:nth-child(3) img { animation-delay: -1.8s }
+.help { padding: 25px 3px 0 }
+.help h2 { font-size: 16px }
+.help .segment, .help a { margin-left: auto }
+.command { margin: 11px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px 8px 17px }
+.command code { color: var(--accent); font-size: 13px; flex: 1 }
+.help p { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; flex-wrap: wrap }
+.help a { color: var(--sub) }
+.help a:hover { color: var(--accent) }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } }
+@keyframes float { from { transform: translateY(2px) } to { transform: translateY(-3px) } }
+@media (max-height: 715px) {
+  .welcome { padding-block: 20px }
+  .dropzone { padding-block: 32px 24px }
+  .art { margin-bottom: 21px }
+  .help { padding-top: 17px }
+}
+@media (max-width: 650px) {
+  .welcome { padding: 24px 14px }
+  .help > .row:first-child { flex-direction: column; align-items: start }
+  .help .segment, .help a { margin-left: 0 }
+  .help p { flex-direction: column; align-items: start }
+  .dropzone { padding: 36px 15px 26px }
+  .dropzone p { font-size: 14px; max-width: 28ch }
+  .art { transform: scale(.86); margin-bottom: 18px }
+}
