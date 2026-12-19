@@ -68,8 +68,6 @@ export class PortalGallery extends EditorElement {
     const height = section === 'fonts' || section === 'biomes' ? Math.round(width * 0.68 + 56) : width + 24
     return html`<div class="titlebar row">
       <h1>${title}</h1><span class="count">${rows.length.toLocaleString()}</span>
-      ${section === 'biomes' ? html`<button class="btn" @click=${() => this.emit('add-biome')}>
-        ${icon('plus')}<span>Add biome</span></button>` : ''}
       <div class="segment">${tabs.map((label, i) => html`<button aria-pressed=${i === tab}
         @click=${() => this.change({ ...clearFilters, tab: i })}>${label}</button>`)}</div>
     </div>
@@ -93,8 +91,7 @@ export class PortalGallery extends EditorElement {
       renderItem: (entry, index) => entry ? this.card(entry, index) : html``,
     })}</div>` : html`<div class="empty">${icon(section === 'biomes' ? 'biomes' : 'search')}
       <h2>${total ? 'No matches' : `No ${section} in this pack`}</h2>
-      ${section === 'biomes' && !total ? html`<p>Run <code>/portal export</code> on your Paper server (or pass <code>--datapack</code> on the CLI) to include active custom biomes, or define one directly.</p>
-        <button class="btn primary" @click=${() => this.emit('add-biome')}>${icon('plus')} Add custom biome</button>` : ''}
+      ${section === 'biomes' && !total ? html`<p>Run <code>/portal export</code> on your Paper server (or pass <code>--datapack</code> on the CLI) to include active custom biomes.</p>` : ''}
       ${total ? html`<button class="btn" @click=${() => this.change(clearFilters)}>Clear filters</button>` : ''}
     </div>`}`
   }

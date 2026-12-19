@@ -33,8 +33,6 @@ export class PortalEditor extends EditorElement {
   @state() private dragging = false
   @state() private notification = ''
   @state() private draft: 'entry' | 'file' | undefined
-  @state() private addingBiome = false
-  @state() private newBiomeId = ''
 
   connectedCallback() {
     super.connectedCallback()
@@ -59,7 +57,7 @@ export class PortalEditor extends EditorElement {
   }
 
   private key = (e: KeyboardEvent) => {
-    if (!this.gallery || this.draft || this.addingBiome || this.loading) return
+    if (!this.gallery || this.draft || this.loading) return
     if (e.key === 'Escape') {
       if (this.drawer) this.hideDrawer()
       else if (this.current) this.select(-1)
@@ -172,25 +170,6 @@ export class PortalEditor extends EditorElement {
 
   private hideDrawer() { this.drawer = false }
 
-  private openAddBiome() {
-    this.newBiomeId = ''
-    this.addingBiome = true
-    void this.updateComplete.then(() => this.querySelector<HTMLInputElement>('#new-biome-id')?.focus())
-  }
-
-  private submitBiome(e: Event) {
-    e.preventDefault()
-    try {
-      const id = this.session.addBiome(this.newBiomeId)
-      this.addingBiome = false
-      this.refresh({ ...clearFilters, section: 'biomes', tab: 0 })
-      const index = this.gallery?.rows.findIndex(row => row.id === id) ?? -1
-      if (index >= 0) this.select(index)
-    } catch (error) {
-      this.notify(message(error))
-    }
-  }
-
   private select(index: number) {
     this.selection = index
     this.current = this.gallery?.rows[index]
@@ -270,7 +249,6 @@ export class PortalEditor extends EditorElement {
       <main>
         <portal-gallery class="catalog" ?inert=${!!this.current} .view=${g}
           @open-entry=${(e: CustomEvent<number>) => this.select(e.detail)}
-          @add-biome=${() => this.openAddBiome()}
           @filter-change=${(e: CustomEvent<Partial<Filters>>) => this.refresh(e.detail)}></portal-gallery>
         ${this.current ? this.editor(g) : ''}
       </main>
@@ -298,26 +276,6 @@ export class PortalEditor extends EditorElement {
         .apply=${(text: string) => this.session.applyJSON(text, entry)}
         @dismiss=${() => { this.draft = undefined }}
         @copy-text=${(e: CustomEvent<string>) => this.copy(e.detail)}></portal-json>` : nothing}
-      ${this.addingBiome ? html`<div class="shade" @click=${() => { this.addingBiome = false }}></div>
-        <dialog class="biome-dialog" open @keydown=${(e: KeyboardEvent) => { if (e.key === 'Escape') this.addingBiome = false }}>
-          <form @submit=${this.submitBiome}>
-            <div class="row"><h3>Add custom biome</h3><span class="spacer"></span>
-              <button type="button" class="tool" title="Close" @click=${() => { this.addingBiome = false }}>${icon('close')}</button>
-            </div>
-            <div class="biome-dialog-body">
-              <label class="field">Java biome identifier
-                <input id="new-biome-id" type="text" placeholder="my_datapack:crystal_caves" .value=${this.newBiomeId}
-                  @input=${(e: Event) => { this.newBiomeId = (e.target as HTMLInputElement).value }}>
-              </label>
-              <p class="hint">Define overrides for a custom server/datapack biome or a vanilla biome such as <code>minecraft:plains</code>.</p>
-            </div>
-            <div class="row">
-              <span class="spacer"></span>
-              <button type="button" class="btn" @click=${() => { this.addingBiome = false }}>Cancel</button>
-              <button type="submit" class="btn primary">${icon('plus')} Add biome</button>
-            </div>
-          </form>
-        </dialog>` : nothing}
       ${this.notification ? html`<div class="toast" role="status">${this.notification}</div>` : ''}
       ${this.dragging || this.loading ? html`<div class="overlay">${icon('package')}${this.loading ? 'Opening…' : 'Drop to open'}</div>` : ''}
     `
