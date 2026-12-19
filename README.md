@@ -24,8 +24,8 @@
 - `index.html` is the project homepage.
 - `assets/` contains the shared Portal logo, homepage illustration and feature icons. The build copies this folder to `build/assets/`.
 - `editor/` contains the Vite, Lit and TypeScript app served at [`/editor/`](https://portalmctool.github.io/editor/).
-  - `assets/` holds editor-specific images. The logo and other shared artwork live in the site's top-level `assets/`.
-  - `styles/index.css` loads the shared theme, base styles, start screen, workspace and biome styles in order.
+  - `src/assets/` holds editor-specific images. The logo and other shared artwork live in the site's top-level `assets/`.
+  - `src/styles/index.css` loads the shared theme, base styles, start screen, workspace and biome styles in order.
   - `src/app.ts` connects the editor features and handles navigation.
   - `src/project/` opens packs and handles file I/O. `src/config/` manages mapping rules, JSON editing and undo history.
   - `src/catalog/` builds the searchable gallery. `src/inspector/` handles entry editing and item and block previews.

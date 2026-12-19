@@ -1,7 +1,7 @@
 import { html, nothing } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 import { createBiomeRenderer, type BiomePalette } from './biome-visuals.ts'
-import sceneUrl from '../../assets/biome-scene.png'
+import sceneUrl from '../assets/biome-scene.png'
 import { unprefix } from '../catalog/catalog.ts'
 import { EditorElement } from '../ui/base.ts'
 
