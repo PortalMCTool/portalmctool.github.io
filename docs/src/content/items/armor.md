@@ -189,12 +189,20 @@ with a dyeable inventory icon.
 
 Portal reads `paletted_permutations` from vanilla and pack atlases. An item definition with a
 `trim_material` select can use a different recoloured sprite for each material, including darker
-variants. Pack textures and palettes override the vanilla files.
+variants. Pack textures and palettes override the vanilla files. When a plugin overrides a vanilla
+armor definition (`assets/minecraft/items/netherite_chestplate.json`...) to add `custom_model_data`
+entries, Portal leaves the unmodified vanilla `trim_material` fallback branches untouched so vanilla
+trimmed armor keeps its native 3D Bedrock appearance.
 
-When humanoid armor is worn, the controller uses Bedrock's trim texture if the client supplies it.
-Otherwise it uses the normal or dyed equipment texture. This requires the trim to reach the client
-through Geyser and has not been verified in game. Portal does not export custom Java pattern artwork
-to Bedrock's trim system.
+For custom humanoid armor (`head`, `chest`, `legs`, `feet`) whose definition does not list its own
+`trim_material` cases, Portal automatically generates trimmed inventory icons for every trim material
+in the loaded atlases (keeping the trim overlay undyed on dyeable armor icons). When worn, custom
+humanoid armor declares `minecraft:is_armor` and `minecraft:trimmable_armors` and maps its base armor
+texture to `textures.default` (`format_version` `1.20.60`, or `1.21.30` when dyeable) so Bedrock
+composites the stack's worn trim pattern over the custom armor texture. Give the item a vanilla armor
+`base_item` (`netherite_chestplate`, `leather_chestplate`...) so Geyser forwards the stack's trim
+component to Bedrock. Portal does not export custom Java trim pattern artwork to Bedrock's trim
+system.
 
 ## Limits
 
