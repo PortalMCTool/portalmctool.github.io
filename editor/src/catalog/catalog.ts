@@ -39,7 +39,28 @@ export interface Glyph {
   icon: string
 }
 
-export type Section = 'items' | 'blocks' | 'fonts'
+export interface BiomePrecipitation {
+  type: string
+  density: number
+}
+
+export interface Biome {
+  id: string
+  temperature?: number
+  downfall?: number
+  sky_color?: string
+  fog_color?: string
+  water_color?: string
+  water_fog_color?: string
+  water_fog_end_distance?: number
+  grass_color?: string
+  foliage_color?: string
+  dry_foliage_color?: string
+  precipitation?: BiomePrecipitation
+  standalone?: boolean
+}
+
+export type Section = 'items' | 'blocks' | 'fonts' | 'biomes'
 export type Entry = {
   id: string
   name: string
@@ -51,6 +72,7 @@ export type Entry = {
   | { kind: 'items'; item: Item; variant?: Variant }
   | { kind: 'models' | 'states'; block: Block; count: number }
   | { kind: 'fonts'; glyph: Glyph; count: number }
+  | { kind: 'biomes'; biome: Biome }
 )
 export type Collection = Record<Entry['kind'] | 'variants', Entry[]>
 
@@ -79,14 +101,22 @@ export function itemEntry(item: Item, variant?: Variant): Entry {
   return { kind: 'items', item, variant, ...describe(variant.model, variant.icon, subtitle, item.id) }
 }
 
+export function biomeEntry(biome: Biome): Entry {
+  return {
+    kind: 'biomes',
+    biome,
+    ...describe(biome.id, '', biome.standalone ? 'portal.json' : biome.id),
+  }
+}
+
 function requireFields(valid: unknown, file: string): asserts valid {
   if (!valid) throw new Error(`Invalid entry in ${file}.json. Try exporting the pack again.`)
 }
 const text = (s: unknown) => typeof s === 'string' && !!s
 
-export function catalog(items: Item[], blocks: Block[], fonts: Glyph[]): Collection {
-  if (![items, blocks, fonts].every(Array.isArray)) throw new Error('Expected three catalog arrays.')
-  const list: Collection = { items: [], variants: [], models: [], states: [], fonts: [] }
+export function catalog(items: Item[], blocks: Block[], fonts: Glyph[], biomes: Biome[] = []): Collection {
+  if (![items, blocks, fonts, biomes].every(Array.isArray)) throw new Error('Expected catalog arrays.')
+  const list: Collection = { items: [], variants: [], models: [], states: [], fonts: [], biomes: [] }
   for (const item of items) {
     requireFields(text(item.id) && text(item.icon) && Array.isArray(item.variants)
       && item.variants.every(v => text(v.model) && text(v.icon))
@@ -131,6 +161,10 @@ export function catalog(items: Item[], blocks: Block[], fonts: Glyph[]): Collect
     const name = code(glyph.char)
     list.fonts.push({ kind: 'fonts', glyph, count: counts.get(glyph.char)!,
       ...describe(glyph.font, glyph.icon, glyph.font, name + ' ' + glyph.char), name })
+  }
+  for (const biome of biomes) {
+    requireFields(text(biome.id), 'biomes')
+    list.biomes.push(biomeEntry(biome))
   }
   return list
 }

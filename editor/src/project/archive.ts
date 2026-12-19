@@ -1,6 +1,6 @@
 import { BlobReader, BlobWriter, TextWriter, ZipReader, configure, type FileEntry } from '@zip.js/zip.js'
-import { catalog, type Manifest } from './catalog.ts'
-import { parseConfig } from './config.ts'
+import { catalog, type Manifest } from '../catalog/catalog.ts'
+import { parseConfig } from '../config/config.ts'
 
 configure({ useWebWorkers: false, maxWorkers: 4 })
 const limit = 64 * 1024 * 1024
@@ -61,8 +61,9 @@ export async function openProject(blob: Blob) {
       throw Error('Unsupported Portal archive. Expected format version 1.')
     }
     const config = parseConfig(await read('portal.json'))
+    const biomes = files.has('biomes.json') ? JSON.parse(await read('biomes.json')) : []
     const entries = catalog(JSON.parse(await read('items.json')),
-      JSON.parse(await read('blocks.json')), JSON.parse(await read('fonts.json')))
+      JSON.parse(await read('blocks.json')), JSON.parse(await read('fonts.json')), biomes)
     return { manifest, config, entries, images: new Images(files), close: () => zip.close() }
   } catch (error) {
     await zip.close()

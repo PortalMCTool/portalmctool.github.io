@@ -24,6 +24,7 @@ With `geyser.install: true` and a known Geyser folder, every successful conversi
 | `<pack name>.mcpack` | `packs/<pack name>.mcpack` |
 | `items_mapping.json` | `custom_mappings/portal_items.json` |
 | `blocks_mapping.json` ([custom blocks](../content/blocks.md)) | `custom_mappings/portal_blocks.json` |
+| `biomes_mapping.json` ([custom biomes](../content/biomes.md)) | `custom_mappings/portal_biomes.json` |
 | `portal_displays.yml` (ItemsAdder or Nexo trident projectiles) | `extensions/geyserdisplayentity/Mappings/portal_displays.yml` |
 | `locales/<locale>.json` ([languages](../content/languages.md)) | `locales/overrides/<locale>.json` (merged with existing manual keys) |
 

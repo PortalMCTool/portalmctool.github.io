@@ -1,6 +1,7 @@
-import { unprefix, type Entry, type Glyph } from './catalog.ts'
+import { biomeEntry, unprefix, type Entry, type Glyph } from '../catalog/catalog.ts'
 
 export type Options = Record<string, unknown>
+export type UpdateOptions = (patch: Options) => void
 export type Pair = [number, number]
 
 export function object(value: unknown): Options {
@@ -59,6 +60,15 @@ export function parseConfig(source: string) {
   for (const group of [get(items, 'modern'), get(blocks, 'models'), get(blocks, 'states')]) {
     Object.values(group ?? {}).forEach(object)
   }
+  const biomes = get(config, 'biomes') ?? {}
+  for (const [biomeKey, value] of Object.entries(biomes)) {
+    if (biomeKey !== '*' && !/^(?:[a-z0-9._-]+:)?[a-z0-9._/-]*\*?$/.test(biomeKey)
+      || (biomeKey.includes('*') && !biomeKey.endsWith('*'))
+      || (!biomeKey.endsWith('*') && !/^(?:[a-z0-9._-]+:)?[a-z0-9._/-]+$/.test(biomeKey))) {
+      throw Error('Expected biomes → biome ID (namespace:path) or pattern ending in *.')
+    }
+    object(value)
+  }
   const fonts = get(config, 'fonts') ?? {}
   for (const [font, value] of Object.entries(fonts)) {
     if (font !== '*' && !/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(font)) {
@@ -99,8 +109,10 @@ function patterns(group: Options, strip = false) {
   const prefixes: [string, string][] = []
   for (const key of Object.keys(group)) {
     const id = strip ? unprefix(key) : key
-    if (id.endsWith('*')) prefixes.push([id.slice(0, -1), key])
-    else exact.set(!strip && !id.includes(':') ? 'minecraft:' + id : id, key)
+    if (id.endsWith('*')) {
+      const prefix = !strip && id !== '*' && !id.includes(':') ? 'minecraft:' + id.slice(0, -1) : id.slice(0, -1)
+      prefixes.push([prefix, key])
+    } else exact.set(!strip && !id.includes(':') ? 'minecraft:' + id : id, key)
   }
   prefixes.sort(([a], [b]) => b.length - a.length)
   return (id: string) => {
@@ -116,6 +128,29 @@ function matching(group: Options, path: string[], key: string, rule?: string) {
   return { path: [...path, key], exact, rule, options: options ?? {}, shadow: undefined as string | undefined }
 }
 
+export function normalizeBiomeId(raw: string) {
+  const text = raw.trim()
+  if (!text) return undefined
+  const normalized = text.includes(':') ? text : 'minecraft:' + text
+  return /^[a-z0-9._-]+:[a-z0-9._/-]+$/.test(normalized) ? normalized : undefined
+}
+
+export function biomeEntries(discovered: Entry[], config: Options): Entry[] {
+  const biomes = get(config, 'biomes')
+  if (!biomes) return discovered
+  const known = new Set(discovered.map(e => e.id))
+  const extra: Entry[] = []
+  for (const key of Object.keys(biomes)) {
+    if (key.includes('*')) continue
+    const id = normalizeBiomeId(key)
+    if (id && !known.has(id)) {
+      known.add(id)
+      extra.push(biomeEntry({ id, standalone: true }))
+    }
+  }
+  return extra.length ? [...discovered, ...extra] : discovered
+}
+
 export function resolver(config: Options) {
   const items = get(config, 'items') ?? {}
   const modern = get(items, 'modern') ?? {}
@@ -126,13 +161,19 @@ export function resolver(config: Options) {
   const models = get(blocks, 'models') ?? {}
   const fonts = get(config, 'fonts') ?? {}
   const allFonts = get(fonts, '*') ?? {}
+  const biomes = get(config, 'biomes') ?? {}
   const matchItem = patterns(modern)
   const matchModel = patterns(models, true)
+  const matchBiome = patterns(biomes)
   const stateRules = Object.keys(states).map(key => ({ key, ...stateParts(key) }))
     .sort((a, b) => b.props.length - a.props.length)
 
   return (entry: Entry) => {
     const { id } = entry
+    if (entry.kind === 'biomes') {
+      const { key, rule } = matchBiome(entry.biome.id)
+      return matching(biomes, ['biomes'], key, rule)
+    }
     if (entry.kind === 'fonts') {
       const { font, char } = entry.glyph
       const group = get(fonts, font) ?? {}

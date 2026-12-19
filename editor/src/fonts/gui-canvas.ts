@@ -1,9 +1,9 @@
 import { html, type PropertyValues } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
-import type { Glyph } from '../catalog.ts'
-import type { Gui, Pair } from '../config.ts'
-import { icon } from '../icons.ts'
-import { PackImage } from './pack-image.ts'
+import type { Glyph } from '../catalog/catalog.ts'
+import type { Gui, Pair } from '../config/config.ts'
+import { icon } from '../ui/icons.ts'
+import { PackImage } from '../ui/pack-image.ts'
 
 type Drag = { x: number; y: number; start: Pair; pan: boolean }
 

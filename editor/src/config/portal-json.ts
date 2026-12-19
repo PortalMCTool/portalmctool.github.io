@@ -1,7 +1,7 @@
 import { html } from 'lit'
 import { customElement, property, state, query } from 'lit/decorators.js'
-import { EditorElement } from './base.ts'
-import { icon } from '../icons.ts'
+import { EditorElement } from '../ui/base.ts'
+import { icon } from '../ui/icons.ts'
 
 @customElement('portal-json')
 export class PortalJson extends EditorElement {
