@@ -47,6 +47,7 @@ The plugin handles this automatically for conversions it runs.
 - Keep the lore visible for named styles. An unknown style or hidden lore gets no marker.
   If the item has no lore, Portal adds a marker line to the outgoing packet. Some clients may
   leave space for that line.
-- Portal uses nine-slice borders and stretches the inner region. Tiling, animated sprites,
-  native bundle previews and automatic positioning near screen edges can differ from Java.
-  The hotbar item name is separate from the inventory tooltip.
+- Portal uses nine-slice borders and stretches the inner region, converting `.png.mcmeta`
+  `animation` frames on backgrounds and frames into Bedrock UI flipbooks (stepped without
+  `interpolate` frame blending). Tiling, native bundle previews and automatic positioning near
+  screen edges can differ from Java. The hotbar item name is separate from the inventory tooltip.
