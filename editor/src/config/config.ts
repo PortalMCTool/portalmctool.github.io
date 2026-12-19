@@ -37,9 +37,19 @@ export function guiOptions(glyph: Glyph, options: Options) {
   const gui = object(options.gui ?? {})
   const h = Math.max(1, glyph.height)
   const width = Math.max(1, Math.round(glyph.region[2] / glyph.region[3] * h))
+  const auto = glyph.auto_gui
+  const autoDetected = auto?.detected === true
+  const defaultOffset: Pair = auto?.offset ?? [Math.round((176 - width) / 2), 17 - glyph.ascent]
+  const defaultRows = auto?.rows ?? 3
   return {
-    enable: gui.enable === true, rows: Number(gui.rows ?? 3), hide_title: gui.hide_title === true,
-    offset: (gui.offset ?? [0, 0]) as Pair, size: (gui.size ?? [width, h]) as Pair,
+    enable: typeof gui.enable === 'boolean' ? gui.enable : (autoDetected && options.exclude !== true),
+    autoDetected,
+    autoRows: !('rows' in gui),
+    rows: typeof gui.rows === 'number' ? gui.rows : defaultRows,
+    autoOffset: !('offset' in gui),
+    offset: (Array.isArray(gui.offset) ? gui.offset : defaultOffset) as Pair,
+    hide_title: gui.hide_title === true,
+    size: (gui.size ?? [width, h]) as Pair,
   }
 }
 

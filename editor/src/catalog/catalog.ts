@@ -29,6 +29,12 @@ export interface Block {
   provider?: object
 }
 
+export interface AutoGuiHint {
+  detected: boolean
+  rows: number
+  offset: [number, number]
+}
+
 export interface Glyph {
   font: string
   char: string
@@ -37,6 +43,7 @@ export interface Glyph {
   texture: string
   region: [number, number, number, number]
   icon: string
+  auto_gui?: AutoGuiHint
 }
 
 export interface BiomePrecipitation {

@@ -303,15 +303,20 @@ under `*`. A flat character key directly under `fonts` is invalid.
           "size": [192, 170],
           "hide_title": false
         }
+      },
+      "\uE002": {
+        "gui": { "enable": false }
       }
     },
     "minecraft:uniform": {
-      "\uE000": { "gui": { "enable": true, "rows": 6 } },
+      "\uE000": { "gui": { "enable": true } },
       "\uE201": { "exclude": false }
     }
   }
 }
 ```
+
+Omit `rows` and `offset` inside `gui` to use **Auto** row sizing (1–6 rows) and **Auto** offset (`y = 17 - ascent`, dynamic `x` from chest titles on Paper). Set `{"gui": {"enable": false}}` to stop an auto-detected bitmap from being converted as a chest background.
 
 **Enabling GUI always forces exclusion from the font sheet**, even with `"exclude": false` or
 no `exclude` field. Portal uses the font of the character in the Java chest title to select the background.

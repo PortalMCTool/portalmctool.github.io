@@ -102,28 +102,46 @@ shows the extra detail; Bedrock cannot on a free sheet. `scaling` decides what t
 
 ## Chest backgrounds
 
-1. Open the exported `.portal` file in the [editor](https://portalmctool.github.io/editor/).
-2. In **Fonts**, select the Java bitmap used in the menu title and turn on **Use as GUI background**.
-3. Match **Chest rows** to the actual menu. Adjust size and offset against the slot guides.
+Portal automatically detects oversized chest GUI bitmaps and aligns them without manual rules:
+
+- **Auto detection:** Large bitmap glyphs whose vertical span (`13 - ascent`) overlaps the chest panel and
+  whose pixels or asset names match container artwork are promoted to chest backgrounds automatically
+  (never touching regular emojis or rank badges).
+- **Auto rows:** By default a background is registered for both small (1–3) and large (4–6) chests and adapts
+  to the actual row count opened by the server.
+- **Auto offset:** Vertically, `Y = 17 - ascent` aligns Java's chest slot grid (`y = 17`) with Bedrock
+  Classic's slot grid (`y = 21`). Horizontally, the Paper plugin reads the live `OPEN_WINDOW` container title
+  (summing negative-space and glyph advances from `x = 8` before negative spaces are removed) and passes the
+  exact pixel shift (`-256` to `+255`) to Bedrock through hidden private-use bit markers. Without the Paper
+  plugin, Bedrock falls back to centering the visible artwork across the 176 px panel.
+
+To review, disable a false positive, or fine-tune a background manually:
+
+1. Open the exported `.portal` file in the [editor](https://portalmctool.github.io/editor/) and switch to
+   **Fonts → GUI**.
+2. Turn **Use as GUI background** off to exclude a false positive (`"gui": { "enable": false }`), or turn it
+   on for a custom glyph that was not auto-detected.
+3. Keep **Chest rows** and **Offset** on **Auto**, or switch either dropdown to a custom value (use **Preview
+   grid** while in Auto rows to inspect 1–6 row slot guides).
 4. Export [`portal.json`](config.md#fonts) and convert the **original Java pack** with that config.
-   Keep the marker character in the menu title sent to Bedrock.
 
 Portal writes `ui/chest_screen.json` and a PNG per selected character under `textures/ui/portal/`.
 The marker selects Classic layout for matching chests, including on clients using Pocket UI.
 Ordinary chests keep the player's UI profile. Only one background marker should appear in a title.
 Portal draws the image over the vanilla panel and slot backgrounds. Leave areas transparent
-where you want the original grid to show through, including the player inventory and hotbar.
+where you want the original grid to show through, including the player inventory and hotbar
+(Bedrock Classic's gap between chest slots and player inventory is 2 px shorter than Java's).
 Items, selection highlights, titles and the close button stay above the image.
 
 | Setting | Meaning |
 |---|---|
-| `rows` | 1–6, default 3. Small chests use 1–3 and large chests use 4–6. This changes the layout only. |
-| `offset` | `[x, y]` from the panel's top left in GUI pixels. Positive values move right and down. Default `[0, 0]`. |
+| `rows` | Optional (`1`–`6`). Omitted (**Auto**) adapts to 1–6 rows at runtime. Setting a fixed value locks the layout to that row count. |
+| `offset` | Optional `[x, y]` from the panel's top left in GUI pixels. Omitted (**Auto**) uses `y = 17 - ascent` and dynamic `x` from the container title on Paper (or centered static fallback). Setting `[x, y]` locks a fixed position. |
 | `size` | `[width, height]` in GUI pixels. By default Portal uses the Java bitmap height and keeps the cell's aspect ratio. Transparent margins count. |
-| `hide_title` | Defaults to `false`. Portal removes the marker and keeps the remaining title. Set to `true` to hide the title. |
+| `hide_title` | Defaults to `false`. Portal removes the marker (and any hidden offset bits) and keeps the remaining title. Set to `true` to hide the title. |
 
 The Classic panel is 176 pixels wide and `112 + 18 × rows` pixels tall. The first slot starts at
-`[7, 21]`. Java negative-space glyphs and ascent do not determine the background position.
+`[7, 21]`.
 
 Each rule applies to one font and character. If `minecraft:default` and `minecraft:uniform`
 both define `U+E000`, they can have different backgrounds. Set the font on the character in the
@@ -134,5 +152,5 @@ Disabling font conversion also disables these backgrounds.
 
 ## Not converted
 
-- Automatic menu detection, non-chest screens and layouts assembled from multiple background characters.
+- Non-chest container screens (anvils, furnaces, crafting tables) and layouts assembled from multiple layered background characters in one title.
 - TrueType fonts (`ttf`), `unihex` and `legacy_unicode` providers, and characters above `U+FFFF`.

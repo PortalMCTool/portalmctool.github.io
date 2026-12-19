@@ -2,8 +2,9 @@ import type { Project } from '../project/archive.ts'
 import type { Entry, Section } from './catalog.ts'
 import { biomeEntries, type resolver, type Options } from '../config/config.ts'
 
-function status(options: Options, configured: boolean) {
-  if ((options.gui as Options | undefined)?.enable) return 'GUI'
+function status(options: Options, configured: boolean, autoGui = false) {
+  const gui = options.gui as Options | undefined
+  if (gui?.enable === true || (gui?.enable === undefined && autoGui && !options.exclude)) return 'GUI'
   if (options.exclude) return 'Excluded'
   return configured ? 'Configured' : 'Default'
 }
@@ -16,7 +17,8 @@ function stateOf(entry: Entry, resolve: Resolve, config: Options) {
     const models = (config.blocks as Options).models as Options
     return status(models[match.shadow] as Options, true)
   }
-  return status(match.options, !!match.rule)
+  const autoGui = entry.kind === 'fonts' && entry.glyph.auto_gui?.detected === true
+  return status(match.options, !!match.rule, autoGui)
 }
 
 export interface Filters {

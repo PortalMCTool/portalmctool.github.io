@@ -54,17 +54,22 @@ test('same character in separate fonts keeps independent GUI options and exclusi
     'minecraft:uniform': { [glyph.char]: { exclude: true } },
   } })))
   session.changeGui(first, { enable: true })
+  assert.equal(JSON.parse(session.json()).fonts[glyph.font][glyph.char].gui.rows, undefined)
+  assert.equal(JSON.parse(session.json()).fonts[glyph.font][glyph.char].gui.offset, undefined)
   session.changeGui(first, { offset: [-8, 2] })
   session.changeGui(second, { enable: true, rows: 6 })
   session.patch(second, { exclude: false })
   assert.equal(session.resolve(first).options.exclude, true)
   assert.equal(session.resolve(second).options.exclude, true)
   assert.deepEqual(session.resolve(first).options.gui, {
-    enable: true, extra: 'keep', rows: 3, offset: [-8, 2], size: [192, 170], hide_title: false,
+    enable: true, extra: 'keep', offset: [-8, 2], size: [192, 170], hide_title: false,
   })
   const saved = JSON.parse(session.json()).fonts
-  assert.equal(saved[glyph.font][glyph.char].gui.rows, 3)
+  assert.equal(saved[glyph.font][glyph.char].gui.rows, undefined)
   assert.equal(saved['minecraft:uniform'][glyph.char].gui.rows, 6)
+  assert.equal(saved['minecraft:uniform'][glyph.char].gui.offset, undefined)
+  session.changeGui(first, { autoOffset: true })
+  assert.equal(JSON.parse(session.json()).fonts[glyph.font][glyph.char].gui.offset, undefined)
   session.applyJSON('{"format_version":1}')
   session.undo()
   session.changeGui(second, { enable: false })
@@ -73,6 +78,30 @@ test('same character in separate fonts keeps independent GUI options and exclusi
   session.changeGui(first, { enable: false })
   assert.equal(session.resolve(first).options.exclude, false)
   assert.equal(session.canRedo, false)
+})
+
+test('auto-detected GUI glyphs default to enabled with auto rows and offset and can be disabled', () => {
+  const autoGlyph: Glyph = {
+    ...glyph, char: '\uE101', auto_gui: { detected: true, rows: 4, offset: [-40, 4] },
+  }
+  const { fonts: [autoEntry] } = catalog([], [], [autoGlyph])
+  const session = new EditorSession({})
+  // Out of the box, no JSON override is written yet.
+  assert.deepEqual(session.resolve(autoEntry).options, {})
+  // Dragging or customizing offset writes explicit override; switching back to Auto clears offset.
+  session.changeGui(autoEntry, { offset: [-38, 4] })
+  assert.deepEqual(JSON.parse(session.json()).fonts[autoGlyph.font][autoGlyph.char].gui, {
+    enable: true, offset: [-38, 4], size: [192, 170], hide_title: false,
+  })
+  session.changeGui(autoEntry, { autoOffset: true })
+  assert.equal(JSON.parse(session.json()).fonts[autoGlyph.font][autoGlyph.char].gui.offset, undefined)
+  // Toggling off writes gui.enable = false and unlocks exclude without leaving exclude = true stuck.
+  session.changeGui(autoEntry, { enable: false })
+  assert.deepEqual(JSON.parse(session.json()).fonts[autoGlyph.font][autoGlyph.char], {
+    gui: { enable: false, size: [192, 170], hide_title: false },
+  })
+  session.reset(autoEntry)
+  assert.deepEqual(session.config, {})
 })
 
 test('font fallback is per character, an exact rule wins whole and reset restores the fallback', () => {

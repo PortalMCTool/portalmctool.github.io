@@ -1,4 +1,4 @@
-import { html } from 'lit'
+import { html, type PropertyValues } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 import { biomeFields, biomePreview } from '../biomes/biome-editor.ts'
 import { itemEntry, type Entry } from '../catalog/catalog.ts'
@@ -18,6 +18,14 @@ export class PortalInspector extends EditorElement {
   @property({ attribute: false }) entry!: Entry
   @property({ attribute: false }) match!: Match
   @state() private legacyPreview = 0
+  @state() private previewRows?: number
+
+  protected willUpdate(changed: PropertyValues<this>) {
+    super.willUpdate(changed)
+    if (changed.has('entry')) {
+      this.previewRows = undefined
+    }
+  }
 
   protected render() {
     const { project, config, entry, match } = this
@@ -30,7 +38,9 @@ export class PortalInspector extends EditorElement {
     }
     const opts = match.options
     const glyph = entry.kind === 'fonts' ? entry.glyph : undefined
-    const gui = glyph && guiOptions(glyph, opts)
+    const baseGui = glyph && guiOptions(glyph, opts)
+    const gui = baseGui && baseGui.autoRows && this.previewRows !== undefined
+      ? { ...baseGui, rows: this.previewRows } : baseGui
     const commit = (values: Partial<Gui>) => this.emit('change-gui', values)
     const provider = entry.kind === 'items' ? entry.item.variants[variant]?.provider
       : entry.kind === 'states' ? entry.block.provider : undefined
@@ -55,12 +65,13 @@ export class PortalInspector extends EditorElement {
         ${match.shadow ? html`<p class="warn">Model rule <code>${match.shadow}</code> takes priority over this state.</p>` : ''}
         ${!match.exact && match.rule ? html`<p class="hint">Matches <code>${match.rule}</code>. Editing creates an exact override.</p>` : ''}
         ${gui ? toggle('Use as GUI background', gui.enable, enable => commit({ enable })) : ''}
-        ${toggle('Exclude', !!opts.exclude, exclude => patch({ exclude }), gui?.enable)}
+        ${gui?.autoDetected && !match.exact ? html`<p class="hint">Auto-detected as a chest GUI background.</p>` : ''}
+        ${toggle('Exclude', !!opts.exclude || !!gui?.enable, exclude => patch({ exclude }), gui?.enable)}
         ${gui?.enable ? html`<p class="hint">GUI backgrounds are excluded from the bitmap font.</p>` : ''}
       </section>
       ${entry.kind === 'items' ? itemFields(entry.item, opts, object(config.items ?? {}), patch, !!entry.variant)
         : entry.kind === 'biomes' ? biomeFields(entry.biome, opts, patch)
-        : entry.kind === 'fonts' && gui ? fontFields(entry, gui, commit)
+        : entry.kind === 'fonts' && gui ? fontFields(entry, gui, commit, rows => { this.previewRows = rows })
         : blockFields(opts, patch)}
       <section>
         <button class="btn full" @click=${() => this.emit('edit-json')}>${icon('braces')} Entry JSON</button>

@@ -82,18 +82,34 @@ export class EditorSession {
     if (entry.kind !== 'fonts') return
     const { options, path } = this.resolve(entry)
     const gui = guiOptions(entry.glyph, options)
-    const next = { ...object(options.gui ?? {}), ...gui, ...values }
-    const enable = next.enable
+    const raw = { ...object(options.gui ?? {}) }
+    const enable = values.enable ?? gui.enable
+    raw.enable = enable
+    if (enable) {
+      if (values.autoRows === true) delete raw.rows
+      else if (values.rows !== undefined || values.autoRows === false) raw.rows = values.rows ?? gui.rows
+
+      if (values.autoOffset === true) delete raw.offset
+      else if (values.offset !== undefined || values.autoOffset === false) raw.offset = values.offset ?? gui.offset
+
+      if (values.size !== undefined || !('size' in raw)) raw.size = values.size ?? gui.size
+      if (values.hide_title !== undefined || !('hide_title' in raw)) raw.hide_title = values.hide_title ?? gui.hide_title
+    }
     if (gui.enable === enable) {
-      this.patch(entry, { gui: next })
+      this.edit(entry, { gui: raw, ...(enable ? { exclude: true } : {}) }, false)
       return
     }
     const exclusions = new Map(this.current.exclusions)
     const key = JSON.stringify(path)
-    const exclude = enable ? true : exclusions.get(key)
-    if (enable) exclusions.set(key, options.exclude)
-    else exclusions.delete(key)
-    this.edit(entry, { gui: next, exclude }, false, exclusions)
+    let exclude: unknown
+    if (enable) {
+      exclusions.set(key, options.exclude)
+      exclude = true
+    } else {
+      exclude = exclusions.has(key) ? exclusions.get(key) : (gui.autoDetected ? undefined : options.exclude)
+      exclusions.delete(key)
+    }
+    this.edit(entry, { gui: raw, exclude }, false, exclusions)
   }
 
   patch(entry: Entry, values: Options) {

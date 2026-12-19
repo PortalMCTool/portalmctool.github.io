@@ -57,7 +57,7 @@ no provider hooks at all.
 - Arbitrary `builtin/entity` models without a supported special renderer.
 - Tint sources of items such as potion colours. See [Dye](content/items/armor.md#dye) for `minecraft:dye`,
   and [Blocks](content/blocks.md#tint) for the grass, foliage and water colours of blocks.
-- Automatic menu detection and non-chest backgrounds. [Chest backgrounds](content/fonts.md#chest-backgrounds) require a configured bitmap marker.
+- Non-chest GUI backgrounds (anvils, furnaces, crafting tables) and chest menus assembled from multiple layered background glyphs in one title. [Chest backgrounds](content/fonts.md#chest-backgrounds) are detected heuristically and can be overridden or disabled in `portal.json`.
 - TrueType and unihex fonts, characters above `U+FFFF`.
 
 ## Armor
