@@ -94,8 +94,25 @@ plugins/Portal/
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack
 ├── cache/                  # vanilla assets, one <version>.v2.zip per Minecraft version
+├── metrics.json            # last input size bucket and format when bStats is enabled
 └── download/pack.zip       # the last pack downloaded from a link
 ```
 
 The `.mcpack` is named after `convert.name` in lower case, with `_` for spaces and other characters:
 `Portal Pack` gives `portal_pack.mcpack`.
+
+## Metrics
+
+The Paper plugin uses [bStats](https://bstats.org/docs/server-owners). Alongside the standard server
+and plugin statistics, Portal reports two values from the last successful conversion on this server.
+
+- **Input pack size** groups the ZIP size (including downloaded ZIPs) or the total size of indexed files
+  in the input folder into MiB ranges. Extra provider folders are excluded.
+- **Pack format** uses the highest known major format declared in `pack.mcmeta`, or `Unknown` when
+  no known format matches. The command's `--version` option does not change this value.
+
+Portal caches these two values in `plugins/Portal/metrics.json` across restarts. Failed conversions and
+editor exports leave them unchanged. Neither chart includes pack names, URLs, paths or file contents.
+
+To disable bStats for all plugins using its shared configuration, set `enabled: false` in
+`plugins/bStats/config.yml` and restart the server.
