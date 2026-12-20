@@ -149,4 +149,3 @@ Restart Geyser and reconnect for a changed extension, pack, registry or mapping.
 | `Missing full Portal pack` | Install a matching full pack before the overlay, or convert a single pack with `portal` or `full`. |
 | Incompatible schema, identifiers or rig | Rebuild the base and overlays with the same converter version as the extension. Move obsolete copies out of `packs/` and reconnect. |
 | Vanilla displays work but a custom item is missing | Match `items_mapping.json` to the same conversion as the pack. Check the provider and item model. Portal can hide unmapped paper carriers. For custom blocks check `blocks_mapping.json`. |
-| Old test models appear | Check the Geyser log for legacy probe mode. Set `enabled=false` in `extensions/portal/display-probe.properties` and restart. |
