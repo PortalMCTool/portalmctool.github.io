@@ -13,7 +13,7 @@ icon: lucide/blocks
 | `icon-render` | `portal-icon-render` | A software renderer that draws a model as a Java inventory slot would (`IconRenderer`). No window, deterministic, thread-safe. |
 | `core` | `portal-core` | The converter: reading packs, vanilla assets, models and textures, building items, writing the Bedrock pack, fonts, languages, sounds, `.mcpack`. |
 | `plugin-paper` | not published | The Paper plugin `Portal`: config, `/portal`, Geyser install, text rewriting with PacketEvents. Ships as `Portal-<version>.jar`. |
-| `extension-geyser` | not published | The Geyser extension `Portal-Geyser`: custom crossbow charge timing, custom elytra textures, and display pitch sync. Ships as `Portal-Geyser-<version>.jar`. |
+| `extension-geyser` | not published | The Geyser extension `Portal-Geyser`: custom crossbow charge timing, custom elytra textures and [item and block displays](../plugin/displays.md). Ships as `Portal-Geyser-<version>.jar`. |
 
 ```mermaid
 flowchart LR

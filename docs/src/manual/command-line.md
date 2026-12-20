@@ -87,6 +87,7 @@ Exporting a catalog does not install a pack or change the conversion output. Use
 |---|---|---|
 | `<pack>` | required | A zip, a folder or an `https://` link (Dropbox and Google Drive share links work; it is saved in `<out>/download/`). `--pack <pack>` also works. |
 | `--config <name\|path>` | the pack's `portal.json` | The [content config](../content/config.md): `content_configs/<name>.json` in the repository root, or a file path. Replaces the pack's `portal.json`; without either nothing is excluded or mapped. |
+| `--displays <mode>` | pack setting or `auto` | [Display resources](../plugin/displays.md#choose-a-mode). Choose `portal`, `full`, `overlay`, `gde` or `off`. |
 | `--overlay <dir>` | none | Read a pack folder below the pack, for files it does not have (repeatable). This is what the plugin does with `contents/*/resourcepack` of ItemsAdder. |
 | `--datapack <dir\|zip>` | none | Scan a datapack folder or ZIP for `data/<namespace>/worldgen/biome/*.json` definitions (repeatable). See [Biomes](../content/biomes.md). |
 | `--version <v>` | from `pack_format` | Minecraft version, for example `1.21.4`: vanilla assets and overlays. |
@@ -113,6 +114,11 @@ Mapping, exclusion and item options are set in a content config (`items.modern`,
 `items.base_item`), not on the command line.
 
 ## Output
+
+With Portal displays enabled, the display table is inside the `.mcpack`. Install the matching
+[Portal-Geyser extension](../plugin/installation.md#geyser-extension) and the generated files together.
+`--displays overlay` requires a full display pack. The separate `--overlay <dir>` option adds Java input assets.
+Only the Paper plugin creates `display-bundle.json` for checked [GDE migration](../plugin/display-migration.md).
 
 ```text
 output_test/convert/

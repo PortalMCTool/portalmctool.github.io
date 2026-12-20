@@ -51,9 +51,13 @@ To build it yourself, see [Building and testing](../developer/building.md):
 
 ## Geyser extension
 
-The extension synchronizes the charge time of custom crossbows and selects
-[custom elytra wings](../content/items/armor.md#elytra) for each player. With GeyserDisplayEntity installed,
-it also synchronizes the angle of ItemsAdder tridents in flight and after impact.
+Portal-Geyser renders [item and block displays](displays.md), synchronizes custom crossbow charge
+times and selects [custom elytra wings](../content/items/armor.md#elytra) for each player.
+
+!!! warning "Use one display renderer"
+
+    Portal-Geyser disables itself when GeyserDisplayEntity is installed. Follow
+    [Migrate from GDE](display-migration.md) to keep your previous settings.
 
 Download `Portal-Geyser-<version>.jar` from the same [release](https://github.com/PortalMCTool/Portal/releases)
 as the Paper plugin. For a development build, open a successful
@@ -68,7 +72,8 @@ To build locally, use JDK 25. The build uses Geyser 2.12.1-SNAPSHOT.
 ```
 
 Put the extension JAR in the `extensions/` directory of the Geyser instance that serves Bedrock players,
-including when Geyser runs on Velocity or BungeeCord. The extension runs without a configuration file.
+including when Geyser runs on Velocity, BungeeCord or standalone. For displays, require resource packs
+in Geyser's [gameplay settings](displays.md#install-on-a-new-server).
 Convert the pack again with the updated converter, install the new pack and mapping in Geyser, then
 restart Geyser to load the extension. Crossbow pull stages use the vanilla 25-tick duration when the
 extension is absent.
@@ -86,7 +91,8 @@ plugins/Portal/
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
 │   ├── blocks_mapping.json # the Geyser block mapping (when the pack has custom blocks)
 │   ├── locales/            # Geyser <locale>.json overrides (when the pack has lang files)
-│   ├── portal_displays.yml # GeyserDisplayEntity mapping for ItemsAdder or Nexo tridents, when present
+│   ├── display-bundle.json # checksums for offline migration with a full display pack
+│   ├── portal_displays.yml # projectile mappings in legacy gde mode only
 │   ├── font_remap.json     # a copy of the remap, to carry to another server
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack

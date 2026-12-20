@@ -10,6 +10,7 @@ What Portal converts today, and how far:
 | | Content | Status | |
 |---|---|---|---|
 | :lucide-sword: | [Items](items/index.md) | :lucide-circle-check:{ .ok } Supported | 1.21.4+ item definitions and `custom_model_data` overrides; 3D models, sprites, animated textures, using and charging states. |
+| :lucide-armchair: | [Display entities](../plugin/displays.md) | :lucide-circle-alert:{ .partial } Partly | Portal-Geyser renders item and block displays, including furniture and custom tridents. |
 | :lucide-smile: | [Fonts & Emoji](fonts.md) | :lucide-circle-check:{ .ok } Supported | Bitmap fonts become Bedrock glyph sheets. Moved glyphs need the [plugin](../plugin/index.md) to show. |
 | :lucide-message-square: | [Item tooltips](tooltips.md) | :lucide-circle-alert:{ .partial } Partly | Custom default and per-item frames. Named styles need the Paper plugin. |
 | :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. Some vanilla sounds the Bedrock client plays by itself cannot be replaced. |

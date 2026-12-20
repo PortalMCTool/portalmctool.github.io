@@ -50,6 +50,7 @@ Follow the pages in order the first time:
    in chat. By default, `/portal convert ia` or `/portal convert nexo` uses that plugin's pack and metadata.
    For a merged pack, use `/portal convert pack.zip --providers ia,nexo` to read [both plugins](usage.md#providers).
    Use `/portal convert pack.zip --providers datapack` to read [datapack item metadata](configuration.md#datapacks).
-5. Run `/geyser reload` (or restart) so Geyser loads the new pack and mapping.
+5. For [display entities](displays.md), install the matching Portal-Geyser extension and require resource
+   packs. Restart Geyser and reconnect to load the new files.
 
 Can't install a plugin? See [Manual convert](../manual/index.md) for what you lose.

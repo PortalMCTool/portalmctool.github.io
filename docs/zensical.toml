@@ -23,6 +23,8 @@ nav = [
     "plugin/usage.md",
     "plugin/configuration.md",
     "plugin/geyser.md",
+    "plugin/displays.md",
+    "plugin/display-migration.md",
     "plugin/troubleshooting.md",
   ] },
   { "Manual convert" = [

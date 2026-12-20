@@ -28,6 +28,8 @@ flowchart LR
   characters Bedrock players receive so they show the right picture.
 - **Sounds**: new sounds and changed vanilla sounds of the pack's `sounds.json`, with their audio files.
 - **Languages**: `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied.
+- **[Display entities](plugin/displays.md)** let Bedrock players see furniture, floating items and display
+  blocks through Portal-Geyser.
 - **Custom blocks**: the note block, tripwire, mushroom and other block states a pack shows differently from
   vanilla become Geyser custom blocks.
 
@@ -86,10 +88,10 @@ require Portal-Geyser. GUI and armor trims have partial support. See [Content](c
 2. Save `pack.zip` in the server root (the directory you start Java from), or use a direct link to it.
 3. Run `/portal convert pack.zip`. Add `--config <name>` to use a [content config](content/config.md), for
    example to leave out ModelEngine models.
-4. Run `/geyser reload` so Geyser loads the new pack.
+4. For [display entities](plugin/displays.md), install the matching extension on the Geyser host.
+   Restart Geyser and reconnect.
 
 !!! warning "Early software"
 
-    Portal is at version `0.1.0-SNAPSHOT`. The output is checked for structure (every file a pack refers
-    to exists), but it has **not yet been loaded in a real Bedrock client**, and the text rewriting has not
-    yet seen a real Bedrock player. See [Limitations](limitations.md).
+    Portal checks the generated files for missing references. Test your own pack on the Bedrock
+    devices you support before switching a live server. See [Limitations](limitations.md).

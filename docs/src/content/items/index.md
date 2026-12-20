@@ -82,10 +82,9 @@ configuration): Geyser can only swap in the custom item when the player holds th
   Portal uses the pack's `using_item` model or legacy `throwing` override when present.
   With the [ItemsAdder provider](../../plugin/usage.md#providers), Portal recognizes generated `namespace:ia_auto/<item>`
   definitions and uses the pack's `display_context` GUI model for the inventory icon. The flying and embedded trident both use the normal
-  model's `head` transform. Install Portal-Geyser on the Geyser instance to synchronize the angle
-  during flight and on impact. The Nexo provider reads its projectile model and
-  `display_transform`. Both providers need GeyserDisplayEntity and its resource pack to render item
-  displays on Bedrock. [GeyserDisplayEntity](https://github.com/GeyserExtensionists/GeyserDisplayEntity)
+  model's `head` transform. The Nexo provider reads the projectile model and `display_transform`.
+  For both providers, use [Portal-Geyser with the matching pack](../../plugin/displays.md).
+  Servers keeping GeyserDisplayEntity can select [legacy mode](../../plugin/display-migration.md).
 - Custom items mapped to a vanilla spear (`wooden_spear` through `netherite_spear`) or carrying a
   `minecraft:kinetic_weapon` component in the content config keep their Java `firstperson_righthand` rest
   pose and perform spear thrust, kinetic charge/couch, sway and hit recoil animations around the Java hand

@@ -58,4 +58,5 @@ Both give you:
   `custom_mappings/` folder too.
 - `diagnostics.txt`: every message. See [Reading diagnostics](diagnostics.md).
 
-Then restart Geyser (or run `/geyser reload`; custom blocks need a restart).
+For [item and block displays](../plugin/displays.md), install Portal-Geyser on the host serving the
+pack and require resource packs. Restart Geyser and reconnect.

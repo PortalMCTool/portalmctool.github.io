@@ -61,6 +61,13 @@ The wrong Minecraft version or overlays are used
     namespace whose `base_item` in the content config is wrong is skipped, and `items.modern` or `items.legacy`
     of the content config may leave out the items you wanted.
 
+## Furniture or display entities are missing
+
+Try the [sword and log check](displays.md#check-the-result). If both are invisible, check the
+Geyser console for an extension conflict, an optional pack or a missing full pack. If only custom
+items are missing, compare the installed pack and mappings with the same conversion output.
+See [Display troubleshooting](displays.md#troubleshooting) for specific messages.
+
 ## Items are missing on Bedrock
 
 1. Did Geyser reload? Run `/geyser reload` or restart.

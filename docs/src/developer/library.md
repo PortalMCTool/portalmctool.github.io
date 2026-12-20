@@ -108,6 +108,10 @@ output/
 | `languages` | `LangOptions.defaults()` | Convert `lang/*.json` into Geyser `locales/*.json` and Bedrock `texts/*.lang`. `LangOptions.disabled()` skips languages. |
 | `uuids` | random | Supplier of manifest UUIDs; inject a fixed one in tests. |
 
+Use `content.withDisplayMode("full")` before conversion to request display resources even for
+a vanilla-only pack. `result.displayResources()` indicates that a Portal display table was written.
+For an overlay, the player also needs a compatible full pack. See [Display modes](../plugin/displays.md#choose-a-mode).
+
 `ConversionResult` counts what was written: `items`, `variants` and the skipped ones, `files`, `fontPages`,
 `fontGlyphs`, `fontRemapped`, `tooltipStyles` (including the default), `soundEvents` (sound definitions), `soundFiles` (audio files copied),
 `soundBytes` (their size), `playerFiles` (the swing fix with its player entity and, for tagged items,

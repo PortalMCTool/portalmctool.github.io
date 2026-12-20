@@ -123,7 +123,8 @@ This example shows the chat messages for an automatic Geyser install.
 [Portal] Optimized: 12.00 MiB → 9.00 MiB (-25.0% unpacked)
 [Portal] Removed 7 duplicate textures | 360 files
 [Portal] Final pack size: 3.25 MiB
-[Portal] Auto installed pack and mapping in plugins/Geyser-Spigot. Reload server to apply
+[Portal] Auto installed pack and mapping in plugins/Geyser-Spigot. Restart Geyser and reconnect.
+[Portal] Portal displays require the matching Portal-Geyser JAR. Restart Geyser and reconnect.
 [Portal] Check more detail in plugins/Portal/output/diagnostics.txt
 ```
 
@@ -137,7 +138,8 @@ warnings and errors. See [Reading diagnostics](../manual/diagnostics.md).
 
 !!! important "Geyser does not reload by itself"
 
-    After a conversion, run `/geyser reload` or restart the server so Geyser loads the new pack and mapping.
+    Restart the host running Geyser and reconnect after installing the converted files.
+    For [display overrides](displays.md#override-an-item-pose) alone, run `/portalgeyser reload`.
 
 ### When the command is refused
 
@@ -179,6 +181,12 @@ Reads `config.yml` again and `plugins/Portal/font_remap.json`, and restarts the 
 settings. Use it after editing `config.yml`. It does not convert.
 
 Content configs are read at each conversion, so editing a file in `content_configs/` needs no reload.
+
+## `/portalgeyser reload`
+
+Run this on the Geyser host to reload [display overrides](displays.md#override-an-item-pose).
+It requires `portalgeyser.reload`. Check the Geyser console for the result.
+Restart Geyser and reconnect after changing the pack or extension.
 
 ## `/portal status`
 

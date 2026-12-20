@@ -13,8 +13,8 @@ Portal is configured in three places:
 | [Content config](../content/config.md) (`portal.json`) | What each item is: left out, base item, name, offhand, creative menu, equipment (armor), raw components. | Per pack |
 | `plugins/Portal/config.yml` (this page) | The default pack, metadata provider order, conversion options, Geyser, text rewriting and downloads. | Rarely |
 
-Run `/portal reload` after editing `config.yml`. A value that cannot be used is replaced by its default and a
-warning is written to the console.
+Run `/portal reload` after editing `config.yml`. Most invalid values fall back to a default with a console warning.
+An invalid `geyser.display-mode` stops the next conversion.
 
 Relative paths in `config.yml` and plugin commands start at the **server root**, the directory where
 the Java process starts. Absolute paths also work. `--config server` is a config name and still selects
@@ -51,6 +51,7 @@ optimizer:
   write-path-map: false
 
 geyser:
+  display-mode: portal
   install: true
   folder: ""
 
@@ -211,8 +212,13 @@ need the fallback assets from `contents/*/resourcepack`.
 
 ## `geyser`
 
+`display-mode`
+:   Defaults to `portal`. Choose `full` for a base pack, `overlay` for an additional pack, `gde` for
+    legacy GeyserDisplayEntity or `off` to omit display resources. An invalid mode or conflicting
+    pack setting fails conversion. See [Choose a mode](displays.md#choose-a-mode).
+
 `install`
-:   Install the Bedrock pack, item mapping and any ItemsAdder or Nexo projectile mapping in Geyser's data folder.
+:   Publish the pack, mappings and locale overrides to Geyser's data folder.
     A copy of each generated file is available in `plugins/Portal/output/`. See
     [Geyser](geyser.md).
 

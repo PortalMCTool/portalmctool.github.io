@@ -15,6 +15,9 @@ See Geyser's own pages on [resource packs](https://geysermc.org/wiki/geyser/pack
 [custom items](https://geysermc.org/wiki/geyser/custom-items) and
 [custom blocks](https://geysermc.org/wiki/geyser/custom-blocks).
 
+For [display entities](displays.md), put the matching Portal-Geyser JAR in `extensions/`.
+If GeyserDisplayEntity is installed, [choose a renderer](display-migration.md) before switching.
+
 ## What Portal copies
 
 With `geyser.install: true` and a known Geyser folder, every successful conversion copies:
@@ -25,12 +28,15 @@ With `geyser.install: true` and a known Geyser folder, every successful conversi
 | `items_mapping.json` | `custom_mappings/portal_items.json` |
 | `blocks_mapping.json` ([custom blocks](../content/blocks.md)) | `custom_mappings/portal_blocks.json` |
 | `biomes_mapping.json` ([custom biomes](../content/biomes.md)) | `custom_mappings/portal_biomes.json` |
-| `portal_displays.yml` (ItemsAdder or Nexo trident projectiles) | `extensions/geyserdisplayentity/Mappings/portal_displays.yml` |
+| `portal_displays.yml` (legacy `gde` mode only, when generated) | `extensions/geyserdisplayentity/Mappings/portal_displays.yml` |
 | `locales/<locale>.json` ([languages](../content/languages.md)) | `locales/overrides/<locale>.json` (merged with existing manual keys) |
 
-A successful automatic install removes Portal's previous mapping file when the new pack has no
-items for that mapping. For example, converting a pack without custom trident displays removes
-the previously installed `portal_displays.yml`. For `locales/overrides/`, Portal tracks its own keys in
+Automatic installation removes the previous Portal item, block or biome mapping if that output
+is absent from the new conversion. Only `gde` mode writes or removes GDE's `portal_displays.yml`.
+In Portal mode, the display table travels inside the pack. Keep `display-bundle.json` with the Paper
+output for [offline migration](display-migration.md).
+
+For `locales/overrides/`, Portal tracks its own keys in
 `plugins/Portal/managed_locales.json`, so manual overrides added by an administrator are preserved while
 removed Portal keys are cleaned up.
 
@@ -45,11 +51,9 @@ are and you copy them yourself.
 
 ## Loading it
 
-Restart the server or proxy running Geyser to load all files together. To reload in place, run
-`/geyser reload` and, when using GeyserDisplayEntity, `/geyserdisplayentity reload`. Custom blocks and
-locale overrides are the exception: Geyser loads both when it starts, so a conversion that changed them
-needs a restart. Geyser's `gameplay.enable-custom-content` must stay `true` (the default) for custom items
-and blocks.
+Restart the server or proxy running Geyser and reconnect after installing the pack, mappings or
+extension. Keep `gameplay.enable-custom-content` enabled for custom items and blocks.
+For [display overrides](displays.md#override-an-item-pose) alone, use `/portalgeyser reload` on Geyser.
 
 Every conversion gives the pack new random UUIDs. This is on purpose: Bedrock clients and Geyser cache a pack
 by UUID and version, so a fixed UUID would show the old content after a re-conversion.
@@ -57,10 +61,10 @@ by UUID and version, so a fixed UUID would show the old content after a re-conve
 ## Geyser on a proxy or standalone
 
 Portal has to run on the Paper server, but it can still produce the files for a Geyser that runs elsewhere:
-set `geyser.install: false` (or point `geyser.folder` to a shared folder) and copy the `.mcpack`,
-`items_mapping.json` and `blocks_mapping.json` to that Geyser's `packs/` and `custom_mappings/`. If the output includes
-`portal_displays.yml`, copy it to `extensions/geyserdisplayentity/Mappings/` on the same Geyser instance. If it
-includes `locales/*.json`, copy them to `locales/overrides/` and restart Geyser.
+set `geyser.install: false` and copy the files in the [table above](#what-portal-copies) to the
+Geyser host. Use the destination names in the table and merge locale keys with any manual overrides.
+If `geyser.folder` points to a shared Geyser data folder, automatic installation is also possible.
+Install Portal-Geyser on the proxy or standalone host for displays. Restart that host and reconnect.
 
 The text rewriting only works where Portal can ask Floodgate or Geyser whether a player is on Bedrock, so
 that server needs Floodgate or Geyser-Spigot.

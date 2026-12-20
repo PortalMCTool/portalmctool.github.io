@@ -35,6 +35,7 @@ If `JAVA_HOME` is not set, set it for the shell first:
 | `:plugin-paper:test` | Tests of the plugin (config, download, conversion, font remap, text rewriting, Bedrock detection). |
 | `:plugin-paper:shadowJar` | Builds `plugin-paper/build/libs/Portal-<version>.jar`, the jar a server loads. |
 | `:extension-geyser:test :extension-geyser:jar` | Tests the Geyser extension and builds `extension-geyser/build/libs/Portal-Geyser-<version>.jar`. |
+| `:extension-geyser:checkDisplayRegistry` | Checks both display entities, state updates and conflict handling offline. Supply `-PdisplayPack=path/to/portal_pack.mcpack` to check the generated pack and `-PgeyserJar=path/to/Geyser-Spigot.jar` to test a specific build. |
 | `publishToMavenLocal` | Publishes `types`, `icon-render` and `core`. |
 | `:core:convertPack --args="..."` | Converts a pack and checks the result. See [Command line](../manual/command-line.md). |
 | `:core:renderIcon` | Draws inventory icons of vanilla models (or `--pack <zip>` models) into `output_test/` with a `sheet.png`. |

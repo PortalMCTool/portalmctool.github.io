@@ -11,10 +11,8 @@ Portal is early software. This page lists what is not done, and what is done but
 
 !!! warning
 
-    - The converted packs have been checked for structure (every geometry, texture, animation, render
-      controller and icon a file refers to exists, mapping ids are unique), but **not loaded in a real
-      Bedrock client**. In-game details such as the size of sprites larger than 16 × 16, hand positions and
-      icons are unconfirmed.
+    - Pack checks verify references and identifiers. Client rendering still varies with the pack
+      and device. Check large sprites, hand positions and icons on the devices you support.
     - The plugin has been loaded and has converted a pack on Paper 1.21.11, but **text rewriting has not
       met a real Bedrock player** and **Folia support has not been tested on a live Folia server yet**.
     - A pack with moved glyphs has not been tried in a client yet. Glyph size and position were measured on
@@ -26,6 +24,16 @@ Portal is early software. This page lists what is not done, and what is done but
     - Converted blocks have not been placed in a client yet. The direction of block rotations, of culling on a
       rotated block, and of the east and west faces come from Bedrock's documentation. See
       [Blocks](content/blocks.md#limitations).
+
+## Display entities
+
+[Portal-Geyser](plugin/displays.md) covers Java item and block displays. It does not import native
+ModelEngine or BetterModel animations. Block displays are visual only. Fluids are hidden and block
+entity details such as sign text and banner patterns are unavailable.
+
+For connectable furniture, the server supplies the neighbour state. A corner can keep an extra armrest
+until another chair is placed. Compare the same placement on Java and Bedrock before diagnosing the cause.
+Test migrations on your own server and client versions, especially when Geyser runs on a separate host.
 
 ## Providers
 

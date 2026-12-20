@@ -57,6 +57,23 @@ The plugin can also read ItemsAdder, Nexo and datapack metadata for any source. 
 **below** yours (see [Provider configs](#provider-configs)).
 The report of each conversion says which config was used.
 
+## Display resources
+
+Set `displays` at the top level. For example, a pack that should provide a display base even with
+no custom items or blocks can use this file.
+
+```json title="portal.json"
+{
+  "format_version": 1,
+  "displays": "full"
+}
+```
+
+The default is `auto` (also accepted as `portal`). See [all modes](../plugin/displays.md#choose-a-mode).
+On Paper, an automatic server mode accepts `full`, `overlay` or `off` from the pack. A pack cannot
+switch a Portal server to `gde`. Select `gde` explicitly in `geyser.display-mode` for legacy installs.
+An explicit non-automatic server mode or CLI override must agree with any non-automatic pack setting.
+
 ## Matching entries
 
 ### `items.modern`
@@ -426,12 +443,13 @@ configuration): Geyser can only swap in the custom item while the player holds t
 
 ## Mistakes it reports
 
-A config never stops a conversion over a single bad value; it reports it in `diagnostics.txt` and
-skips it.
+Most invalid item options produce a warning in `diagnostics.txt` and are skipped.
+An unknown `displays` value or a conflict with the selected [display mode](#display-resources)
+stops conversion before installation.
 
 | Problem | Message in `diagnostics.txt` |
 |---|---|
-| A key other than `format_version`, `items`, `blocks`, `biomes`, `fonts` and `optimizer` at the top | `Unknown key '<key>' is ignored` |
+| A key other than `format_version`, `items`, `blocks`, `biomes`, `fonts`, `displays` and `optimizer` at the top | `Unknown key '<key>' is ignored` |
 | `items` is not an object | `'items' must be an object; ignored` |
 | A key other than `base_item`, `allow_offhand`, `modern` and `legacy` inside `items` | `Unknown key 'items.<key>' is ignored` |
 | `items.modern` is not an object | `'items.modern' must be an object of item ids or patterns; ignored` |
