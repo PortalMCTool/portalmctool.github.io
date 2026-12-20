@@ -33,7 +33,6 @@ entity details such as sign text and banner patterns are unavailable.
 
 For connectable furniture, the server supplies the neighbour state. A corner can keep an extra armrest
 until another chair is placed. Compare the same placement on Java and Bedrock before diagnosing the cause.
-Test migrations on your own server and client versions, especially when Geyser runs on a separate host.
 
 ## Providers
 

@@ -16,7 +16,6 @@ See Geyser's own pages on [resource packs](https://geysermc.org/wiki/geyser/pack
 [custom blocks](https://geysermc.org/wiki/geyser/custom-blocks).
 
 For [display entities](displays.md), put the matching Portal-Geyser JAR in `extensions/`.
-If GeyserDisplayEntity is installed, [choose a renderer](display-migration.md) before switching.
 
 ## What Portal copies
 
@@ -28,13 +27,10 @@ With `geyser.install: true` and a known Geyser folder, every successful conversi
 | `items_mapping.json` | `custom_mappings/portal_items.json` |
 | `blocks_mapping.json` ([custom blocks](../content/blocks.md)) | `custom_mappings/portal_blocks.json` |
 | `biomes_mapping.json` ([custom biomes](../content/biomes.md)) | `custom_mappings/portal_biomes.json` |
-| `portal_displays.yml` (legacy `gde` mode only, when generated) | `extensions/geyserdisplayentity/Mappings/portal_displays.yml` |
 | `locales/<locale>.json` ([languages](../content/languages.md)) | `locales/overrides/<locale>.json` (merged with existing manual keys) |
 
 Automatic installation removes the previous Portal item, block or biome mapping if that output
-is absent from the new conversion. Only `gde` mode writes or removes GDE's `portal_displays.yml`.
-In Portal mode, the display table travels inside the pack. Keep `display-bundle.json` with the Paper
-output for [offline migration](display-migration.md).
+is absent from the new conversion. The display table travels inside the pack.
 
 For `locales/overrides/`, Portal tracks its own keys in
 `plugins/Portal/managed_locales.json`, so manual overrides added by an administrator are preserved while

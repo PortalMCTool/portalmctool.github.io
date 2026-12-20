@@ -213,8 +213,8 @@ need the fallback assets from `contents/*/resourcepack`.
 ## `geyser`
 
 `display-mode`
-:   Defaults to `portal`. Choose `full` for a base pack, `overlay` for an additional pack, `gde` for
-    legacy GeyserDisplayEntity or `off` to omit display resources. An invalid mode or conflicting
+:   Defaults to `portal`. Choose `full` for a base pack, `overlay` for an additional pack
+    or `off` to omit display resources. An invalid mode or conflicting
     pack setting fails conversion. See [Choose a mode](displays.md#choose-a-mode).
 
 `install`

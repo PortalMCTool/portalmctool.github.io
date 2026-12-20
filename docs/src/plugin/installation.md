@@ -56,8 +56,7 @@ times and selects [custom elytra wings](../content/items/armor.md#elytra) for ea
 
 !!! warning "Use one display renderer"
 
-    Portal-Geyser disables itself when GeyserDisplayEntity is installed. Follow
-    [Migrate from GDE](display-migration.md) to keep your previous settings.
+    Portal-Geyser disables itself if GeyserDisplayEntity is installed on the same instance.
 
 Download `Portal-Geyser-<version>.jar` from the same [release](https://github.com/PortalMCTool/Portal/releases)
 as the Paper plugin. For a development build, open a successful
@@ -91,8 +90,6 @@ plugins/Portal/
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
 │   ├── blocks_mapping.json # the Geyser block mapping (when the pack has custom blocks)
 │   ├── locales/            # Geyser <locale>.json overrides (when the pack has lang files)
-│   ├── display-bundle.json # checksums for offline migration with a full display pack
-│   ├── portal_displays.yml # projectile mappings in legacy gde mode only
 │   ├── font_remap.json     # a copy of the remap, to carry to another server
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack

@@ -9,11 +9,10 @@ Portal-Geyser renders Java `item_display` and `block_display` entities for Bedro
 Use it for furniture, floating items, display blocks and projectiles such as custom tridents.
 The Java server still decides which entities exist, where they move and how players interact with them.
 
-!!! warning "Already using GeyserDisplayEntity (GDE)?"
+!!! warning "Extension conflict"
 
-    [Migrate from GDE](display-migration.md) before enabling Portal-Geyser. If Geyser loads both JARs,
-    **the entire Portal-Geyser extension disables itself**, including its crossbow and elytra features.
-    The Portal plugin on Paper is separate.
+    Installing GeyserDisplayEntity on the same instance disables **all of Portal-Geyser**,
+    including its crossbow and elytra features. The Portal plugin on Paper is separate.
 
 ## Install on a new server
 
@@ -58,8 +57,7 @@ or the top-level [`displays` field](../content/config.md#display-resources) in `
 | `portal` or `auto` | Default for most packs | Includes the shared display resources when conversion produces item variants or block states. |
 | `full` | You need a base pack even without custom items or blocks | Always includes the shared resources. Useful for vanilla displays. |
 | `overlay` | Another pack in the same player's selection already supplies a compatible base | Includes the model table for converted items or blocks. Omits the shared resources. |
-| `gde` | You are keeping GDE and its resource pack | Uses legacy bindings and can generate `portal_displays.yml` for mapped projectiles. Leave Portal-Geyser uninstalled. |
-| `off` | This pack should supply no display resources | Omits both the Portal display table and legacy display mappings. |
+| `off` | This pack should supply no display resources | Omits the Portal display table and shared resources. |
 
 A full pack contains `portal/displays.tsv` and the shared entity, model, texture, animation and render
 controller files. Keep the table inside the archive. For overlays, use separate item identifiers and
@@ -135,8 +133,6 @@ Use `item_model` for a Java model, `item-identifier` for the mapped Bedrock iden
 `model-data` for a numeric custom model data value. Give each rule a unique selector.
 Use `general` for defaults. Options include `hand`, `y-offset`, `vanilla-scale`,
 `vanilla-scale-multiplier`, `rotation` and `translation`. Vectors use `[x, y, z]`.
-The local file uses Portal coordinates. The [legacy importer](display-migration.md#imported-settings)
-converts GDE coordinates when reading old rules.
 
 Run **`/portalgeyser reload`** on the Geyser host with permission `portalgeyser.reload`.
 Check the Geyser log for the result. A rejected override file leaves the last working rules in use.
@@ -147,11 +143,10 @@ Restart Geyser and reconnect for a changed extension, pack, registry or mapping.
 
 | Symptom or log message | What to check |
 |---|---|
-| `GeyserDisplayEntity conflicts with Portal` | Stop Geyser and [choose one renderer](display-migration.md). Renaming a JAR while keeping its `.jar` extension leaves it loadable. |
+| `GeyserDisplayEntity conflicts with Portal` | Only one renderer can be active. Check the JARs in the Geyser host’s `extensions/` folder. |
 | `Cannot claim display identifiers or Java translators` | Check for another extension claiming the same displays. Resolve the conflict and restart Geyser. |
 | Both test entities are invisible | Verify that Portal-Geyser loaded, packs are required and the player received a full Portal pack. Check for an optional, unreadable or unverified pack. For a URL pack, ensure Geyser has a readable local copy. |
 | `Missing full Portal pack` | Install a matching full pack before the overlay, or convert a single pack with `portal` or `full`. |
 | Incompatible schema, identifiers or rig | Rebuild the base and overlays with the same converter version as the extension. Move obsolete copies out of `packs/` and reconnect. |
 | Vanilla displays work but a custom item is missing | Match `items_mapping.json` to the same conversion as the pack. Check the provider and item model. Portal can hide unmapped paper carriers. For custom blocks check `blocks_mapping.json`. |
-| `Incomplete legacy display import` | Inspect `extensions/portal/display-import-report.txt` and `display-load-report.txt` for skipped fields or duplicate selectors. |
 | Old test models appear | Check the Geyser log for legacy probe mode. Set `enabled=false` in `extensions/portal/display-probe.properties` and restart. |

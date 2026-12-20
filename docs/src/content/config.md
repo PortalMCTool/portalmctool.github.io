@@ -70,8 +70,7 @@ no custom items or blocks can use this file.
 ```
 
 The default is `auto` (also accepted as `portal`). See [all modes](../plugin/displays.md#choose-a-mode).
-On Paper, an automatic server mode accepts `full`, `overlay` or `off` from the pack. A pack cannot
-switch a Portal server to `gde`. Select `gde` explicitly in `geyser.display-mode` for legacy installs.
+On Paper, an automatic server mode accepts `full`, `overlay` or `off` from the pack.
 An explicit non-automatic server mode or CLI override must agree with any non-automatic pack setting.
 
 ## Matching entries
