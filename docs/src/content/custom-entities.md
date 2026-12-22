@@ -92,7 +92,10 @@ On Paper, `/pt status` reports the selected conversion mode and the last convers
 
 - **Models.** Use Blockbench format 4.x or 5.x with textured cubes. Embed PNGs or use paths
   relative to the `.bbmodel` file that stay inside its configured folder. Meshes and rescaled
-  cubes are unsupported. Portal skips the `hitbox` group.
+  cubes are unsupported. Portal leaves the `hitbox` group out of the visible geometry.
+- **Hits.** Players attack the engine's original hitbox. When the engine marks the mob as hurt,
+  Portal-Geyser sends a hurt event to the Bedrock model for the red flash. This visual effect
+  adds no extra damage or hitbox.
 - **Animation.** Use numeric position, rotation and scale keyframes with linear or Catmull-Rom
   interpolation. Portal supports loop, once and hold. It can play two compatible clips together.
   If more clips overlap, it prioritizes supported tracks. Effect tracks are ignored.
@@ -110,6 +113,8 @@ For problems after joining, check the Paper and Geyser consoles.
 | `No usable custom entities` | Check the configured folders for `.bbmodel` files. Look for `Skipped custom entity` and the reason next to each filename. |
 | `Ambiguous custom entity` | Give the files distinct names or set [output aliases](../plugin/configuration.md#custom-entity). The engine also needs a unique name for each model. |
 | `Skipped native clip` | Check the named animation for expressions, custom timing or unsupported interpolation. Other valid clips can still play. |
+| Attacks miss the model | Check the engine's hitbox on Java and look for hitbox warnings in the engine log. Changing Portal's visual scale leaves the hitbox unchanged. |
+| The mob takes damage without flashing | Use matching Paper and Geyser JARs. Check that the engine enables the hurt effect for that model. A red base tint alone cannot trigger it. |
 | `has no verified Portal pack` on Paper | Check the output folder for the current mode. Convert again, keep the unpacked files and reload Portal on Paper. |
 | `missing or incompatible pack` | Install the archive from the same conversion as Paper's unpacked files. Remove outdated copies, restart Geyser and reconnect. |
 | `uses displays` | Read the reason in the Paper log. A custom pivot or a bone that Portal cannot hide independently can require display rendering. |
