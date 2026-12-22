@@ -9,9 +9,9 @@ Portal is configured in three places:
 
 | Where | What | Changes |
 |---|---|---|
-| [`/portal convert`](usage.md#portal-convert) | The source pack, metadata providers, content config and Minecraft version for one conversion. | Every run |
+| [`/portal convert`](usage.md#portal-convert) | The source pack, providers, content config and Minecraft version for one conversion. | Every run |
 | [Content config](../content/config.md) (`portal.json`) | What each item is: left out, base item, name, offhand, creative menu, equipment (armor), raw components. | Per pack |
-| `plugins/Portal/config.yml` (this page) | The default pack, metadata provider order, [custom entity folders](#custom-entity), conversion options, Geyser, text rewriting and downloads. | Rarely |
+| `plugins/Portal/config.yml` (this page) | The default pack, provider order, [custom entities](#custom-entity), conversion options, Geyser, text rewriting and downloads. | Rarely |
 
 Run `/portal reload` after editing `config.yml`. Most invalid values fall back to a default with a console warning.
 An invalid `geyser.display-mode` stops the next conversion.
@@ -40,6 +40,9 @@ convert:
   tooltips: true
   languages: true
   biomes: true
+  custom-entity:
+    enabled: true
+    bone-items: no-icon
 
 optimizer:
   enabled: true
@@ -50,17 +53,7 @@ optimizer:
   validate: true
   write-path-map: false
 
-custom-entity:
-  enabled: true
-  include-in-pack: false
-  modelengine:
-    folders: [plugins/ModelEngine/blueprints]
-    aliases: []
-    scale: 1
-  bettermodel:
-    folders: [plugins/BetterModel/models]
-    aliases: []
-    scale: 1
+providers: []
 
 geyser:
   display-mode: portal
@@ -173,8 +166,8 @@ A named `--config` replaces the embedded `portal.json` and inherits directly fro
 
 ## `providers`
 
-This optional top-level list selects metadata for both `convert` and `export`. For example, to read
-ItemsAdder, Nexo and datapack settings for one pre-merged pack, add the list alongside `convert`.
+This top-level list, `[]` by default, names the providers of `convert` and `export`. For example, to read
+ItemsAdder, Nexo and datapack settings for one pre-merged pack and convert ModelEngine's models:
 
 ```yaml
 convert:
@@ -183,21 +176,21 @@ convert:
 providers:
   - itemsadder
   - nexo
+  - meg
   - datapack:
       folders: ["world/datapacks/*"]
       excludes: ["world/datapacks/skipdp"]
 ```
 
+The provider of the source plugin (`ia` or `nexo`) is always read first, and this list adds more after it.
 The first matching provider wins below your content config. `ia` and `itemsadder` mean the same plugin,
-and `dp` is a shorthand for `datapack` (including in `- dp:` map entries).
-ItemsAdder and Nexo read their installed plugin's files. The source pack needs to contain the assets
-for all selected providers.
+`dp` is a shorthand for `datapack` (including in `- dp:` map entries), and `meg` and `bm` are short for
+`modelengine` and `bettermodel`. ItemsAdder and Nexo read their installed plugin's files. The source pack
+needs to contain the assets for all selected item providers.
 
-- Omit `providers` to follow the source plugin, or use no metadata for a file or link.
-- Set `providers: []` to disable metadata even for plugin sources.
-- Use [`--providers ia,datapack` or `--providers none`](usage.md#providers) to change the order or selection
-  for one run. The command keeps the datapack paths configured here.
-- A malformed list or unknown name triggers a warning and restores automatic selection for the whole list.
+- Use [`-p ia,datapack` or `-p none`](usage.md#providers) to change the order or selection for one run.
+  The command keeps the datapack paths configured here.
+- A malformed list or unknown name triggers a warning, and the whole list is ignored.
 
 ### Datapacks
 
@@ -219,42 +212,22 @@ matching **resource pack**, or use `ia` or `nexo` if that plugin already include
 Move `convert.providers` to the top level. Remove the old `providers.<plugin>.pack` entries and put
 the desired path or URL in `convert.source`. Portal warns about old keys and ignores them.
 For example, change `../ItemsAdder/output/generated.zip` to `plugins/ItemsAdder/output/generated.zip`
-and list `itemsadder` under `providers` to keep reading its metadata. Use `source: ia` if you also
-need the fallback assets from `contents/*/resourcepack`.
+and list `itemsadder` under `providers` to keep reading its metadata. Or use `source: ia`, which reads
+it without the list and adds the fallback assets from `contents/*/resourcepack`.
 
-## `custom-entity`
+## `convert.custom-entity` { #custom-entity }
 
-Use these settings for [ModelEngine and BetterModel](../content/custom-entities.md). They apply to local files
-on the Paper server. A downloaded Java pack or `portal.json` cannot add model folders.
+These settings apply to [ModelEngine and BetterModel](../content/custom-entities.md). The `meg` and `bm`
+[providers](#providers) choose which engines are converted. Portal reads ModelEngine's `blueprints/`
+folder and BetterModel's `models/` folder. A downloaded Java pack or `portal.json` cannot add models.
 
 | Setting | Default | Effect |
 |---|---|---|
-| `enabled` | `true` | Enables entity conversion and synchronization for Bedrock players. |
-| `include-in-pack` | `false` | Paper reads separate outputs from `/portal entity`. Set to `true` to build and read models in the [main pack](../content/custom-entities.md#include-models-in-the-main-pack). |
+| `enabled` | `true` | Off skips `meg` and `bm` and stops driving custom entities for Bedrock players. |
+| `bone-items` | `no-icon` | What happens to the Java items that draw the [bones of a converted model](../content/custom-entities.md#bone-items): `convert`, `no-icon` or `skip`. |
 
-Each engine has its own `folders`, `aliases` and `scale` under `modelengine` or `bettermodel`.
-
-- **Folders.** List one or more roots. Portal scans subfolders for `.bbmodel` files. An empty
-  list skips that engine's input.
-- **Aliases.** Each entry maps a file path relative to a configured root to a Bedrock model name.
-  Portal uses the filename without its extension by default, lowercases it and replaces runs of
-  characters outside `a-z`, `0-9` and `_` with an underscore. The engine still looks up the original
-  file name. Give models distinct source names as well as distinct Bedrock IDs.
-- **Scale.** A visual multiplier greater than zero and at most `64`. Invalid values revert to `1`.
-  The engine still controls the hitbox.
-
-For example, this changes the Bedrock ID of `plugins/ModelEngine/blueprints/boss/dragon.bbmodel`
-to `portal:me_fire_dragon`. BetterModel IDs start with `portal:bm_`.
-
-```yaml title="Merge into plugins/Portal/config.yml"
-custom-entity:
-  modelengine:
-    aliases:
-      - "boss/dragon.bbmodel=fire_dragon"
-```
-
-Run `/portal reload` to apply settings, then [rebuild and install the pack](../content/custom-entities.md#convert-your-first-model)
-after changing inputs, scale or aliases.
+Run `/portal reload` to apply settings, then [convert and install the pack](../content/custom-entities.md#convert-your-first-model)
+again.
 
 ## `geyser`
 
@@ -265,8 +238,7 @@ after changing inputs, scale or aliases.
 
 `install`
 :   Publish the pack, mappings and locale overrides to Geyser's data folder.
-    Portal keeps the main output in `plugins/Portal/output/` and separate entity packs in
-    `plugins/Portal/output-entity/`. See [Geyser](geyser.md).
+    Portal keeps the output in `plugins/Portal/output/`. See [Geyser](geyser.md).
 
 `folder`
 :   Geyser's data folder. Blank uses the Geyser-Spigot plugin's folder. Relative paths start at the server

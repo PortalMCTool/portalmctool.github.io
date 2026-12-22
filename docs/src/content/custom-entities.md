@@ -27,56 +27,68 @@ For furniture, floating items or custom tridents, see [Display entities](../plug
       force-resource-packs: true
     ```
 
-4. Start **Paper** and run the command for your engine with `portal.admin`. Each command scans the
-   corresponding folder and its subfolders. You can use either spelling in the table.
+4. Start **Paper** and convert your resource pack with `portal.admin`, adding the provider of your engine.
+   For example `/portal convert ia -p meg`, or list it once in
+   [`providers`](../plugin/configuration.md#providers) in `config.yml`.
 
-    | Engine | Default input folder | Command | Short form |
+    | Engine | Input folder | Provider | Short name |
     |---|---|---|---|
-    | ModelEngine | `plugins/ModelEngine/blueprints/` | `/portal entity modelengine` | `/pt e meg` |
-    | BetterModel | `plugins/BetterModel/models/` | `/portal entity bettermodel` | `/pt e bm` |
+    | ModelEngine | `plugins/ModelEngine/blueprints/` | `modelengine` | `meg` |
+    | BetterModel | `plugins/BetterModel/models/` | `bettermodel` | `bm` |
 
-5. Check the converted entity count and the install message. If you use both engines, wait for the
-   first conversion to finish before starting the second. With automatic installation off, copy
-   each generated `.mcpack` into Geyser's `packs/` folder.
+    ```yaml title="Merge into plugins/Portal/config.yml"
+    providers: [meg, bm]
+    ```
+
+5. Check the converted entity count and the install message. With automatic installation off, copy the
+   `.mcpack` and mappings as described on the [Geyser](../plugin/geyser.md) page.
 6. If Geyser runs on the Paper server, **restart that server**. If they run separately,
    **restart the Geyser host**; Paper reads the new models when the conversion ends.
    Reconnect from Bedrock, spawn the model through your engine as usual and
    [check the Geyser status](#check-the-result). Until Geyser restarts, a model you changed
    falls back to its displays.
 
-For example, save `wolf.bbmodel` in `plugins/BetterModel/models/` and run `/pt e bm`.
-Portal writes `portal_pack_bettermodel.mcpack` with the Bedrock identifier `portal:bm_wolf`.
-Keep using the engine's original name `wolf` to spawn it. The conversion command only builds the pack.
+For example, save `wolf.bbmodel` in `plugins/BetterModel/models/` and run `/pt c pack.zip -p bm`.
+The pack gets the Bedrock identifier `portal:bm_wolf`. Keep using the engine's original name `wolf`
+to spawn it.
+
+A conversion always needs a resource pack. If your server has no other one, set `convert.source` to the
+pack the engine builds, such as ModelEngine's `resource pack.zip` or BetterModel's `build.zip`.
 
 ## Where the files go
 
-Portal uses separate packs by default. You can convert one engine without a Java resource pack
-or a previous `/portal convert` run. This leaves your item mappings, locales and font remap intact.
+Models travel in the same pack as everything else, in `plugins/Portal/output/`. Each conversion rebuilds
+them, so convert again with the same providers after changing a model, and leave no engine out: a pack
+converted without `meg` or `bm` has no models of that engine.
 
-| Under `plugins/Portal/` on Paper | Default file to install in Geyser's `packs/` |
-|---|---|
-| `output-entity/modelengine/` | `portal_pack_modelengine.mcpack` |
-| `output-entity/bettermodel/` | `portal_pack_bettermodel.mcpack` |
+**Keep the unpacked `pack/` folder on Paper.** Portal reads it when the engine starts, when you reload
+Portal and after a conversion. Portal-Geyser reads the model catalog and assets directly from the
+`.mcpack`.
 
-Each output folder also contains `diagnostics.txt` and an unpacked `pack/` directory.
-**Keep the unpacked folder on Paper.** Portal reads it when the engine starts, when you reload Portal
-and after a conversion that writes it.
-Portal-Geyser reads the model catalog and assets directly from the `.mcpack`.
-If you change [`convert.name`](../plugin/configuration.md#convert), the filenames change too.
+The Bedrock identifier is the file name in lower case, with `_` for runs of other characters. When two
+file names give the same identifier, such as `fire-dragon` and `fire_dragon`, or a name has no `a-z` or
+`0-9`, Portal adds a short suffix. Two files with the same name in different folders are both skipped,
+because the engine cannot tell them apart.
 
-### Include models in the main pack
+## Bone items
 
-Set [`custom-entity.include-in-pack`](../plugin/configuration.md#custom-entity) to `true`, run
-`/portal reload`, then run your usual conversion, for example `/pt c ia`. Portal reads both
-configured engines and writes the models into the main pack in `plugins/Portal/output/`.
-In this mode Paper reads models from `output/pack/`. Rebuild with `/portal convert` after
-changing a model. The separate `/portal entity` commands still write to `output-entity/`, which Paper
-does not read in this mode; the command tells you so.
+The engines also put one item per bone into their Java resource pack. Bedrock needs those items only when
+a model [falls back to displays](../limitations.md#custom-entities).
+[`convert.custom-entity.bone-items`](../plugin/configuration.md#custom-entity) decides what happens to the
+bones of models that converted.
 
-When switching modes, move obsolete copies out of Geyser's `packs/` folder. Two packs with
-different assets for the same model ID prevent that model from loading. Follow the same
-restart and reconnect steps after each update.
+| Value | Bone items | Fallback |
+|---|---|---|
+| `convert` | Converted like any other item, with a drawn inventory icon. | Works. |
+| `no-icon` (default) | Converted, showing a vanilla icon in inventories. | Works. |
+| `skip` | Left out of the pack and mapping, which makes both smaller. | None. The model is invisible where Bedrock cannot show it as an entity, though it can still be hit. |
 
+With `skip`, a player does not see a model they wear themselves, such as a disguise or a cosmetic:
+Portal keeps their own view on displays. `skip` also needs a matching Portal-Geyser JAR, which hides the
+bones that have no item.
+
+BetterModel's other items, such as player limbs, are not bones of a model. `no-icon` and `skip` both keep
+them and give them a vanilla icon.
 ## Check the result
 
 Run **`/ptg status`** on Geyser with `portalgeyser.status` while a Bedrock player is near the model.
@@ -89,7 +101,7 @@ The three numbers answer different questions.
 | Active custom entities | Models currently shown across those connections | Spawn a model in view. Check the Paper adapter, player detection and matching output on both hosts. |
 
 Two Bedrock players looking at the same mob can contribute two active entities.
-On Paper, `/pt status` reports the selected conversion mode and the last conversion.
+On Paper, `/pt status` reports the custom entity settings and the last conversion.
 
 ## What Bedrock can show
 
@@ -108,13 +120,13 @@ On Paper, `/pt status` reports the selected conversion mode and the last convers
 
 ## Troubleshooting
 
-Start with `diagnostics.txt` in the [output folder](#where-the-files-go) for your conversion.
+Start with `plugins/Portal/output/diagnostics.txt`.
 For problems after joining, check the Paper and Geyser consoles.
 
 | Message or symptom | What to do |
 |---|---|
-| `No usable custom entities` | Check the configured folders for `.bbmodel` files. Look for `Skipped custom entity` and the reason next to each filename. |
-| `Ambiguous custom entity` | Give the files distinct names or set [output aliases](../plugin/configuration.md#custom-entity). The engine also needs a unique name for each model. |
+| No custom entities in the report | Check that `meg` or `bm` is in `providers` or `-p`, and that `convert.custom-entity.enabled` is `true`. Look for `Skipped custom entity` and the reason next to each filename. |
+| `Ambiguous custom entity` | Give the files distinct names. The engine also needs a unique name for each model. |
 | `Skipped native clip` | Check the named animation for expressions, custom timing or unsupported interpolation. Other valid clips can still play. |
 | Attacks miss the model | Check the engine's hitbox on Java and look for hitbox warnings in the engine log. Changing Portal's visual scale leaves the hitbox unchanged. |
 | The mob takes damage without flashing | Use matching Paper and Geyser JARs. Check that the engine enables the hurt effect for that model. A red base tint alone cannot trigger it. |

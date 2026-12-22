@@ -66,7 +66,7 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 ```text
 dev.portal.plugin            PortalPlugin, PortalConfig (checked config.yml)
 dev.portal.plugin.convert    ConvertRequest, ConvertService, ConvertReport, GeyserInstaller
-dev.portal.plugin.provider   Providers, PackSourceProvider, ContentProvider, ItemsAdderProvider, NexoProvider, DatapackProvider
+dev.portal.plugin.provider   Providers, PackSourceProvider, ContentProvider, ItemsAdderProvider, NexoProvider, DatapackProvider, ModelProvider
 dev.portal.plugin.font       FontRemapTable, ComponentRewriter
 dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, SignTextRewriter, BedrockDetector
 dev.portal.plugin.command    PortalCommand, ConvertArguments
@@ -88,7 +88,7 @@ text with no listed character is returned as the same instance.
 
 ## Custom entity synchronization
 
-1. `NativeModelWriter` converts local `.bbmodel` files. `NativeCatalog` writes a SHA-256 fingerprint
+1. `NativeModelWriter` converts the `.bbmodel` files of the selected model providers into the same pack. `NativeCatalog` writes a SHA-256 fingerprint
    for each model to `portal/custom-entities.json`. The fingerprint covers the model's assets and
    metadata. Manifest UUIDs can change without changing the fingerprint.
 2. Paper loads the unpacked output. On startup, `NativeRegistry` registers model IDs and properties

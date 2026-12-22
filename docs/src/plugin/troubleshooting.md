@@ -5,8 +5,7 @@ icon: lucide/life-buoy
 
 # Troubleshooting
 
-Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`. For a separate
-[custom entity pack](#a-custom-entity-is-missing), open the diagnostics in its own output folder.
+Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
 
 ## The plugin does not load
 
@@ -42,13 +41,13 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`. For a s
 :   `pack.mcmeta` is missing or invalid. It must be at the root of the zip, not inside a folder in it.
 
 "The content config cannot be used" / "There is no content config '...'"
-:   The file named by `--config` must be `plugins/Portal/content_configs/<name>.json` and be a JSON object.
+:   The file named by `-c` must be `plugins/Portal/content_configs/<name>.json` and be a JSON object.
     Names may use letters, digits, `_`, `-` and `.`, and cannot contain `..`. See
     [Content config](../content/config.md). A `portal.json` inside the pack that is not valid JSON stops
-    the conversion the same way; name another config with `--config` to replace it.
+    the conversion the same way; name another config with `-c` to replace it.
 
 "... is not a Minecraft version"
-:   `--version` takes a release number such as `1.21.4`. Tab completion lists the known ones.
+:   `-v` takes a release number such as `1.21.4`. Tab completion lists the known ones.
 
 "... is not a vanilla item of ..."
 :   A `base_item` (in `items.modern`, `items.base_item` or from a provider) does not exist in the Minecraft
@@ -56,11 +55,11 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`. For a s
 
 Downloading vanilla assets fails
 :   The server needs internet access to Mojang once per Minecraft version. You can also pass
-    `--version` with a version that is already in `plugins/Portal/cache/`.
+    `-v` with a version that is already in `plugins/Portal/cache/`.
 
 The wrong Minecraft version or overlays are used
 :   The version comes from the `pack_format` in the pack's `pack.mcmeta`, which some packs set wrong. The
-    second line of the report says which version was used and why; pass `--version` to choose it.
+    second line of the report says which version was used and why; pass `-v` to choose it.
 
 "Nothing could be converted"
 :   The pack has no item, font or sound that can be mapped. Check the messages: an item outside the `minecraft`
@@ -76,8 +75,8 @@ See [Display troubleshooting](displays.md#troubleshooting) for specific messages
 
 ## A custom entity is missing
 
-For `/pt e meg` or `/pt e bm`, read `diagnostics.txt` in `plugins/Portal/output-entity/modelengine/`
-or `plugins/Portal/output-entity/bettermodel/`. If the conversion succeeded, run `/ptg status` on
+Read `plugins/Portal/output/diagnostics.txt`: it says when `meg` or `bm` was left out of the conversion
+or a model was skipped. If the conversion included the model, run `/ptg status` on
 Geyser with a Bedrock player near the model. [Check the counters](../content/custom-entities.md#check-the-result)
 to narrow the problem down to registration, pack selection or the live model.
 See [custom entity messages](../content/custom-entities.md#troubleshooting) for specific fixes.

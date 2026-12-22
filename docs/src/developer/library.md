@@ -81,25 +81,20 @@ several sources into one.
 
 ## Convert Blockbench models
 
-`BedrockConverter.nativePack` builds a [custom entity pack](../content/custom-entities.md) from a
-local folder. It replaces the `pack/` subfolder of the chosen output directory. The engine and
-Portal plugins handle spawning and animation state on a live server.
+`BedrockConverter.convert` also takes local model folders and adds their
+[custom entities](../content/custom-entities.md) to the pack. The engine and Portal plugins handle
+spawning and animation state on a live server.
 
 ```java
-Diagnostics diagnostics = new Diagnostics();
-Path output = Path.of("output-entity", "modelengine");
 var source = new NativeModelWriter.Source(NativeModelWriter.Engine.MODEL_ENGINE,
-        Path.of("plugins", "ModelEngine", "blueprints"), Map.of(), 1.0);
-ConversionResult result = BedrockConverter.nativePack(output, BedrockOptions.defaults(),
-        List.of(source), diagnostics);
-if (result.hasPack()) {
-    McpackWriter.write(result, output.resolve("portal_pack_modelengine.mcpack"));
-}
-diagnostics.all().forEach(System.out::println);
+        Path.of("plugins", "ModelEngine", "blueprints"));
+ConversionResult result = BedrockConverter.convert(assets, items, ContentConfig.EMPTY, output,
+        BedrockOptions.defaults(), List.of(source), NativeModelWriter.BoneItems.NO_ICON);
 ```
 
-Use `NativeModelWriter.Engine.BETTER_MODEL` and the corresponding model folder for BetterModel.
-`NativeModelWriter`, `BedrockConverter` and `McpackWriter` are in `dev.portal.core.write`.
+Use `NativeModelWriter.Engine.BETTER_MODEL` and the corresponding model folder for BetterModel. The last
+argument decides what happens to the [bone items](../content/custom-entities.md#bone-items).
+`NativeModelWriter` and `BedrockConverter` are in `dev.portal.core.write`.
 
 ## Output
 

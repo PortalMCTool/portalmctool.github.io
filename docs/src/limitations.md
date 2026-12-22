@@ -36,9 +36,10 @@ until another chair is placed. Compare the same placement on Java and Bedrock be
 ## Custom entities
 
 [Custom entities](content/custom-entities.md) require the Paper plugin, a supported engine and
-Portal-Geyser. A separate entity pack contains the model assets needed for native rendering.
+Portal-Geyser. The converted pack contains the model assets needed for native rendering.
 For **display fallback**, the player also needs a [full display pack](plugin/displays.md#choose-a-mode)
-and any relevant item mappings. If a required bone item is missing, that part can disappear.
+and any relevant item mappings. If a required bone item is missing, that part can disappear, so
+[`bone-items: skip`](content/custom-entities.md#bone-items) gives up the fallback.
 
 - **Engine behavior.** The ModelEngine adapter targets R4.2.0. A custom pivot or non-uniform
   scale can force display rendering. BetterModel supports general entity and dummy models.

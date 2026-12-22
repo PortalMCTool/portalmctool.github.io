@@ -119,7 +119,8 @@ single value.
 
 For animated mobs, use [custom entities](../custom-entities.md). Item exclusions only
 affect the Java resource pack. Portal reads the engine's `.bbmodel` files separately. Keep any
-item mappings needed for [display fallback](../../limitations.md#custom-entities).
+item mappings needed for [display fallback](../../limitations.md#custom-entities). For the bones of
+converted models, [`bone-items`](../custom-entities.md#bone-items) does this without listing them.
 
 Server packs often contain items nobody holds. ModelEngine puts every bone of its entity models in the
 `modelengine` namespace, and ItemsAdder registers each bone twice: as a definition under

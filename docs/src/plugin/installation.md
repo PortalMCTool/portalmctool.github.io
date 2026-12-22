@@ -87,10 +87,7 @@ plugins/Portal/
 ├── font_remap.json         # the remap in use (when the last conversion made one)
 ├── managed_locales.json    # translation keys Portal manages in Geyser's locales/overrides/
 ├── content_configs/        # your content configs: <name>.json, used with --config <name>
-├── output-entity/          # separate packs from /portal entity
-│   ├── modelengine/        # .mcpack, diagnostics.txt and pack/ for ModelEngine
-│   └── bettermodel/        # .mcpack, diagnostics.txt and pack/ for BetterModel
-├── output/                 # the result of the last Java pack conversion
+├── output/                 # the result of the last conversion
 │   ├── <pack name>.mcpack  # the Bedrock resource pack
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
 │   ├── blocks_mapping.json # the Geyser block mapping (when the pack has custom blocks)
@@ -116,8 +113,8 @@ and plugin statistics, Portal reports two values from the last successful Java r
 - **Pack format** uses the highest known major format declared in `pack.mcmeta`, or `Unknown` when
   no known format matches. The command's `--version` option does not change this value.
 
-Portal caches these two values in `plugins/Portal/metrics.json` across restarts. Separate entity
-conversions with `/portal entity`, failed conversions and editor exports leave them unchanged.
+Portal caches these two values in `plugins/Portal/metrics.json` across restarts. Failed conversions and
+editor exports leave them unchanged.
 Neither chart includes pack names, URLs, paths or file contents.
 
 To disable bStats for all plugins using its shared configuration, set `enabled: false` in

@@ -90,8 +90,8 @@ require Portal-Geyser. GUI and armor trims have partial support. See [Content](c
 2. Save `pack.zip` in the server root (the directory you start Java from), or use a direct link to it.
 3. Run `/portal convert pack.zip`. Add `--config <name>` to use a [content config](content/config.md).
 4. For [display entities](plugin/displays.md) or [custom entities](content/custom-entities.md), install
-   the matching extension on the Geyser host. Use `/pt e meg` for ModelEngine or `/pt e bm` for
-   BetterModel. Restart Geyser and reconnect.
+   the matching extension on the Geyser host. For custom entities, add `-p meg` for ModelEngine or
+   `-p bm` for BetterModel to the command. Restart Geyser and reconnect.
 
 !!! warning "Early software"
 

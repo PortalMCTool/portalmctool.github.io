@@ -31,11 +31,8 @@ With `geyser.install: true` and a known Geyser folder, `/portal convert` install
 | `locales/<locale>.json` ([languages](../content/languages.md)) | `locales/overrides/<locale>.json` (merged with existing manual keys) |
 
 Automatic installation removes the previous Portal item, block or biome mapping if that output
-is absent from the new conversion. The display table travels inside the pack.
-
-`/portal entity` copies only the [selected engine's archive](../content/custom-entities.md#where-the-files-go)
-to `packs/`. The model catalog is inside the archive at `portal/custom-entities.json`.
-Existing mappings, locales and the font remap stay in place.
+is absent from the new conversion. The display table and the
+[custom entity](../content/custom-entities.md) catalog travel inside the pack.
 
 For `locales/overrides/`, Portal tracks its own keys in
 `plugins/Portal/managed_locales.json`, so manual overrides added by an administrator are preserved while
@@ -66,8 +63,7 @@ set `geyser.install: false` and copy the files in the [table above](#what-portal
 Geyser host. Use the destination names in the table and merge locale keys with any manual overrides.
 If `geyser.folder` points to a shared Geyser data folder, automatic installation is also possible.
 Install Portal-Geyser on the proxy or standalone host for displays and custom entities.
-For separate entity packs, copy the `.mcpack` from `output-entity/<engine>/` to `packs/`.
-Keep the unpacked model files on Paper, which reads them when the conversion ends.
+For custom entities, keep the unpacked `output/pack/` on Paper, which reads it when the conversion ends.
 Restart the Geyser host and reconnect.
 
 Both text rewriting and custom entities need Floodgate or Geyser-Spigot on Paper to identify
