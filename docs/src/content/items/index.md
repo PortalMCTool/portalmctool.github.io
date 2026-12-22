@@ -75,8 +75,8 @@ configuration): Geyser can only swap in the custom item when the player holds th
   [chest background](../fonts.md#chest-backgrounds) to show those buttons.
 - Using states include `use_duration` stages for bows, `crossbow/pull` stages for crossbows, and the
   arrow and rocket models for loaded crossbows. The [Geyser extension](../../plugin/installation.md#geyser-extension)
-  adjusts crossbow animations to Quick Charge, using the main hand's crossbow, or the off hand's when the main
-  hand holds none. Portal also reads Nexo packs that give the first draw model a threshold of zero.
+  adjusts main-hand crossbow animations to Quick Charge. Portal also reads Nexo packs that give
+  the first draw model a threshold of zero.
 - Custom items mapped to `minecraft:trident` raise in the main hand and shake at full charge in first
   person. With player animations enabled, the third-person player raises the throwing arm.
   Portal uses the pack's `using_item` model or legacy `throwing` override when present.
