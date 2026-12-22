@@ -99,6 +99,11 @@ Armor warnings
 Model parent loop, missing model
 :   The pack refers to models that do not exist or refer to themselves.
 
+"Nested more than 256 levels", "takes too long to match", "nested too deeply", "expands to more than 10000
+entries", "through too many other events", "layers are too large to combine"
+:   Portal limits how far it follows one file, so a broken or hostile pack cannot stall the server. That part
+    is skipped or simplified; check the file named in the line.
+
 "The sound file ... does not exist" / "cannot be read"
 :   A `sounds.json` names an audio file the pack does not have. Fix the name or add the `.ogg` file.
 

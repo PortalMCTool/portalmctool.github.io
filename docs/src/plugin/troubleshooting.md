@@ -33,6 +33,11 @@ Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`. For a s
 "more than download.max-size-mb"
 :   Raise `download.max-size-mb`, or put the pack on the server and use a path.
 
+"OutOfMemoryError", or "Pack validation failed: Failed parsing JSON source"
+:   The Java heap is too small for the pack. Give the server more memory (`-Xmx`), leave out items you do not
+    need with `exclude` in the [content config](../content/config.md), or convert on another machine with the
+    [command line](../manual/command-line.md) or [GitHub Actions](../manual/github-actions.md).
+
 "The pack cannot be read"
 :   `pack.mcmeta` is missing or invalid. It must be at the root of the zip, not inside a folder in it.
 

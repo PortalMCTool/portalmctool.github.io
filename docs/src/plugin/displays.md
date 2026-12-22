@@ -134,6 +134,7 @@ Use `item_model` for a Java model, `item-identifier` for the mapped Bedrock iden
 `model-data` for a numeric custom model data value. Give each rule a unique selector.
 Use `general` for defaults. Options include `hand`, `y-offset`, `vanilla-scale`,
 `vanilla-scale-multiplier`, `rotation` and `translation`. Vectors use `[x, y, z]`.
+These options apply to item displays; block displays ignore them.
 
 Run **`/portalgeyser reload`** on the Geyser host with permission `portalgeyser.reload`.
 Check the Geyser log for the result. A rejected override file leaves the last working rules in use.

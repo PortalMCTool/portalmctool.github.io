@@ -124,6 +124,9 @@ The item itself still converts (model, icon, mapping) when the armor cannot be d
   Folia server that has Geyser-Spigot or Floodgate.
 - Geyser is not reloaded automatically after a conversion, and nothing converts on its own: run
   `/portal convert` when the pack changes.
+- A very large pack needs much memory, and the plugin converts inside the server. In a test, a 19 MB pack
+  with about 20,000 item variants needed a Java heap of about 1.5 GB for the conversion alone. See
+  [The conversion fails](plugin/troubleshooting.md#the-conversion-fails).
 - The Minecraft version comes from the pack's `pack_format`. A pack that declares the wrong format is
   converted for the wrong version unless you pass `--version`.
 

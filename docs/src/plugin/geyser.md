@@ -67,7 +67,7 @@ Geyser host. Use the destination names in the table and merge locale keys with a
 If `geyser.folder` points to a shared Geyser data folder, automatic installation is also possible.
 Install Portal-Geyser on the proxy or standalone host for displays and custom entities.
 For separate entity packs, copy the `.mcpack` from `output-entity/<engine>/` to `packs/`.
-Keep the unpacked model files on Paper and run `/portal reload` there after conversion.
+Keep the unpacked model files on Paper, which reads them when the conversion ends.
 Restart the Geyser host and reconnect.
 
 Both text rewriting and custom entities need Floodgate or Geyser-Spigot on Paper to identify

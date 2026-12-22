@@ -160,6 +160,8 @@ warnings and errors. See [Reading diagnostics](../manual/diagnostics.md).
 Choose one engine. Portal reads local `.bbmodel` files from the [configured folders](configuration.md#custom-entity).
 The command takes only the engine name. Pack paths, `--providers`, `--config` and `--version` belong
 to Java pack conversions. To run both commands, wait for the first conversion to finish.
+Paper reads the new models when the conversion ends. With
+[`include-in-pack`](configuration.md#custom-entity) on, it keeps reading the main pack instead.
 
 ```text
 /portal entity modelengine

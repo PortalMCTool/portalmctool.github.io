@@ -39,9 +39,10 @@ For furniture, floating items or custom tridents, see [Display entities](../plug
    first conversion to finish before starting the second. With automatic installation off, copy
    each generated `.mcpack` into Geyser's `packs/` folder.
 6. If Geyser runs on the Paper server, **restart that server**. If they run separately,
-   run `/portal reload` on Paper to read the new models and **restart the Geyser host**.
+   **restart the Geyser host**; Paper reads the new models when the conversion ends.
    Reconnect from Bedrock, spawn the model through your engine as usual and
-   [check the Geyser status](#check-the-result).
+   [check the Geyser status](#check-the-result). Until Geyser restarts, a model you changed
+   falls back to its displays.
 
 For example, save `wolf.bbmodel` in `plugins/BetterModel/models/` and run `/pt e bm`.
 Portal writes `portal_pack_bettermodel.mcpack` with the Bedrock identifier `portal:bm_wolf`.
@@ -58,7 +59,8 @@ or a previous `/portal convert` run. This leaves your item mappings, locales and
 | `output-entity/bettermodel/` | `portal_pack_bettermodel.mcpack` |
 
 Each output folder also contains `diagnostics.txt` and an unpacked `pack/` directory.
-**Keep the unpacked folder on Paper.** Portal reads it when the engine starts or you reload Portal.
+**Keep the unpacked folder on Paper.** Portal reads it when the engine starts, when you reload Portal
+and after a conversion that writes it.
 Portal-Geyser reads the model catalog and assets directly from the `.mcpack`.
 If you change [`convert.name`](../plugin/configuration.md#convert), the filenames change too.
 
@@ -68,7 +70,8 @@ Set [`custom-entity.include-in-pack`](../plugin/configuration.md#custom-entity) 
 `/portal reload`, then run your usual conversion, for example `/pt c ia`. Portal reads both
 configured engines and writes the models into the main pack in `plugins/Portal/output/`.
 In this mode Paper reads models from `output/pack/`. Rebuild with `/portal convert` after
-changing a model. The separate `/portal entity` commands still write to `output-entity/`.
+changing a model. The separate `/portal entity` commands still write to `output-entity/`, which Paper
+does not read in this mode; the command tells you so.
 
 When switching modes, move obsolete copies out of Geyser's `packs/` folder. Two packs with
 different assets for the same model ID prevent that model from loading. Follow the same
