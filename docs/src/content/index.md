@@ -11,6 +11,7 @@ What Portal converts today, and how far:
 |---|---|---|---|
 | :lucide-sword: | [Items](items/index.md) | :lucide-circle-check:{ .ok } Supported | 1.21.4+ item definitions and `custom_model_data` overrides; 3D models, sprites, animated textures, using and charging states. |
 | :lucide-armchair: | [Display entities](../plugin/displays.md) | :lucide-circle-alert:{ .partial } Partly | Portal-Geyser renders item and block displays, including furniture and custom tridents. |
+| :lucide-bug: | [Custom entities](custom-entities.md) | :lucide-circle-alert:{ .partial } Partly | ModelEngine and BetterModel mobs from `.bbmodel` files, with animation, tint and bone visibility. Requires Portal on Paper and Portal-Geyser. |
 | :lucide-smile: | [Fonts & Emoji](fonts.md) | :lucide-circle-check:{ .ok } Supported | Bitmap fonts become Bedrock glyph sheets. Moved glyphs need the [plugin](../plugin/index.md) to show. |
 | :lucide-message-square: | [Item tooltips](tooltips.md) | :lucide-circle-alert:{ .partial } Partly | Custom default and per-item frames. Named styles need the Paper plugin. |
 | :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. Some vanilla sounds the Bedrock client plays by itself cannot be replaced. |
@@ -20,7 +21,6 @@ What Portal converts today, and how far:
 | :lucide-box: | [Blocks](blocks.md) | :lucide-circle-alert:{ .partial } Partly | Block states the pack shows differently from vanilla become Geyser custom blocks with culling, tint and animated textures. Multipart models can rotate each part independently. For random model choices, Portal uses the first model. |
 | :lucide-mountain-snow: | [Biomes](biomes.md) | :lucide-circle-check:{ .ok } Supported | Custom worldgen biomes become Geyser custom biome mappings (`biomes_mapping.json`) with sky, fog, water, vegetation colors and Nether spore/ash precipitation, plus custom `256 × 256` grass, foliage and dry foliage colormaps. |
 | :lucide-shield: | [Armor](items/armor.md) | :lucide-circle-alert:{ .partial } Partly | Supports player armor, wolf armor, armor for horses and zombie horses, llama carpets and dyeable layers. [Elytra wings](items/armor.md#elytra) require Portal-Geyser. [Armor trims](items/armor.md#armor-trims) support palette icons and native Bedrock rendering where available. |
-| :lucide-bug: | Entities | :lucide-circle-x:{ .no } Not yet | ModelEngine bones are items to Portal; leave them out with `"modelengine:*": { "exclude": true }` in `items.modern` of a [content config](config.md). |
 | :lucide-sparkles: | Shaders | :lucide-circle-x:{ .no } Not yet | |
 
 ## The pipeline

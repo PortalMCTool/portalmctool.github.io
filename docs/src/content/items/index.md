@@ -117,6 +117,10 @@ single value.
 
 ## Items left out
 
+For animated mobs, use [custom entities](../custom-entities.md). Item exclusions only
+affect the Java resource pack. Portal reads the engine's `.bbmodel` files separately. Keep any
+item mappings needed for [display fallback](../../limitations.md#custom-entities).
+
 Server packs often contain items nobody holds. ModelEngine puts every bone of its entity models in the
 `modelengine` namespace, and ItemsAdder registers each bone twice: as a definition under
 `assets/modelengine/items/` and as a `custom_model_data` of `leather_horse_armor`. Its internal player-model

@@ -15,11 +15,12 @@ See Geyser's own pages on [resource packs](https://geysermc.org/wiki/geyser/pack
 [custom items](https://geysermc.org/wiki/geyser/custom-items) and
 [custom blocks](https://geysermc.org/wiki/geyser/custom-blocks).
 
-For [display entities](displays.md), put the matching Portal-Geyser JAR in `extensions/`.
+For [display entities](displays.md) and [custom entities](../content/custom-entities.md), put the matching
+Portal-Geyser JAR in `extensions/` and require resource packs.
 
 ## What Portal copies
 
-With `geyser.install: true` and a known Geyser folder, every successful conversion copies:
+With `geyser.install: true` and a known Geyser folder, `/portal convert` installs the following files.
 
 | From `plugins/Portal/output/` | To Geyser's folder |
 |---|---|
@@ -31,6 +32,10 @@ With `geyser.install: true` and a known Geyser folder, every successful conversi
 
 Automatic installation removes the previous Portal item, block or biome mapping if that output
 is absent from the new conversion. The display table travels inside the pack.
+
+`/portal entity` copies only the [selected engine's archive](../content/custom-entities.md#where-the-files-go)
+to `packs/`. The model catalog is inside the archive at `portal/custom-entities.json`.
+Existing mappings, locales and the font remap stay in place.
 
 For `locales/overrides/`, Portal tracks its own keys in
 `plugins/Portal/managed_locales.json`, so manual overrides added by an administrator are preserved while
@@ -60,7 +65,10 @@ Portal has to run on the Paper server, but it can still produce the files for a 
 set `geyser.install: false` and copy the files in the [table above](#what-portal-copies) to the
 Geyser host. Use the destination names in the table and merge locale keys with any manual overrides.
 If `geyser.folder` points to a shared Geyser data folder, automatic installation is also possible.
-Install Portal-Geyser on the proxy or standalone host for displays. Restart that host and reconnect.
+Install Portal-Geyser on the proxy or standalone host for displays and custom entities.
+For separate entity packs, copy the `.mcpack` from `output-entity/<engine>/` to `packs/`.
+Keep the unpacked model files on Paper and run `/portal reload` there after conversion.
+Restart the Geyser host and reconnect.
 
-The text rewriting only works where Portal can ask Floodgate or Geyser whether a player is on Bedrock, so
-that server needs Floodgate or Geyser-Spigot.
+Both text rewriting and custom entities need Floodgate or Geyser-Spigot on Paper to identify
+Bedrock players. For custom entities the proxy must also pass `portal:models` messages both ways.

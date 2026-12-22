@@ -5,15 +5,18 @@ icon: lucide/terminal
 
 # Usage
 
-All commands need the permission `portal.admin` (operators have it by default). `/portal` alone is the same
-as `/portal status`.
+On Paper, `/portal` and `/pt` require `portal.admin` (operators have it by default).
+Either command alone shows status. You can mix long and short names, for example `/portal e meg`
+or `/pt entity bettermodel`. [Geyser commands](#portalgeyser-status) have separate permissions.
 
-| Command | What it does |
-|---|---|
-| `/portal convert [pack] [options]` | Converts a pack in the background. |
-| `/portal export <pack> [options]` | Saves an editor project in `plugins/Portal/export/pack.portal`. |
-| `/portal reload` | Reads `config.yml` and `font_remap.json` again. Does not convert. |
-| `/portal status` | Shows whether a conversion runs, the last result and the font remap in use. |
+| Command | Short form | What it does |
+|---|---|---|
+| `/portal convert [pack] [options]` | `/pt c ia` for ItemsAdder | Converts a Java resource pack in the background. |
+| `/portal entity modelengine` | `/pt e meg` | Builds the ModelEngine pack. |
+| `/portal entity bettermodel` | `/pt e bm` | Builds the BetterModel pack. |
+| `/portal export <pack> [options]` | `/pt ex pack.zip` | Saves an editor project in `plugins/Portal/export/pack.portal`. |
+| `/portal reload` | `/pt r` or `/pt rl` | Rereads settings, model catalogs and the font remap. |
+| `/portal status` | `/pt s` or `/pt st` | Shows conversion progress, the last result and the current settings. |
 
 ## `/portal convert`
 
@@ -152,6 +155,19 @@ warnings and errors. See [Reading diagnostics](../manual/diagnostics.md).
 | `--config was given twice` / `--config needs a value` | Each option takes exactly one value. |
 | `The ItemsAdder plugin is not installed` / `No pack of ItemsAdder was found` | Generate the pack in the plugin folder or give the pack path or URL directly. |
 
+## `/portal entity`
+
+Choose one engine. Portal reads local `.bbmodel` files from the [configured folders](configuration.md#custom-entity).
+The command takes only the engine name. Pack paths, `--providers`, `--config` and `--version` belong
+to Java pack conversions. To run both commands, wait for the first conversion to finish.
+
+```text
+/portal entity modelengine
+/portal entity bettermodel
+```
+
+See [Custom entities](../content/custom-entities.md) for installation, output paths and how to check a live model.
+
 ## `/portal export`
 
 Use a pack path, an HTTPS link or a [provider](#providers). The pack argument is required.
@@ -177,14 +193,20 @@ Provider settings are stored as hints alongside the catalog entries, separate fr
 
 ## `/portal reload`
 
-Reads `config.yml` again and `plugins/Portal/font_remap.json`, and restarts the text rewriting with the new
-settings. Use it after editing `config.yml`. It does not convert.
+Rereads `config.yml`, the converted model catalogs and `plugins/Portal/font_remap.json`.
+It restarts text rewriting with the new settings. Changes to source models still need a conversion.
 
 Content configs are read at each conversion, so editing a file in `content_configs/` needs no reload.
 
+## `/portalgeyser status`
+
+Run `/portalgeyser status` or `/ptg status` on Geyser with `portalgeyser.status`.
+It shows registered models, sessions with verified packs and active model instances.
+See [Check the result](../content/custom-entities.md#check-the-result) to interpret each count.
+
 ## `/portalgeyser reload`
 
-Run this on the Geyser host to reload [display overrides](displays.md#override-an-item-pose).
+Run this or `/ptg reload` on the Geyser host to reload [display overrides](displays.md#override-an-item-pose).
 It requires `portalgeyser.reload`. Check the Geyser console for the result.
 Restart Geyser and reconnect after changing the pack or extension.
 
@@ -193,11 +215,12 @@ Restart Geyser and reconnect after changing the pack or extension.
 ```text
 Portal 0.1.0-SNAPSHOT
 Conversion: idle
-Last conversion since start: 18 items, 148 variants, 4 glyphs, 0 GUI backgrounds, 0 tooltip styles, 24 sounds, 40 block states, 0 translations
+Custom entities: enabled, separate packs
+Last conversion since start: 18 items, 148 variants, 4 glyphs, 0 GUI backgrounds, 0 tooltip styles, 24 sounds, 40 block states, 0 translations, 0 biomes, 0 custom entities
 Font remap: 7 characters replaced, 0 dropped, 0 tooltip styles (plugins/Portal/font_remap.json)
 Text rewriting for Bedrock players: on
 ```
 
-Before the first conversion since start, the third line shows the usage of `/portal convert` instead.
+Before the first conversion since start, Portal shows the usage of `/portal convert` in place of the last result.
 "Text rewriting for Bedrock players: off" means `text.rewrite` is `false` or PacketEvents was not ready; the
 console says which.

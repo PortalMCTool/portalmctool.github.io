@@ -18,6 +18,8 @@ result to Geyser yourself.
       your emoji.
     - **Named [item tooltips](../content/tooltips.md) need Portal on Paper.** Install the matching
       `font_remap.json` on Paper to let the plugin tag outgoing items with their style.
+    - **[Custom entities](../content/custom-entities.md) need both Portal and Portal-Geyser.** Paper
+      reads the live engine state and Geyser shows the model to each Bedrock viewer.
     - **Nothing is installed or reloaded for you.** Copy the files into Geyser and reload it after every
       conversion.
     - **No automatic re-conversion** when the pack changes.
@@ -31,6 +33,7 @@ result to Geyser yourself.
 | | Plugin | Manual |
 |---|:---:|:---:|
 | Items, models, textures, icons | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
+| [Live ModelEngine and BetterModel entities](../content/custom-entities.md) | :lucide-circle-check:{ .ok } with Portal-Geyser | :lucide-circle-x:{ .no } |
 | Glyphs that keep their character (`U+E200`–`U+F8FF` in the default font) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Moved glyphs (other fonts, other characters) | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } needs the plugin |
 | [Sounds](../content/sounds.md) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |

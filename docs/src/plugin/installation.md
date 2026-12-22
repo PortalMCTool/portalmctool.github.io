@@ -51,8 +51,9 @@ To build it yourself, see [Building and testing](../developer/building.md):
 
 ## Geyser extension
 
-Portal-Geyser renders [item and block displays](displays.md), synchronizes custom crossbow charge
-times and selects [custom elytra wings](../content/items/armor.md#elytra) for each player.
+Portal-Geyser renders [item and block displays](displays.md) and
+[ModelEngine and BetterModel entities](../content/custom-entities.md). It also synchronizes custom crossbow
+charge times and selects [custom elytra wings](../content/items/armor.md#elytra) for each player.
 
 !!! warning "Use one display renderer"
 
@@ -71,9 +72,10 @@ To build locally, use JDK 25. The build uses Geyser 2.12.1-SNAPSHOT.
 ```
 
 Put the extension JAR in the `extensions/` directory of the Geyser instance that serves Bedrock players,
-including when Geyser runs on Velocity, BungeeCord or standalone. For displays, require resource packs
+including when Geyser runs on Velocity, BungeeCord or standalone. For displays and custom entities, require resource packs
 in Geyser's [gameplay settings](displays.md#install-on-a-new-server).
-Convert the pack again with the updated converter, install the new pack and mapping in Geyser, then
+For animated models, follow [Convert your first model](../content/custom-entities.md#convert-your-first-model).
+For item and block displays, convert the pack again, install the new pack and mapping in Geyser, then
 restart Geyser to load the extension. Crossbow pull stages use the vanilla 25-tick duration when the
 extension is absent.
 
@@ -85,7 +87,10 @@ plugins/Portal/
 ├── font_remap.json         # the remap in use (when the last conversion made one)
 ├── managed_locales.json    # translation keys Portal manages in Geyser's locales/overrides/
 ├── content_configs/        # your content configs: <name>.json, used with --config <name>
-├── output/                 # the result of the last conversion
+├── output-entity/          # separate packs from /portal entity
+│   ├── modelengine/        # .mcpack, diagnostics.txt and pack/ for ModelEngine
+│   └── bettermodel/        # .mcpack, diagnostics.txt and pack/ for BetterModel
+├── output/                 # the result of the last Java pack conversion
 │   ├── <pack name>.mcpack  # the Bedrock resource pack
 │   ├── items_mapping.json  # the Geyser item mapping (when the pack has items)
 │   ├── blocks_mapping.json # the Geyser block mapping (when the pack has custom blocks)
@@ -104,15 +109,16 @@ The `.mcpack` is named after `convert.name` in lower case, with `_` for spaces a
 ## Metrics
 
 The Paper plugin uses [bStats](https://bstats.org/docs/server-owners). Alongside the standard server
-and plugin statistics, Portal reports two values from the last successful conversion on this server.
+and plugin statistics, Portal reports two values from the last successful Java resource pack conversion.
 
 - **Input pack size** groups the ZIP size (including downloaded ZIPs) or the total size of indexed files
   in the input folder into MiB ranges. Extra provider folders are excluded.
 - **Pack format** uses the highest known major format declared in `pack.mcmeta`, or `Unknown` when
   no known format matches. The command's `--version` option does not change this value.
 
-Portal caches these two values in `plugins/Portal/metrics.json` across restarts. Failed conversions and
-editor exports leave them unchanged. Neither chart includes pack names, URLs, paths or file contents.
+Portal caches these two values in `plugins/Portal/metrics.json` across restarts. Separate entity
+conversions with `/portal entity`, failed conversions and editor exports leave them unchanged.
+Neither chart includes pack names, URLs, paths or file contents.
 
 To disable bStats for all plugins using its shared configuration, set `enabled: false` in
 `plugins/bStats/config.yml` and restart the server.

@@ -31,13 +31,15 @@ If `JAVA_HOME` is not set, set it for the shell first:
 | Task | What it does |
 |---|---|
 | `build` | Compiles and tests every module and builds both the Paper plugin and the Geyser extension. |
-| `:types:test :icon-render:test :core:test` | Tests of the library modules. |
+| `:shared:test :icon-render:test :core:test` | Tests of the library modules, including the custom entity protocol. |
 | `:plugin-paper:test` | Tests of the plugin (config, download, conversion, font remap, text rewriting, Bedrock detection). |
 | `:plugin-paper:shadowJar` | Builds `plugin-paper/build/libs/Portal-<version>.jar`, the jar a server loads. |
 | `:extension-geyser:test :extension-geyser:jar` | Tests the Geyser extension and builds `extension-geyser/build/libs/Portal-Geyser-<version>.jar`. |
 | `:extension-geyser:checkDisplayRegistry` | Checks both display entities, state updates and conflict handling offline. Supply `-PdisplayPack=path/to/portal_pack.mcpack` to check the generated pack and `-PgeyserJar=path/to/Geyser-Spigot.jar` to test a specific build. |
-| `publishToMavenLocal` | Publishes `types`, `icon-render` and `core`. |
+| `:extension-geyser:checkNativeRegistry` | Generates a model pack and Paper payload, then checks Geyser registration, pack selection, model updates and display restoration offline. |
+| `publishToMavenLocal` | Publishes `shared`, `icon-render` and `core`. |
 | `:core:convertPack --args="..."` | Converts a pack and checks the result. See [Command line](../manual/command-line.md). |
+| `:core:previewNativeModels --args="--modelengine blueprints --bettermodel models"` | Builds a preview archive under `output_test/native/` from one or both local model folders. Paths start at the repository root. |
 | `:core:renderIcon` | Draws inventory icons of vanilla models (or `--pack <zip>` models) into `output_test/` with a `sheet.png`. |
 | `:core:fontCalibration` | Builds a Bedrock add-on to measure how glyph sheets are drawn in a client. |
 
@@ -45,6 +47,13 @@ The version is `0.1.0-SNAPSHOT` unless `-PreleaseVersion=<version>` is given. In
 `'-PreleaseVersion=0.1.0-rc.1'`.
 
 ## Tests
+
+Both registry checks live in `extension-geyser/src/test/java/`. Each runs in its own JVM because
+Geyser freezes its registry during initialization. Run them explicitly alongside the unit tests.
+
+```powershell
+.\gradlew.bat :extension-geyser:test :extension-geyser:checkDisplayRegistry :extension-geyser:checkNativeRegistry
+```
 
 Tests never use the network or binary fixtures: packs, images and vanilla stand-ins are built in memory,
 and downloads are served by a local HTTP server. Writer tests run `PackChecker` over their output, which

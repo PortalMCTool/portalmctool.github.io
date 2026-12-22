@@ -111,8 +111,9 @@ If both appear, try a custom item. If a vanilla sword works but a chair is missi
   corrects the tilt of its `HEAD` pose. ItemsAdder uses the original trident stack and display rotation.
   Reconvert with the relevant provider after changing a projectile model.
 
-This feature covers Java display entities. It does not import native animated mobs from ModelEngine or
-BetterModel. See [Limitations](../limitations.md#display-entities).
+For animated mobs from ModelEngine or BetterModel, use [Custom entities](../content/custom-entities.md).
+Portal can keep a changed item such as a weapon as a separate display while the rest of the mob
+uses its Bedrock model.
 
 ## Override an item pose
 

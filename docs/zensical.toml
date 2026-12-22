@@ -41,6 +41,7 @@ nav = [
       "content/items/armor.md",
     ] },
     "content/blocks.md",
+    "content/custom-entities.md",
     "content/biomes.md",
     "content/fonts.md",
     "content/tooltips.md",

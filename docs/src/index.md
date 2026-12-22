@@ -30,6 +30,8 @@ flowchart LR
 - **Languages**: `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied.
 - **[Display entities](plugin/displays.md)** let Bedrock players see furniture, floating items and display
   blocks through Portal-Geyser.
+- **[Custom entities](content/custom-entities.md)** bring ModelEngine and BetterModel mobs to Bedrock
+  with geometry, textures and animations from Blockbench files.
 - **Custom blocks**: the note block, tripwire, mushroom and other block states a pack shows differently from
   vanilla become Geyser custom blocks.
 
@@ -86,10 +88,10 @@ require Portal-Geyser. GUI and armor trims have partial support. See [Content](c
 1. Put `Portal-<version>.jar` and the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or
    Floodgate, and start the server once.
 2. Save `pack.zip` in the server root (the directory you start Java from), or use a direct link to it.
-3. Run `/portal convert pack.zip`. Add `--config <name>` to use a [content config](content/config.md), for
-   example to leave out ModelEngine models.
-4. For [display entities](plugin/displays.md), install the matching extension on the Geyser host.
-   Restart Geyser and reconnect.
+3. Run `/portal convert pack.zip`. Add `--config <name>` to use a [content config](content/config.md).
+4. For [display entities](plugin/displays.md) or [custom entities](content/custom-entities.md), install
+   the matching extension on the Geyser host. Use `/pt e meg` for ModelEngine or `/pt e bm` for
+   BetterModel. Restart Geyser and reconnect.
 
 !!! warning "Early software"
 

@@ -23,7 +23,7 @@ dependencies {
 }
 ```
 
-The jars target Java 21. `core` brings `types` (and Gson) with it.
+The jars target Java 21. `core` brings `shared` and Gson with it.
 
 ## Convert a pack
 
@@ -79,6 +79,28 @@ handling as the plugin. `JavaPack.open(path, extraRoots, options, diagnostics)` 
 below the pack (what the plugin does with the `contents` of ItemsAdder); `OverlayPackSource` combines
 several sources into one.
 
+## Convert Blockbench models
+
+`BedrockConverter.nativePack` builds a [custom entity pack](../content/custom-entities.md) from a
+local folder. It replaces the `pack/` subfolder of the chosen output directory. The engine and
+Portal plugins handle spawning and animation state on a live server.
+
+```java
+Diagnostics diagnostics = new Diagnostics();
+Path output = Path.of("output-entity", "modelengine");
+var source = new NativeModelWriter.Source(NativeModelWriter.Engine.MODEL_ENGINE,
+        Path.of("plugins", "ModelEngine", "blueprints"), Map.of(), 1.0);
+ConversionResult result = BedrockConverter.nativePack(output, BedrockOptions.defaults(),
+        List.of(source), diagnostics);
+if (result.hasPack()) {
+    McpackWriter.write(result, output.resolve("portal_pack_modelengine.mcpack"));
+}
+diagnostics.all().forEach(System.out::println);
+```
+
+Use `NativeModelWriter.Engine.BETTER_MODEL` and the corresponding model folder for BetterModel.
+`NativeModelWriter`, `BedrockConverter` and `McpackWriter` are in `dev.portal.core.write`.
+
 ## Output
 
 ```text
@@ -117,8 +139,9 @@ For an overlay, the player also needs a compatible full pack. See [Display modes
 `soundBytes` (their size), `playerFiles` (the swing fix with its player entity and, for tagged items,
 the animation controllers), `armorItems` (items also drawn on the body), `blocks` and `blockStates` (custom
 blocks and their states in `blocks_mapping.json`, at `blockMapping()`), `langLocales` and `langEntries` (Java
-locales and entries in `locales/`, at `localesDir()`). `isEmpty()` is `true` only when there is no variant,
-glyph, sound, block state, GUI background or language entry.
+locales and entries in `locales/`, at `localesDir()`) and `customEntities` (converted models).
+`hasPack()` reports whether the conversion produced resource pack assets. A conversion with
+only biome mappings can have `hasPack() == false` and `isEmpty() == false`.
 
 `PackOptions.withTargetFormat(n)` picks the overlays for a resource pack format. `PackFormats.versionOf(n)`
 gives the last Minecraft release of a format, `PackFormats.formatOf(version)` the format of a release, and

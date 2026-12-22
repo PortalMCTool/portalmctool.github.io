@@ -27,12 +27,31 @@ Portal is early software. This page lists what is not done, and what is done but
 
 ## Display entities
 
-[Portal-Geyser](plugin/displays.md) covers Java item and block displays. It does not import native
-ModelEngine or BetterModel animations. Block displays are visual only. Fluids are hidden and block
-entity details such as sign text and banner patterns are unavailable.
+[Portal-Geyser](plugin/displays.md) covers Java item and block displays. Block displays are visual
+only. Fluids are hidden and block entity details such as sign text and banner patterns are unavailable.
 
 For connectable furniture, the server supplies the neighbour state. A corner can keep an extra armrest
 until another chair is placed. Compare the same placement on Java and Bedrock before diagnosing the cause.
+
+## Custom entities
+
+[Custom entities](content/custom-entities.md) require the Paper plugin, a supported engine and
+Portal-Geyser. A separate entity pack contains the model assets needed for native rendering.
+For **display fallback**, the player also needs a [full display pack](plugin/displays.md#choose-a-mode)
+and any relevant item mappings. If a required bone item is missing, that part can disappear.
+
+- **Engine behavior.** The ModelEngine adapter targets R4.2.0. A custom pivot or non-uniform
+  scale can force display rendering. BetterModel supports general entity and dummy models.
+  Player skins, limbs and viewer-specific animation overrides keep their original displays.
+  For either engine, other viewers can see a player's model while the player keeps their own view.
+- **Animation.** Portal converts up to 256 clips per model and plays up to two compatible clips at once.
+  A skipped clip can leave the model in its default pose if no other supported clip is playing.
+  Bake expressions and custom timing into numeric keyframes before conversion.
+- **Bone visibility.** The first 48 bones with cubes can be hidden independently. A larger model can
+  still render. Changing an item or hiding a bone outside those slots can return it to display rendering.
+- **Size and counts.** Each `.bbmodel` can be up to 24 MiB. Geyser can register up to 4,096 distinct
+  custom model IDs. Each viewer can track up to 128 instances, with up to 512 visual item displays
+  per instance and 4,096 in total. These counts include the Java displays hidden by native rendering.
 
 ## Providers
 

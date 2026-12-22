@@ -5,7 +5,8 @@ icon: lucide/life-buoy
 
 # Troubleshooting
 
-Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`.
+Start with `/portal status` and `plugins/Portal/output/diagnostics.txt`. For a separate
+[custom entity pack](#a-custom-entity-is-missing), open the diagnostics in its own output folder.
 
 ## The plugin does not load
 
@@ -67,6 +68,14 @@ Try the [sword and log check](displays.md#check-the-result). If both are invisib
 Geyser console for an extension conflict, an optional pack or a missing full pack. If only custom
 items are missing, compare the installed pack and mappings with the same conversion output.
 See [Display troubleshooting](displays.md#troubleshooting) for specific messages.
+
+## A custom entity is missing
+
+For `/pt e meg` or `/pt e bm`, read `diagnostics.txt` in `plugins/Portal/output-entity/modelengine/`
+or `plugins/Portal/output-entity/bettermodel/`. If the conversion succeeded, run `/ptg status` on
+Geyser with a Bedrock player near the model. [Check the counters](../content/custom-entities.md#check-the-result)
+to narrow the problem down to registration, pack selection or the live model.
+See [custom entity messages](../content/custom-entities.md#troubleshooting) for specific fixes.
 
 ## Items are missing on Bedrock
 

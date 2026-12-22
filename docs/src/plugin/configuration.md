@@ -11,7 +11,7 @@ Portal is configured in three places:
 |---|---|---|
 | [`/portal convert`](usage.md#portal-convert) | The source pack, metadata providers, content config and Minecraft version for one conversion. | Every run |
 | [Content config](../content/config.md) (`portal.json`) | What each item is: left out, base item, name, offhand, creative menu, equipment (armor), raw components. | Per pack |
-| `plugins/Portal/config.yml` (this page) | The default pack, metadata provider order, conversion options, Geyser, text rewriting and downloads. | Rarely |
+| `plugins/Portal/config.yml` (this page) | The default pack, metadata provider order, [custom entity folders](#custom-entity), conversion options, Geyser, text rewriting and downloads. | Rarely |
 
 Run `/portal reload` after editing `config.yml`. Most invalid values fall back to a default with a console warning.
 An invalid `geyser.display-mode` stops the next conversion.
@@ -49,6 +49,18 @@ optimizer:
   compression-level: 6
   validate: true
   write-path-map: false
+
+custom-entity:
+  enabled: true
+  include-in-pack: false
+  modelengine:
+    folders: [plugins/ModelEngine/blueprints]
+    aliases: []
+    scale: 1
+  bettermodel:
+    folders: [plugins/BetterModel/models]
+    aliases: []
+    scale: 1
 
 geyser:
   display-mode: portal
@@ -210,6 +222,40 @@ For example, change `../ItemsAdder/output/generated.zip` to `plugins/ItemsAdder/
 and list `itemsadder` under `providers` to keep reading its metadata. Use `source: ia` if you also
 need the fallback assets from `contents/*/resourcepack`.
 
+## `custom-entity`
+
+Use these settings for [ModelEngine and BetterModel](../content/custom-entities.md). They apply to local files
+on the Paper server. A downloaded Java pack or `portal.json` cannot add model folders.
+
+| Setting | Default | Effect |
+|---|---|---|
+| `enabled` | `true` | Enables entity conversion and synchronization for Bedrock players. |
+| `include-in-pack` | `false` | Paper reads separate outputs from `/portal entity`. Set to `true` to build and read models in the [main pack](../content/custom-entities.md#include-models-in-the-main-pack). |
+
+Each engine has its own `folders`, `aliases` and `scale` under `modelengine` or `bettermodel`.
+
+- **Folders.** List one or more roots. Portal scans subfolders for `.bbmodel` files. An empty
+  list skips that engine's input.
+- **Aliases.** Each entry maps a file path relative to a configured root to a Bedrock model name.
+  Portal uses the filename without its extension by default, lowercases it and replaces runs of
+  characters outside `a-z`, `0-9` and `_` with an underscore. The engine still looks up the original
+  file name. Give models distinct source names as well as distinct Bedrock IDs.
+- **Scale.** A visual multiplier greater than zero and at most `64`. Invalid values revert to `1`.
+  The engine still controls the hitbox.
+
+For example, this changes the Bedrock ID of `plugins/ModelEngine/blueprints/boss/dragon.bbmodel`
+to `portal:me_fire_dragon`. BetterModel IDs start with `portal:bm_`.
+
+```yaml title="Merge into plugins/Portal/config.yml"
+custom-entity:
+  modelengine:
+    aliases:
+      - "boss/dragon.bbmodel=fire_dragon"
+```
+
+Run `/portal reload` to apply settings, then [rebuild and install the pack](../content/custom-entities.md#convert-your-first-model)
+after changing inputs, scale or aliases.
+
 ## `geyser`
 
 `display-mode`
@@ -219,8 +265,8 @@ need the fallback assets from `contents/*/resourcepack`.
 
 `install`
 :   Publish the pack, mappings and locale overrides to Geyser's data folder.
-    A copy of each generated file is available in `plugins/Portal/output/`. See
-    [Geyser](geyser.md).
+    Portal keeps the main output in `plugins/Portal/output/` and separate entity packs in
+    `plugins/Portal/output-entity/`. See [Geyser](geyser.md).
 
 `folder`
 :   Geyser's data folder. Blank uses the Geyser-Spigot plugin's folder. Relative paths start at the server

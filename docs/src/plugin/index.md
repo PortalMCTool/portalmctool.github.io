@@ -14,15 +14,17 @@ The Paper plugin **Portal** does the whole job on your server:
 4. It rewrites chat, titles, scoreboards, item names and other text sent to Bedrock players, so the
    converted emoji show up. Java players are never touched.
 
-Follow the pages in order the first time:
+If you only need animated mobs, go straight to [Custom entities](../content/custom-entities.md).
 
 | | Page | |
 |---|---|---|
 | :lucide-download: | [Installation](installation.md) | What you need and where the jars go. |
-| :lucide-terminal: | [Usage](usage.md) | `/portal convert <pack>`, `reload` and `status`. |
+| :lucide-terminal: | [Usage](usage.md) | Paper and Geyser commands, aliases and permissions. |
 | :lucide-settings: | [Configuration](configuration.md) | The settings in `config.yml`. |
 | :lucide-file-cog: | [Content config](../content/config.md) | `portal.json`: what each item is on Bedrock. |
 | :lucide-link: | [Geyser](geyser.md) | What is copied where, and how Geyser picks it up. |
+| :lucide-armchair: | [Display entities](displays.md) | Furniture, floating blocks and item displays. |
+| :lucide-bug: | [Custom entities](../content/custom-entities.md) | Convert and display animated ModelEngine or BetterModel models. |
 | :lucide-life-buoy: | [Troubleshooting](troubleshooting.md) | When something does not work. |
 
 ## Quick start
@@ -30,8 +32,8 @@ Follow the pages in order the first time:
 1. Put `Portal-<version>.jar` (from the [releases](https://github.com/PortalMCTool/Portal/releases)) and
    the PacketEvents plugin jar in `plugins/`, next to Geyser-Spigot or Floodgate, and start the server once.
 2. Save `pack.zip` in the server root, the directory you start Java from.
-3. If the pack has ModelEngine models, or items outside the `minecraft` namespace, put a content config in
-   `plugins/Portal/content_configs/server.json`:
+3. To choose a base item for a custom item, save this content config in
+   `plugins/Portal/content_configs/server.json`.
 
     ```json
     {
@@ -39,7 +41,6 @@ Follow the pages in order the first time:
       "items": {
         "base_item": "paper",
         "modern": {
-          "modelengine:*": { "exclude": true },
           "example:ruby": { "base_item": "diamond" }
         }
       }
