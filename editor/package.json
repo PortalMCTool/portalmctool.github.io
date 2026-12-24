@@ -10,12 +10,12 @@
   },
   "dependencies": {
     "@lit-labs/virtualizer": "2.1.1",
-    "@zip.js/zip.js": "2.25.1",
+    "@zip.js/zip.js": "2.28.0",
     "lit": "3.3.3"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "typescript": "7.0.2",
-    "vite": "8.4.2"
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
   }
 }
