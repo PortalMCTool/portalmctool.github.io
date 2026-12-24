@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Editor: minor and patch releases arrive together; each major gets its own pull request.
+  - package-ecosystem: npm
+    directory: /editor
+    schedule:
+      interval: weekly
+    groups:
+      editor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # Documentation site (Zensical and uv.lock).
+  - package-ecosystem: uv
+    directory: /docs
+    schedule:
+      interval: weekly
+
+  # Pages upload and deploy only run on main, so pull requests do not exercise them.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

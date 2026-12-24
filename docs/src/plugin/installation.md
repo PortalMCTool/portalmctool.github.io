@@ -61,7 +61,7 @@ charge times and selects [custom elytra wings](../content/items/armor.md#elytra)
 
 Download `Portal-Geyser-<version>.jar` from the same [release](https://github.com/PortalMCTool/Portal/releases)
 as the Paper plugin. For a development build, open a successful
-[Plugin workflow run](https://github.com/PortalMCTool/Portal/actions/workflows/plugin.yml) and extract the JAR
+[Build workflow run](https://github.com/PortalMCTool/Portal/actions/workflows/build.yml) and extract the JAR
 from the `portal-geyser` artifact. The matching Paper plugin is in `portal-plugin`.
 
 To build locally, use JDK 25. The build uses Geyser 2.12.1-SNAPSHOT.
