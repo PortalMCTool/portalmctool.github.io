@@ -134,9 +134,8 @@ For an overlay, the player also needs a compatible full pack. See [Display modes
 `soundBytes` (their size), `playerFiles` (the swing fix with its player entity and, for tagged items,
 the animation controllers), `armorItems` (items also drawn on the body), `blocks` and `blockStates` (custom
 blocks and their states in `blocks_mapping.json`, at `blockMapping()`), `langLocales` and `langEntries` (Java
-locales and entries in `locales/`, at `localesDir()`) and `customEntities` (converted models).
-`hasPack()` reports whether the conversion produced resource pack assets. A conversion with
-only biome mappings can have `hasPack() == false` and `isEmpty() == false`.
+locales and entries in `locales/`, at `localesDir()`), `colormaps` ([biome colormaps](../content/biomes.md#colormaps)
+copied) and `customEntities` (converted models).
 
 `PackOptions.withTargetFormat(n)` picks the overlays for a resource pack format. `PackFormats.versionOf(n)`
 gives the last Minecraft release of a format, `PackFormats.formatOf(version)` the format of a release, and

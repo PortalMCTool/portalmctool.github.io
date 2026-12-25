@@ -1,5 +1,5 @@
-import { biomeEntry, type Entry } from '../catalog/catalog.ts'
-import { fontOptions, guiOptions, normalizeBiomeId, object, parseConfig, resolver, write, type Gui, type Options } from './config.ts'
+import type { Entry } from '../catalog/catalog.ts'
+import { fontOptions, guiOptions, object, parseConfig, resolver, write, type Gui, type Options } from './config.ts'
 
 interface Snapshot {
   config: Options
@@ -114,14 +114,6 @@ export class EditorSession {
 
   patch(entry: Entry, values: Options) {
     this.edit(entry, values, false)
-  }
-
-  addBiome(rawId: string) {
-    const id = normalizeBiomeId(rawId)
-    if (!id) throw Error('Enter a valid biome ID such as namespace:biome_name.')
-    const match = this.resolve(biomeEntry({ id, standalone: true }))
-    if (!match.exact) this.commit(write(this.config, ['biomes', id], {}))
-    return id
   }
 
   private edit(entry: Entry, values: Options, replace: boolean, exclusions = this.current.exclusions) {

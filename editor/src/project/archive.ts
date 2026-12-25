@@ -61,9 +61,8 @@ export async function openProject(blob: Blob) {
       throw Error('Unsupported Portal archive. Expected format version 1.')
     }
     const config = parseConfig(await read('portal.json'))
-    const biomes = files.has('biomes.json') ? JSON.parse(await read('biomes.json')) : []
     const entries = catalog(JSON.parse(await read('items.json')),
-      JSON.parse(await read('blocks.json')), JSON.parse(await read('fonts.json')), biomes)
+      JSON.parse(await read('blocks.json')), JSON.parse(await read('fonts.json')))
     return { manifest, config, entries, images: new Images(files), close: () => zip.close() }
   } catch (error) {
     await zip.close()

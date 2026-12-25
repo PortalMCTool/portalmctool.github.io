@@ -382,51 +382,6 @@ custom blocks whose light level it knows. Your config wins over them.
 }
 ```
 
-## Biomes
-
-`biomes` configures Geyser custom biome mappings ([Biomes](biomes.md)): leave a biome out, override its colors,
-fog, tags or ambient particles, or define a standalone custom biome without a datapack file.
-
-Keys are an exact Java biome id (`stellarity:crystal_crags`, `plains`), a prefix ending in `*` (`stellarity:*`,
-`stellarity:cave/*`) or `*`. The most specific matching entry wins whole.
-
-Fields:
-
-- `exclude`: omit the biome from `biomes_mapping.json`.
-- `bedrock_identifier`: explicit Bedrock biome identifier (`namespace:name` using `[a-z0-9._-]`, not `minecraft`
-  or `geyser_auto`; bare names use `geyser_custom:<name>`). Allowed on exact biome entries only.
-- `tags`: array of Bedrock biome tag strings (`[a-z0-9_.]` with optional namespace, not `minecraft:`).
-- `sky_color`, `fog_color`, `water_color`, `water_fog_color`, `grass_color`, `foliage_color`, `dry_foliage_color`:
-  `#rrggbb` hex strings (or 24-bit RGB integers).
-- `water_surface_opacity`: number from `0.0` to `1.0`.
-- `water_fog_end_distance`: non-negative distance in blocks.
-- `precipitation`: `{"type": "ash|white_ash|red_spores|blue_spores", "density": <number >= 0>}`, or `null` /
-  `false` to clear any ambient particle from the datapack.
-
-```json
-{
-  "format_version": 1,
-  "biomes": {
-    "stellarity:*": {
-      "tags": ["the_end"],
-      "water_surface_opacity": 0.65
-    },
-    "stellarity:crystal_crags": {
-      "bedrock_identifier": "stellarity:crystal_crags",
-      "tags": ["the_end"],
-      "sky_color": "#1a0a2e",
-      "fog_color": "#2a1245",
-      "water_color": "#6b4ce6",
-      "water_fog_color": "#25135e",
-      "water_fog_end_distance": 48.0,
-      "grass_color": "#8e66ff",
-      "precipitation": { "type": "blue_spores", "density": 0.25 }
-    },
-    "stellarity:internal_void": { "exclude": true }
-  }
-}
-```
-
 ## Choosing the vanilla item
 
 For each item, the first that applies wins:
@@ -448,7 +403,7 @@ stops conversion before installation.
 
 | Problem | Message in `diagnostics.txt` |
 |---|---|
-| A key other than `format_version`, `items`, `blocks`, `biomes`, `fonts`, `displays` and `optimizer` at the top | `Unknown key '<key>' is ignored` |
+| A key other than `format_version`, `items`, `blocks`, `fonts`, `displays` and `optimizer` at the top | `Unknown key '<key>' is ignored` |
 | `items` is not an object | `'items' must be an object; ignored` |
 | A key other than `base_item`, `allow_offhand`, `modern` and `legacy` inside `items` | `Unknown key 'items.<key>' is ignored` |
 | `items.modern` is not an object | `'items.modern' must be an object of item ids or patterns; ignored` |

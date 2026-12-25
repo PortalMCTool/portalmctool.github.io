@@ -1,6 +1,6 @@
 import type { Project } from '../project/archive.ts'
 import type { Entry, Section } from './catalog.ts'
-import { biomeEntries, type resolver, type Options } from '../config/config.ts'
+import type { resolver, Options } from '../config/config.ts'
 
 function status(options: Options, configured: boolean, autoGui = false) {
   const gui = options.gui as Options | undefined
@@ -38,13 +38,11 @@ function groupName(entry: Entry) {
 
 export function catalogView(project: Project, resolve: Resolve, config: Options, filters?: Filters) {
   const { entries } = project
-  const biomes = biomeEntries(entries.biomes, config)
   const initial: Section = entries.items.length ? 'items' : entries.models.length ? 'blocks'
-    : entries.fonts.length ? 'fonts' : biomes.length ? 'biomes' : 'items'
+    : entries.fonts.length ? 'fonts' : 'items'
   const active: Filters = filters ?? { section: initial, tab: 0, order: 'Pack order', ...clearFilters }
   const { section, tab, group, filter, order } = active
-  const data = section === 'biomes' ? biomes
-    : section === 'blocks' ? entries[tab ? 'states' : 'models']
+  const data = section === 'blocks' ? entries[tab ? 'states' : 'models']
     : section === 'items' && tab === 3 ? entries.variants : entries[section]
   const groups = new Map<string, number>()
   const statusOf = (entry: Entry) => stateOf(entry, resolve, config)
@@ -54,7 +52,6 @@ export function catalogView(project: Project, resolve: Resolve, config: Options,
     groups.set(key, (groups.get(key) ?? 0) + 1)
     if ((group && key !== group) || !e.search.includes(query)) return false
     if (e.kind === 'items' && !e.variant && tab && (e.item.type === 'legacy' ? 2 : 1) !== tab) return false
-    if (e.kind === 'biomes' && tab && (e.biome.standalone ? 2 : 1) !== tab) return false
     if (filter === 'All statuses' && !(e.kind === 'fonts' && tab)) return true
     const state = statusOf(e)
     if (e.kind === 'fonts' && tab && (state === 'GUI' ? 2 : 1) !== tab) return false
@@ -65,7 +62,7 @@ export function catalogView(project: Project, resolve: Resolve, config: Options,
     rows.sort((a, b) => sign * a.name.localeCompare(b.name))
   }
   // Keep thumbnail colors and status badges on the same snapshot during edits.
-  return { project, filters: active, rows, groups, statusOf, resolve, total: data.length, biomeCount: biomes.length }
+  return { project, filters: active, rows, groups, statusOf, resolve, total: data.length }
 }
 
 export type CatalogView = ReturnType<typeof catalogView>

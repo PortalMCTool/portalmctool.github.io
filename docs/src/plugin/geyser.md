@@ -27,11 +27,11 @@ With `geyser.install: true` and a known Geyser folder, `/portal convert` install
 | `<pack name>.mcpack` | `packs/<pack name>.mcpack` |
 | `items_mapping.json` | `custom_mappings/portal_items.json` |
 | `blocks_mapping.json` ([custom blocks](../content/blocks.md)) | `custom_mappings/portal_blocks.json` |
-| `biomes_mapping.json` ([custom biomes](../content/biomes.md)) | `custom_mappings/portal_biomes.json` |
 | `locales/<locale>.json` ([languages](../content/languages.md)) | `locales/overrides/<locale>.json` (merged with existing manual keys) |
 
-Automatic installation removes the previous Portal item, block or biome mapping if that output
-is absent from the new conversion. The display table and the
+Automatic installation removes the previous Portal item or block mapping if that output
+is absent from the new conversion, and deletes `custom_mappings/portal_biomes.json` left by
+earlier development builds ([why](../content/biomes.md)). The display table and the
 [custom entity](../content/custom-entities.md) catalog travel inside the pack.
 
 For `locales/overrides/`, Portal tracks its own keys in

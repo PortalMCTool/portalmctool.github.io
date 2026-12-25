@@ -212,7 +212,7 @@ Restart Geyser and reconnect after changing the pack or extension.
 Portal 0.1.0-SNAPSHOT
 Conversion: idle
 Custom entities: enabled, bone items: no-icon
-Last conversion since start: 18 items, 148 variants, 4 glyphs, 0 GUI backgrounds, 0 tooltip styles, 24 sounds, 40 block states, 0 translations, 0 biomes, 0 custom entities
+Last conversion since start: 18 items, 148 variants, 4 glyphs, 0 GUI backgrounds, 0 tooltip styles, 24 sounds, 40 block states, 0 translations, 0 custom entities
 Font remap: 7 characters replaced, 0 dropped, 0 tooltip styles (plugins/Portal/font_remap.json)
 Text rewriting for Bedrock players: on
 ```

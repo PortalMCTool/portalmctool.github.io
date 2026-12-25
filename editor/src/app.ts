@@ -196,7 +196,7 @@ export class PortalEditor extends EditorElement {
 
   private sidebar(g: CatalogView) {
     const { entries } = g.project
-    const counts = { items: entries.items.length, blocks: entries.models.length, fonts: entries.fonts.length, biomes: g.biomeCount }
+    const counts = { items: entries.items.length, blocks: entries.models.length, fonts: entries.fonts.length }
     return html`
       ${this.drawer ? html`<button class="shade" aria-label="Close sidebar" @click=${this.hideDrawer}></button>` : ''}
       <aside class=${this.drawer ? 'rail shown' : 'rail'}>

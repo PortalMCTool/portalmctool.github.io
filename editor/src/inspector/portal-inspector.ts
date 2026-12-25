@@ -1,6 +1,5 @@
 import { html, type PropertyValues } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
-import { biomeFields, biomePreview } from '../biomes/biome-editor.ts'
 import { itemEntry, type Entry } from '../catalog/catalog.ts'
 import { guiOptions, object, type Gui, type Options, type Match } from '../config/config.ts'
 import { fontFields } from '../fonts/font-editor.ts'
@@ -48,7 +47,6 @@ export class PortalInspector extends EditorElement {
       ${entry.kind === 'fonts'
         ? html`<gui-canvas .images=${project.images} .path=${entry.glyph.texture}
             .glyph=${entry.glyph} .gui=${gui} @gui-change=${(e: CustomEvent<Partial<Gui>>) => commit(e.detail)}></gui-canvas>`
-        : entry.kind === 'biomes' ? biomePreview(entry, opts)
         : modelPreview(project, entry, variant, choose)}
     </div>
     <aside class="inspector">
@@ -70,7 +68,6 @@ export class PortalInspector extends EditorElement {
         ${gui?.enable ? html`<p class="hint">GUI backgrounds are excluded from the bitmap font.</p>` : ''}
       </section>
       ${entry.kind === 'items' ? itemFields(entry.item, opts, object(config.items ?? {}), patch, !!entry.variant)
-        : entry.kind === 'biomes' ? biomeFields(entry.biome, opts, patch)
         : entry.kind === 'fonts' && gui ? fontFields(entry, gui, commit, rows => { this.previewRows = rows })
         : blockFields(opts, patch)}
       <section>

@@ -39,7 +39,7 @@ export function blockFields(opts: Options, patch: UpdateOptions) {
   </section>`
 }
 
-export function modelPreview(project: Project, entry: Exclude<Entry, { kind: 'fonts' | 'biomes' }>, variant: number, choose: (v: number) => void) {
+export function modelPreview(project: Project, entry: Exclude<Entry, { kind: 'fonts' }>, variant: number, choose: (v: number) => void) {
   const item = entry.kind === 'items' ? entry.item : null
   const variants = item?.variants ?? []
   return html`<div class="model">
