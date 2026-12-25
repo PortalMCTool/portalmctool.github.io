@@ -97,9 +97,10 @@ drawn on the body. `n` counts items with at least one armor variant.
 With ItemsAdder or Nexo, the plugin reads the armor of their items itself and adds it below your
 `portal.json` (see [Provider configs](../config.md#provider-configs)):
 
-- **ItemsAdder**: `equipments` (modern) or `armors_rendering` (older), the `equipment.id` of the item
+- **ItemsAdder**: `equipments` (modern) or `legacy_armor_renderings` (older, `armors_rendering` before
+  ItemsAdder 4.0.9), the `equipment.id` of the item
   (or `specific_properties.armor.custom_armor`), the slot, and the protection from
-  `equipment.slot_attribute_modifiers.armor`. Shared `equipments` and `armors_rendering` definitions can
+  `equipment.slot_attribute_modifiers.armor`. Shared definitions can
   live in separate YAML files or namespaces; `equipments` takes priority when both define the same ID.
 - **Nexo** uses `Components.equippable.asset_id` or `model` to read the shared equipment asset
   from the generated Java pack, with `CustomArmor.id` as the default for a shared set. Portal can also

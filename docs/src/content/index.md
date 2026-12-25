@@ -14,7 +14,7 @@ What Portal converts today, and how far:
 | :lucide-bug: | [Custom entities](custom-entities.md) | :lucide-circle-alert:{ .partial } Partly | ModelEngine and BetterModel mobs from `.bbmodel` files, with animation, tint and bone visibility. Requires Portal on Paper and Portal-Geyser. |
 | :lucide-smile: | [Fonts & Emoji](fonts.md) | :lucide-circle-check:{ .ok } Supported | Bitmap fonts become Bedrock glyph sheets. Moved glyphs need the [plugin](../plugin/index.md) to show. |
 | :lucide-message-square: | [Item tooltips](tooltips.md) | :lucide-circle-alert:{ .partial } Partly | Custom default and per-item frames. Named styles need the Paper plugin. |
-| :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. Some vanilla sounds the Bedrock client plays by itself cannot be replaced. |
+| :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. |
 | :lucide-languages: | [Languages](languages.md) | :lucide-circle-check:{ .ok } Supported | `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied. |
 | :lucide-image: | [Inventory icons](items/icons.md) | :lucide-circle-check:{ .ok } Supported | 3D items are drawn like a Java inventory slot. Supports constant and dye tints. |
 | :lucide-panels-top-left: | [GUI](fonts.md#chest-backgrounds) | :lucide-circle-alert:{ .partial } Partly | Configured bitmap characters select Classic chest backgrounds for 1–6 rows. |

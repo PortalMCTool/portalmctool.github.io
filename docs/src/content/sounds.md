@@ -23,7 +23,6 @@ own table first, and that decides what Portal has to write:
 |---|---|---|
 | A **new sound**, unknown to Geyser (`myserver:boom`) | Plays it under its Java name. | A Bedrock sound with that name. A new sound in the `minecraft` namespace loses the prefix: `minecraft:custom.radio` becomes `custom.radio`. |
 | A **vanilla sound** Geyser maps to a Bedrock sound (`block.glass.break`) | Plays the Bedrock sound (`random.glass`). | The Bedrock sound (`random.glass`) with the pack's audio. |
-| A **vanilla sound** the Bedrock client plays by itself (74 of them in the current table) | Tells the client to play its own sound. | Nothing: a pack cannot change it. A warning names it. |
 
 Portal ships a copy of Geyser's table. A weekly job proposes an update when Geyser changes it, and each
 release includes the copy of its time. The [command line](../manual/command-line.md#output) prints which
@@ -46,8 +45,6 @@ the Bedrock pack. Each file is copied once, however many sounds use it.
 
 ## Limitations
 
-- **Some vanilla sounds cannot be replaced.** Geyser has the Bedrock client play some vanilla sounds by
-  itself (see the table above); no resource pack can change those. Each one the pack changes is a warning.
 - **One Bedrock sound, several vanilla sounds.** Geyser plays several vanilla sounds as the same Bedrock
   sound (`block.glass.step` and `block.stone.step` both play `step.stone`). Replacing one replaces it for all
   of them; an info in `diagnostics.txt` lists the others. If the pack changes two of them in different ways,

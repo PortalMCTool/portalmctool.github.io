@@ -199,14 +199,6 @@ matching **resource pack**, or use `ia` or `nexo` if that plugin already include
 - A plain `- datapack` (or `- dp`) uses `world/datapacks/*` and no exclusions. Set `folders: []` to read nothing.
   Portal scans the selected files even if the server has disabled a datapack. Exclude those packs explicitly.
 
-### Updating an existing config
-
-Move `convert.providers` to the top level. Remove the old `providers.<plugin>.pack` entries and put
-the desired path or URL in `convert.source`. Portal warns about old keys and ignores them.
-For example, change `../ItemsAdder/output/generated.zip` to `plugins/ItemsAdder/output/generated.zip`
-and list `itemsadder` under `providers` to keep reading its metadata. Or use `source: ia`, which reads
-it without the list and adds the fallback assets from `contents/*/resourcepack`.
-
 ## `convert.custom-entity` { #custom-entity }
 
 These settings apply to [ModelEngine and BetterModel](../content/custom-entities.md). The `meg` and `bm`

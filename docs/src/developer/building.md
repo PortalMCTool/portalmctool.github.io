@@ -37,11 +37,9 @@ If `JAVA_HOME` is not set, set it for the shell first:
 | `:extension-geyser:test :extension-geyser:jar` | Tests the Geyser extension and builds `extension-geyser/build/libs/Portal-Geyser-<version>.jar`. |
 | `:extension-geyser:checkDisplayRegistry` | Checks both display entities, state updates and conflict handling offline. Supply `-PdisplayPack=path/to/portal_pack.mcpack` to check the generated pack and `-PgeyserJar=path/to/Geyser-Spigot.jar` to test a specific build. |
 | `:extension-geyser:checkNativeRegistry` | Generates a model pack and Paper payload, then checks Geyser registration, pack selection, model updates and display restoration offline. |
-| `publishToMavenLocal` | Publishes `shared`, `icon-render` and `core`. |
 | `:core:convertPack --args="..."` | Converts a pack and checks the result. See [Command line](../manual/command-line.md). |
 | `:core:previewNativeModels --args="--modelengine blueprints --bettermodel models"` | Builds a preview archive under `output_test/native/` from one or both local model folders. Paths start at the repository root. |
 | `:core:renderIcon` | Draws inventory icons of vanilla models (or `--pack <zip>` models) into `output_test/` with a `sheet.png`. |
-| `:core:fontCalibration` | Builds a Bedrock add-on to measure how glyph sheets are drawn in a client. |
 
 The version is `0.1.0-SNAPSHOT` unless `-PreleaseVersion=<version>` is given. In PowerShell quote it:
 `'-PreleaseVersion=0.1.0-rc.1'`.

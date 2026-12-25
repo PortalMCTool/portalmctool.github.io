@@ -77,8 +77,7 @@ no provider hooks at all.
 - For custom blocks, Portal uses the first model in a random selection and skips blockstate rotations
   outside multiples of 90 degrees or models larger than Bedrock allows. Light emission must come from
   the vanilla state, a provider or the content config. See [Blocks](content/blocks.md#limitations).
-- The vanilla sounds the Bedrock client plays by itself (a pack cannot replace them), vanilla audio files
-  and sound subtitles. See [Sounds](content/sounds.md#limitations).
+- Vanilla audio files and sound subtitles. See [Sounds](content/sounds.md#limitations).
 - Live bundle selections, dynamic special-renderer data and conditions Geyser cannot test.
   See [Item models](content/items/index.md#composite-and-special-models) for static fallbacks.
 - Arbitrary `builtin/entity` models without a supported special renderer.

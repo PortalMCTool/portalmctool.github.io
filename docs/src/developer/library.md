@@ -5,21 +5,20 @@ icon: lucide/package
 
 # Using the converter as a library
 
-The artifacts are not on a public Maven repository yet. Publish them to your local Maven repository from
-a checkout of the [Portal repository](https://github.com/PortalMCTool/Portal):
+The modules are not published to a Maven repository. Include a checkout of the
+[Portal repository](https://github.com/PortalMCTool/Portal) in your Gradle build instead:
 
-```powershell
-.\gradlew.bat publishToMavenLocal
+```kotlin title="settings.gradle.kts"
+includeBuild("../Portal")
 ```
 
 ```kotlin title="build.gradle.kts"
 repositories {
-    mavenLocal()
     mavenCentral()
 }
 
 dependencies {
-    implementation("dev.portal:portal-core:0.1.0-SNAPSHOT")
+    implementation("dev.portal:core")
 }
 ```
 
@@ -60,7 +59,7 @@ diagnostics.all().forEach(System.out::println); // (7)!
    `version.describe()` says which, for a report. A release that is not a version number throws
    `IllegalArgumentException`.
 2. `null` (the `LATEST` case) takes the latest release. The client jar is downloaded once and cached as
-   `cache/<version>.zip`.
+   `cache/<version>.v2.zip`.
 3. The `portal.json` of the pack, or `ContentConfig.EMPTY`. Use `ContentConfig.ofFile(path, diagnostics)` for
    a file the user names instead (never both), and `ContentConfig.pathOf(folder, name)` to turn a name into a
    path safely. `withFallback(other)` consults another config (a provider's) when this one has no entry. A
@@ -68,7 +67,7 @@ diagnostics.all().forEach(System.out::println); // (7)!
 4. The predicate is `content::isExcluded`: modern ids are tested while scanning, legacy overrides one at a
    time while they are built. `PackScanner.scan(pack)` excludes nothing.
 5. Gives each item its vanilla item: the `base_item` of its `items.modern` entry, else the item's own, else
-   `items.base_item`, else the default you pass (`"paper"` here). An item left without one is skipped by the
+   `items.base_item`, else `paper`. An item left without one is skipped by the
    writer.
 6. When nothing converts, nothing is written and `McpackWriter` would refuse the folder.
 7. Messages look like `[WARNING] location: message`.

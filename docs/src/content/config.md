@@ -173,7 +173,8 @@ once in `diagnostics.txt`; give those items their own exact entries, or narrow t
 For ItemsAdder, `material` (or `resource.material`, defaulting to `paper` when omitted) provides
 `base_item` for modern 1.21.4+ definitions (`graphics`, `item_model` or top-level `material`). Portal
 matches `<namespace>:<item>`, the generated `<namespace>:ia_auto/<item>` definition and any explicit
-`item_model`, and resolves `equipments` and `armors_rendering` across separate YAML files and namespaces.
+`item_model`, and resolves `equipments` and `legacy_armor_renderings` (`armors_rendering` before ItemsAdder 4.0.9) across
+separate YAML files and namespaces.
 
 For Nexo, `material` in the item's YAML, including values inherited from item templates, provides
 `base_item` for its 1.21.4+ definitions. Portal uses
@@ -184,8 +185,7 @@ path within the armor's base material.
 
 For [datapacks](../plugin/configuration.md#datapacks), Portal reads static recipe results and loot table
 item entries, including `set_components`, static `set_custom_model_data`, `sequence` and `reference`
-modifiers resolved from the selected datapacks' `item_modifier` files (or pre-1.21 plural directories
-`recipes`, `loot_tables`, `item_modifiers`, `functions` for targets before 1.21). For example, a result
+modifiers resolved from the selected datapacks' `item_modifier` files. For example, a result
 with `id: "minecraft:diamond"` and `minecraft:item_model: "gems:ruby"` sets the base of
 `assets/gems/items/ruby.json` to `minecraft:diamond`. Portal also reads `equippable` slots, equipment
 assets (`asset_id` or 1.21.2–1.21.3 `model`), and flat armor `protection` from `attribute_modifiers`. For a
@@ -193,7 +193,7 @@ vanilla item (either a 1.21.4+ `items/` definition or a legacy `models/item/` ov
 `custom_model_data` or the first value of `floats` can select an exact threshold for equipment. Using
 another vanilla item's model leaves that definition's original base item in place.
 
-Portal also reads literal items in `data/<namespace>/function/*.mcfunction` (or `functions/` before 1.21)
+Portal also reads literal items in `data/<namespace>/function/*.mcfunction`
 and its subfolders. For example, this command maps `gems:ruby` to `minecraft:diamond` without a separate
 `portal.json` entry.
 

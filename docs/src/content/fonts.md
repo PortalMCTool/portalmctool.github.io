@@ -40,9 +40,9 @@ text it sends **to Bedrock players only**, using `font_remap.json`:
 
 - system, player and disguised chat; titles, subtitles and the action bar;
 - boss bars; scoreboard objectives, team prefixes and suffixes, score display names, fixed score formats,
-  and legacy 1.20.3+ sidebar entries (promoted to display names without changing score identifiers);
+  and sidebar entries (promoted to display names without changing score identifiers);
 - tab list header, footer and player names;
-- container titles; item names, lore, written book pages, and items nested inside shulker boxes and bundles
+- container titles; item names, lore, written book pages, villager offers, and items nested inside shulker boxes and bundles
   (up to 4 levels deep);
 - signs and hanging signs (in both block entity updates and chunk data, for pre-1.21.5 JSON and 1.21.5+
   NBT text components);

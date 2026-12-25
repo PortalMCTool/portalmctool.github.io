@@ -30,8 +30,7 @@ With `geyser.install: true` and a known Geyser folder, `/portal convert` install
 | `locales/<locale>.json` ([languages](../content/languages.md)) | `locales/overrides/<locale>.json` (merged with existing manual keys) |
 
 Automatic installation removes the previous Portal item or block mapping if that output
-is absent from the new conversion, and deletes `custom_mappings/portal_biomes.json` left by
-earlier development builds ([why](../content/biomes.md)). The display table and the
+is absent from the new conversion. The display table and the
 [custom entity](../content/custom-entities.md) catalog travel inside the pack.
 
 For `locales/overrides/`, Portal tracks its own keys in
@@ -40,8 +39,8 @@ removed Portal keys are cleaned up.
 
 !!! note "Renaming the pack"
 
-    The `.mcpack` is named after `convert.name`. If you change the name, the old file stays in `packs/`;
-    delete it yourself so Bedrock players do not get both.
+    The `.mcpack` is named after `convert.name`. Portal remembers the installed file in
+    `plugins/Portal/installed_pack.txt`, so the next install under a new name removes the old pack.
 
 The Geyser folder is `geyser.folder` when set, else the data folder of the Geyser-Spigot plugin. When
 neither is known (Geyser runs elsewhere), or `geyser.install` is `false`, the report says where the files

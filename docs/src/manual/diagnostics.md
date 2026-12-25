@@ -56,10 +56,6 @@ Glyph lost texels / left out / did not fit
 :   See [Fonts & Emoji](../content/fonts.md). Menu backgrounds and very large pictures in fonts are left out
     on purpose.
 
-"... is a vanilla sound that Geyser plays with a built-in Bedrock sound ..."
-:   The Bedrock client plays this vanilla sound by itself, so a pack cannot change it. See
-    [Sounds](../content/sounds.md#limitations).
-
 "... which Geyser also plays for N other vanilla sounds ..." (info)
 :   Replacing this Bedrock sound also changes those vanilla sounds on Bedrock.
 

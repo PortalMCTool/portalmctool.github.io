@@ -131,7 +131,8 @@ mappings:
 ```
 
 Use `item_model` for a Java model, `item-identifier` for the mapped Bedrock identifier, or
-`model-data` for a numeric custom model data value. Give each rule a unique selector.
+`model-data` for a numeric custom model data value. Give each rule a unique selector. A rule with only
+`type` applies to every display of that item, and a rule with a selector wins over it.
 Use `general` for defaults. Options include `hand`, `y-offset`, `vanilla-scale`,
 `vanilla-scale-multiplier`, `rotation` and `translation`. Vectors use `[x, y, z]`.
 These options apply to item displays; block displays ignore them.

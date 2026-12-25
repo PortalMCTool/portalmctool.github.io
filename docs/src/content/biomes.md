@@ -17,9 +17,6 @@ Portal does not convert custom worldgen biomes. Geyser handles them itself:
 
 See [Geyser's custom biome guide](https://geysermc.org/wiki/geyser/custom-biomes) for both.
 
-Earlier development builds of Portal installed `custom_mappings/portal_biomes.json`. Portal deletes that file the
-next time it installs a conversion, so it cannot override the biomes Geyser reads itself.
-
 ## Colormaps
 
 If the source resource pack contains custom `256 × 256` PNG colormaps under `assets/minecraft/textures/colormap/`,

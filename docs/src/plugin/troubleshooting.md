@@ -126,8 +126,6 @@ See [custom entity messages](../content/custom-entities.md#troubleshooting) for 
 
 - `convert.sounds` must be `true`, and the report must have a `Sounds:` line.
 - Search `diagnostics.txt` for the sound's name. Common reasons:
-    - "a vanilla sound that Geyser plays with a built-in Bedrock sound": the Bedrock client plays this one
-      by itself, so no pack can change it.
     - "does not exist": the audio file is missing from the pack.
     - "already defines with other sounds": the pack changes two vanilla sounds that Geyser plays as the same
       Bedrock sound, and only the first is kept.
