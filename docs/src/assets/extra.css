@@ -335,3 +335,13 @@ div.mermaid {
 .ok { color: var(--md-primary-fg-color); }
 .partial { color: #d99a00; }
 .no { color: #e35c5c; }
+
+/* Show the seven requested text colours against the same background in both themes. */
+.md-typeset .hex-example > div {
+  display: inline-block;
+  padding: .45em 1em;
+  border-radius: .35rem;
+  background: #10141c;
+  font: bold 1.45rem/1.2 var(--md-code-font-family, monospace);
+  letter-spacing: .04em;
+}

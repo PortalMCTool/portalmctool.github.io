@@ -13,10 +13,9 @@ Portal is early software. This page lists what is not done, and what is done but
 
     - Pack checks verify references and identifiers. Client rendering still varies with the pack
       and device. Check large sprites, hand positions and icons on the devices you support.
-    - The plugin has been loaded and has converted a pack on Paper 1.21.11, but **text rewriting has not
-      met a real Bedrock player** and **Folia support has not been tested on a live Folia server yet**.
-    - A pack with moved glyphs has not been tried in a client yet. Glyph size and position were measured on
-      Bedrock with test sheets, not with a converted pack.
+    - The plugin has converted a pack on Paper 1.21.11. Folia support still needs testing on a live server.
+    - Test [accented letters and gradients](content/hex.md#test-in-chat) on the Bedrock devices you
+      support. Pack checks verify glyph pixels, but the client controls text size and spacing.
     - The rotation of elements turned around the Y axis follows Blockbench's Bedrock export; if such parts
       look mirrored on Bedrock, please report it.
     - Converted sounds have not been played in a client yet. It is not known whether Bedrock plays a new
@@ -106,6 +105,9 @@ The item itself still converts (model, icon, mapping) when the armor cannot be d
 - Overrides that use only `damage` are skipped.
 - Glyphs sit 1 pixel to the right; whole lines cannot be shifted up or down; texture detail finer than a
   screen pixel is lost with `pixel` scaling. See [Fonts & Emoji](content/fonts.md).
+- [HEX gradients](content/hex.md) use a limited palette. Nearby steps can share a colour.
+  Portal can substitute white Vietnamese letters in outgoing messages. Native colours and
+  client-side input can still use Bedrock's smaller Unicode font.
 - 3D icons are clipped to the slot like on Java, so models placed far from the centre fall back to a texture.
 - A changed vanilla sound replaces the Bedrock sound, also for the other vanilla sounds Geyser plays as that
   sound, and its vanilla files are not kept (Java's `"replace": false` adds to them). The volume slider of a

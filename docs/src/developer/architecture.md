@@ -13,7 +13,7 @@ icon: lucide/blocks
 | `icon-render` | `portal-icon-render` | A software renderer that draws a model as a Java inventory slot would (`IconRenderer`). No window, deterministic, thread-safe. |
 | `core` | `portal-core` | The converter: reading packs, vanilla assets, models and textures, building items, writing the Bedrock pack, fonts, languages, sounds, `.mcpack`. |
 | `plugin-paper` | not published | The Paper plugin `Portal`: config, `/portal`, Geyser install, text rewriting with PacketEvents. Ships as `Portal-<version>.jar`. |
-| `extension-geyser` | not published | Portal-Geyser handles crossbow charge timing, elytra textures, [display entities](../plugin/displays.md) and [custom entities](../content/custom-entities.md). Ships as `Portal-Geyser-<version>.jar`. |
+| `extension-geyser` | not published | Portal-Geyser verifies font pages and handles crossbow charge timing, elytra textures, [display entities](../plugin/displays.md) and [custom entities](../content/custom-entities.md). Ships as `Portal-Geyser-<version>.jar`. |
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 | `.model` | `ModelResolver` follows parents; `ModelLoader` loads textures. |
 | `.texture` | `TextureLoader`, atlases, layer composition, animation. |
 | `.block` | `BlockScanner` finds the block states a pack shows differently from vanilla (`CustomBlocks`); `BlockStates` is the bundled list of every block state (`java_blocks.json`); `BlockTints` gives the colour of a tinted face. |
-| `.font` | `FontConverter`: glyph sheets and `FontRemap`. |
+| `.font` | `FontConverter` builds glyph sheets and `FontRemap`. `HexSheets` allocates optional colour sets on free pages and `HexLayout` records their order. |
 | `.lang` | `LangConverter`: `assets/<ns>/lang/*.json` to Geyser locale overrides (`locales/*.json`) and Bedrock `texts/*.lang`, with font remaps applied (`LangPack`). |
 | `.sound` | `SoundConverter`: `sounds.json` to Bedrock sound definitions and audio files (`SoundPack`); `SoundTable` is the bundled copy of Geyser's sound table (`geyser_sounds.json`). |
 | `.write` | `BedrockConverter` writes the pack and the item and block mappings; `McpackWriter` zips it. |
@@ -67,8 +67,8 @@ are `compileOnly` in the plugin; Gson is provided by Paper at runtime and not bu
 dev.portal.plugin            PortalPlugin, PortalConfig (checked config.yml)
 dev.portal.plugin.convert    ConvertRequest, ConvertService, ConvertReport, GeyserInstaller
 dev.portal.plugin.provider   Providers, PackSourceProvider, ContentProvider, ItemsAdderProvider, NexoProvider, DatapackProvider, ModelProvider
-dev.portal.plugin.font       FontRemapTable, ComponentRewriter
-dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, SignTextRewriter, BedrockDetector
+dev.portal.plugin.font       FontRemapTable, ComponentRewriter, HexText
+dev.portal.plugin.packet     PacketRewriteListener, ItemTextRewriter, SignTextRewriter, BedrockDetector, FontSessions
 dev.portal.plugin.command    PortalCommand, ConvertArguments
 dev.portal.plugin.entity     ModelBridge, ModelStream, ModelViewers, EntityModel
 ```
@@ -83,8 +83,15 @@ Both commands use the same resolution rules.
 `convert` and `ConvertArguments` have no Bukkit types, so they are tested
 without a server. The packet listener checks the packet
 type and whether the player is on Bedrock (Floodgate, then Geyser, through reflection) before decoding
-anything, so Java players cost one lookup per handled packet. The font table is a 65,536-bit set per font;
-text with no listed character is returned as the same instance.
+anything, so Java players cost one lookup per handled packet. Ordinary remapping uses a
+65,536-bit set per font.
+
+For [HEX and Vietnamese text](../content/hex.md), the `hex` section in `font_remap.json` binds
+the alphabet, ordered colour sets and pages to the pack UUID. `FontPacks` indexes sheets at pack
+load and checks for conflicting pages when Geyser selects packs for a session. Paper uses
+`FontSessions` to check that session before `HexText` rewrites the default font. If a required
+page is missing or shared, ordinary remapping still runs. Player chat keeps its signed body
+and uses the unsigned component for display.
 
 ## Custom entity synchronization
 

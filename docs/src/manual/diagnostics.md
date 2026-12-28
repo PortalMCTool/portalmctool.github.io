@@ -64,6 +64,12 @@ Glyph lost texels / left out / did not fit
 
 ## Warnings worth acting on
 
+`Java lettering`
+:   For [HEX colours and Vietnamese text](../content/hex.md), check the selected Java version
+    if the converter reports missing glyphs. If fewer than eight colour sets fit, Portal keeps
+    only the white set. With no free pages, it skips the feature. Check existing glyph sheets
+    and [reserved pages](../plugin/configuration.md#font-hex) before converting again.
+
 "... is not a vanilla item of ..."
 :   The vanilla item named for an item (`base_item` of a `items.modern` entry, `items.base_item`, or a
     provider) does not exist in the Minecraft version used, so the item is skipped. Fix the name in the

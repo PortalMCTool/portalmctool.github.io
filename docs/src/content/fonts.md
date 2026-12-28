@@ -8,6 +8,9 @@ icon: lucide/smile
 Packs use fonts to add emoji, rank badges and icons to chat, titles, scoreboards and item names. Bedrock
 can show them too, but its text works very differently, so Portal needs the server's help.
 
+For coloured chat, gradients and Vietnamese accents, see [HEX colours and Vietnamese text](hex.md).
+The optional feature uses the space left after ordinary fonts, GUI markers and tooltips.
+
 ## Java and Bedrock
 
 | | Java | Bedrock |
@@ -55,8 +58,9 @@ different emoji in two fonts.
 `plugins/Portal/font_remap.json` (and `/portal reload` reads it again); the copy in the output folder is
 what you carry to another server.
 
-A Java player's packets are not decoded at all. For Bedrock players, a message without any listed character
-is passed on untouched.
+Portal leaves Java players' packets alone. For Bedrock players, ordinary font remapping only changes
+listed characters. When [HEX](hex.md) is enabled, Portal also checks the colour and Vietnamese
+letters in the default font.
 
 **Not rewritten:** text that plugins send as plain strings outside supported packets, and containers nested
 deeper than 4 levels. Those show the original character, which on Bedrock is usually a wrong symbol.

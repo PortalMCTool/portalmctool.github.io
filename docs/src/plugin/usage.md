@@ -122,9 +122,10 @@ The conversion runs on its own thread; the server keeps running. Only one runs a
 5. Portal converts items, blocks, fonts, [tooltips](../content/tooltips.md), languages, sounds and the models of `meg` and `bm` into `plugins/Portal/output/`, replacing the previous result.
 6. Portal writes the `.mcpack` and any mappings. With `geyser.install` enabled and a known Geyser folder,
    Portal also installs these files. See [Geyser file locations](geyser.md#what-portal-copies).
-7. After a successful install, glyph changes and named tooltip markers are saved to `plugins/Portal/font_remap.json` and
-   applied to Bedrock players. With automatic installation disabled, this happens when the conversion
-   succeeds.
+7. After a successful install, Portal saves glyph changes, the optional [HEX layout](../content/hex.md)
+   and named tooltip markers in `plugins/Portal/font_remap.json`. With automatic installation disabled,
+   this happens when the conversion succeeds. HEX rewriting starts once the player joins with the
+   matching required pack.
 
 This example shows the chat messages for an automatic Geyser install.
 

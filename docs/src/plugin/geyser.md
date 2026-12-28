@@ -65,5 +65,9 @@ Install Portal-Geyser on the proxy or standalone host for displays and custom en
 For custom entities, keep the unpacked `output/pack/` on Paper, which reads it when the conversion ends.
 Restart the Geyser host and reconnect.
 
+[HEX colours and Vietnamese text](../content/hex.md) require Geyser-Spigot on the Paper server.
+The extension on a remote Geyser host cannot supply the per-player font page check to Paper.
+Ordinary emoji remapping can still use Floodgate on the backend.
+
 Both text rewriting and custom entities need Floodgate or Geyser-Spigot on Paper to identify
 Bedrock players. For custom entities the proxy must also pass `portal:models` messages both ways.

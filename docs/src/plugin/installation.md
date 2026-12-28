@@ -11,7 +11,7 @@ icon: lucide/download
 |---|---|---|
 | Server | Paper / Folia 1.21.x | Built against Paper 1.21.11 and tried there. Folia is supported via Paper's region schedulers (not yet tested on a live Folia server). |
 | Java | 21 or newer | The jar is compiled for Java 21. |
-| [PacketEvents](https://github.com/retrooper/packetevents/releases) | 2.14.0 | **Required.** Install the plugin jar for Spigot/Paper from its GitHub releases. |
+| [PacketEvents](https://github.com/retrooper/packetevents/releases) | Built with 2.15.1 | **Required.** Install the plugin jar for Spigot/Paper from its GitHub releases. |
 | Geyser-Spigot and/or Floodgate | any recent | Optional, but without one of them nobody counts as a Bedrock player and no text is rewritten. |
 
 !!! note "Which PacketEvents jar"
@@ -22,8 +22,9 @@ icon: lucide/download
 Portal must run on the server where Geyser-Spigot or Floodgate knows the players (a Paper or Folia backend). It does
 not run on a proxy such as Velocity or BungeeCord.
 
-The first conversion downloads the vanilla Minecraft client jar from Mojang to read vanilla models and
-textures, so the server needs internet access once per Minecraft version (it is cached afterwards). The
+The first conversion downloads the vanilla Minecraft client jar from Mojang to read models, textures
+and fonts. The server needs internet access once per Minecraft version. If you have an older
+`.v2.zip` cache, Portal downloads the assets again to include the font definitions. The
 version follows the pack's `pack_format`, not the server's, so the server may run any Paper 1.21.x (with or
 without ViaVersion).
 
@@ -54,6 +55,8 @@ To build it yourself, see [Building and testing](../developer/building.md):
 Portal-Geyser renders [item and block displays](displays.md) and
 [ModelEngine and BetterModel entities](../content/custom-entities.md). It also synchronizes custom crossbow
 charge times and selects [custom elytra wings](../content/items/armor.md#elytra) for each player.
+For [HEX colours and Vietnamese text](../content/hex.md), the extension verifies the player's font
+pages. This feature requires Geyser-Spigot on the same server as Portal and mandatory resource packs.
 
 !!! warning "Use one display renderer"
 
@@ -95,7 +98,7 @@ plugins/Portal/
 │   ├── font_remap.json     # a copy of the remap, to carry to another server
 │   ├── diagnostics.txt     # every message of the conversion
 │   └── pack/               # the unpacked Bedrock pack
-├── cache/                  # vanilla assets, one <version>.v2.zip per Minecraft version
+├── cache/                  # vanilla assets, one <version>.v3.zip per Minecraft version
 ├── metrics.json            # last input size bucket and format when bStats is enabled
 └── download/pack.zip       # the last pack downloaded from a link
 ```

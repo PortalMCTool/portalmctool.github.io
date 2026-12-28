@@ -44,6 +44,7 @@ nav = [
     "content/custom-entities.md",
     "content/biomes.md",
     "content/fonts.md",
+    "content/hex.md",
     "content/tooltips.md",
     "content/sounds.md",
     "content/languages.md",

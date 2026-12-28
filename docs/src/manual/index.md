@@ -36,6 +36,7 @@ result to Geyser yourself.
 | [Live ModelEngine and BetterModel entities](../content/custom-entities.md) | :lucide-circle-check:{ .ok } with Portal-Geyser | :lucide-circle-x:{ .no } |
 | Glyphs that keep their character (`U+E200`–`U+F8FF` in the default font) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Moved glyphs (other fonts, other characters) | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } needs the plugin |
+| [HEX colours & Vietnamese](../content/hex.md) | :lucide-circle-check:{ .ok } with Portal-Geyser on Geyser-Spigot | CLI builds the sheets with `--font-hex`. Live text requires the plugins. |
 | [Sounds](../content/sounds.md) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | [Blocks](../content/blocks.md) | :lucide-circle-check:{ .ok } | :lucide-circle-check:{ .ok } |
 | Install into Geyser | :lucide-circle-check:{ .ok } | :lucide-circle-x:{ .no } copy by hand |

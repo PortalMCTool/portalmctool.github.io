@@ -98,6 +98,7 @@ Exporting a catalog does not install a pack or change the conversion output. Use
 | `--no-remap` | | Convert only the glyphs that can stay at their own character. |
 | `--font-scaling <mode>` | `pixel` | `pixel`, `smooth` or `sharp`. See [Fonts & Emoji](../content/fonts.md#sharp-textures). |
 | `--font-max-sheet <px>` | `1024` | Largest glyph sheet side. |
+| `--font-hex` | Off | Build [HEX and Vietnamese glyphs](../content/hex.md) with the default palette. Requires fonts and remapping. |
 | `--no-sounds` | | Do not convert sounds. See [Sounds](../content/sounds.md). |
 | `--no-player-animations` | | Omit the first-person swing, its player entity, the custom spear grip animation, and the animation controllers for custom bows, crossbows, shields, tridents and spears. See [`convert.player-animations`](../plugin/configuration.md#convert). |
 | `--no-blocks` | | Do not convert custom blocks. See [Blocks](../content/blocks.md). |
@@ -109,6 +110,11 @@ are read for that format. A pack that declares no known format uses the latest r
 
 Mapping, exclusion and item options are set in a content config (`items.modern`, `items.legacy`,
 `items.base_item`), not on the command line.
+
+For `--font-hex`, install the generated `.mcpack` in Geyser and copy the matching
+`font_remap.json` to `plugins/Portal/` on Paper. Enable [server-side rewriting](../content/hex.md#enable-it)
+and restart the server. The CLI builds the glyphs. The Paper plugin and Portal-Geyser on
+Geyser-Spigot handle the messages. Use the plugin's `/portal convert` for a custom palette.
 
 ## Output
 
@@ -122,7 +128,7 @@ output_test/convert/
 ├── items_mapping.json   # for Geyser's custom_mappings/
 ├── blocks_mapping.json  # for Geyser's custom_mappings/, when the pack has custom blocks
 ├── locales/             # for Geyser's locales/overrides/, when the pack has language files
-├── font_remap.json      # glyph changes and named tooltip markers for plugins/Portal/
+├── font_remap.json      # glyph changes, HEX layout and named tooltip markers for plugins/Portal/
 ├── path_map.json        # when optimizer.write_path_map is enabled
 ├── diagnostics.txt      # messages and optimizer statistics when enabled
 └── pack/                # the unpacked Bedrock pack

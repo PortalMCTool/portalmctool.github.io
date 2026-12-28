@@ -13,6 +13,7 @@ What Portal converts today, and how far:
 | :lucide-armchair: | [Display entities](../plugin/displays.md) | :lucide-circle-alert:{ .partial } Partly | Portal-Geyser renders item and block displays, including furniture and custom tridents. |
 | :lucide-bug: | [Custom entities](custom-entities.md) | :lucide-circle-alert:{ .partial } Partly | ModelEngine and BetterModel mobs from `.bbmodel` files, with animation, tint and bone visibility. Requires Portal on Paper and Portal-Geyser. |
 | :lucide-smile: | [Fonts & Emoji](fonts.md) | :lucide-circle-check:{ .ok } Supported | Bitmap fonts become Bedrock glyph sheets. Moved glyphs need the [plugin](../plugin/index.md) to show. |
+| :lucide-palette: | [HEX colours & Vietnamese](hex.md) | :lucide-circle-alert:{ .partial } Partly | Server-side gradients and Vietnamese accents. Available colours depend on free font pages. Requires Portal-Geyser on Geyser-Spigot. |
 | :lucide-message-square: | [Item tooltips](tooltips.md) | :lucide-circle-alert:{ .partial } Partly | Custom default and per-item frames. Named styles need the Paper plugin. |
 | :lucide-volume-2: | [Sounds](sounds.md) | :lucide-circle-check:{ .ok } Supported | New sounds and replaced vanilla sounds, with their audio files. |
 | :lucide-languages: | [Languages](languages.md) | :lucide-circle-check:{ .ok } Supported | `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied. |

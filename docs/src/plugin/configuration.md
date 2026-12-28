@@ -34,6 +34,11 @@ convert:
     remap: true
     scaling: pixel
     max-sheet: 1024
+    hex:
+      enabled: false
+      max-bases: 24
+      exact-colors: []
+      reserved-pages: []
   sounds: true
   player-animations: true
   blocks: true
@@ -61,6 +66,8 @@ geyser:
 
 text:
   rewrite: true
+  hex:
+    channels: [chat, titles, bossbar, scoreboard, tab, items, entities, containers, signs, disconnect]
 
 download:
   max-size-mb: 512
@@ -139,6 +146,22 @@ See [Fonts & Emoji](../content/fonts.md) for what these do.
 `max-sheet`
 :   The largest glyph sheet side in pixels. `1024` caps a glyph cell at 64 pixels; bigger glyphs shrink or
     are left out.
+
+### `convert.fonts.hex` { #font-hex }
+
+Use [HEX colours, gradients and Vietnamese text](../content/hex.md) on a server running
+Geyser-Spigot and the matching Portal-Geyser extension. Keep `convert.fonts.enabled`,
+`convert.fonts.remap` and `text.rewrite` on. Require the pack in Geyser.
+
+| Setting | Default | Effect |
+|---|---|---|
+| `enabled` | `false` | Adds private-use glyphs during conversion and enables server-side substitution for [selected channels](#hex-channels). |
+| `max-bases` | `24` | Maximum number of colour sets including white, from `8` to `29`. The [free pages](../content/hex.md#capacity) determine how many fit. An invalid value falls back to `24`. |
+| `exact-colors` | `[]` | Draw these colours first, in order. Use quoted six-digit RGB values such as `["#54DAF4", "#5462BF"]`. White is already included. Portal skips invalid entries with a warning. |
+| `reserved-pages` | `[]` | Keep whole pages out of the HEX allocation, for example `["E7", "F1"]`. Use page numbers from `E2` to `F8`. An invalid page disables this feature. Ordinary font remapping has its own allocation. |
+
+After changing these settings, run `/portal reload`, convert again, install the matching pack
+and remap, then restart Geyser and reconnect.
 
 ## `optimizer`
 
@@ -236,6 +259,26 @@ again.
     Players are recognised through Floodgate or Geyser; Java players are never touched. See
     [Fonts & Emoji](../content/fonts.md#what-the-server-rewrites). This also applies the lore markers for
     [named tooltip styles](../content/tooltips.md).
+
+### `text.hex.channels` { #hex-channels }
+
+Choose where [HEX colours and white Vietnamese glyphs](../content/hex.md) apply. All ten channels
+are enabled by default. For example, to limit them to chat, titles and the action bar, use
+`channels: [chat, titles]` under `text.hex`. An empty list disables them everywhere.
+Ordinary emoji remaps still work in other channels. For a channel change alone, run `/portal reload`.
+
+| Channel | Outgoing text |
+|---|---|
+| `chat` | System messages, player chat and disguised chat |
+| `titles` | Titles, subtitles and action bar |
+| `bossbar` | Boss bar names |
+| `scoreboard` | Objectives, teams and score display text |
+| `tab` | Player list names, header and footer |
+| `items` | Inventory and trade items, including names, lore and written books |
+| `entities` | Entity metadata, including names and text displays |
+| `containers` | Container titles |
+| `signs` | Signs and hanging signs |
+| `disconnect` | Disconnect messages |
 
 ## `download`
 

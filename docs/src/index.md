@@ -26,6 +26,8 @@ flowchart LR
   animated textures and inventory icons drawn like a Java inventory slot.
 - **Emoji and fonts**: the bitmap glyphs of every font become Bedrock glyph sheets, and the plugin swaps the
   characters Bedrock players receive so they show the right picture.
+- **[HEX colours and Vietnamese text](content/hex.md)** let servers show gradients and accented
+  letters in chat, titles and other messages with Portal-Geyser on Geyser-Spigot.
 - **Sounds**: new sounds and changed vanilla sounds of the pack's `sounds.json`, with their audio files.
 - **Languages**: `lang/*.json` files become Geyser Java locale overrides (`locales/overrides/`) and Bedrock `texts/*.lang` files, with remapped font glyphs applied.
 - **[Display entities](plugin/displays.md)** let Bedrock players see furniture, floating items and display

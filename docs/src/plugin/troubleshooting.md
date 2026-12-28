@@ -122,6 +122,29 @@ See [custom entity messages](../content/custom-entities.md#troubleshooting) for 
 - Some places are not rewritten (text sent by plugins as plain strings outside supported packets, or
   containers nested deeper than 4 levels). See [Limitations](../limitations.md).
 
+## HEX colours or Vietnamese accents look wrong { #hex-text }
+
+Start with the [plain, single-colour and gradient tests](../content/hex.md#test-in-chat)
+on a Bedrock connection. If emoji work but these tests fail, check the extra requirements for HEX.
+
+1. Run `/portal status` and check that text rewriting is on. Check
+   [`convert.fonts.hex.enabled`](configuration.md#font-hex) and make sure
+   [`text.hex.channels`](configuration.md#hex-channels) includes `chat`.
+2. Look for `Java lettering` in the conversion report and `diagnostics.txt`. Missing vanilla
+   glyphs, disabled remapping or too few [free pages](../content/hex.md#capacity) can prevent
+   colour sets from being generated.
+3. Check that Geyser-Spigot runs on the same Paper server and has the matching Portal-Geyser
+   extension loaded. Set `gameplay.force-resource-packs: true` in Geyser's `config.yml`.
+   Floodgate alone can identify a player but cannot verify the font pages.
+4. Use the `.mcpack` and `font_remap.json` from the same conversion. Paper checks the pack UUID and
+   every HEX page for each player. An unreadable pack, a duplicate pack UUID or a page shared with
+   another selected pack can stop HEX rewriting. Reserve conflicting pages before converting again.
+5. Restart Geyser and reconnect. If a previous pack replaced the Bedrock font, remove that copy
+   from Geyser's selection. Test the received message, since the input box uses the client's font.
+
+If only some gradient steps look identical, [reserve their RGB values](../content/hex.md#exact-colours)
+and convert again. Check that the source plugin sends coloured text components in `minecraft:default`.
+
 ## Sounds do not play on Bedrock
 
 - `convert.sounds` must be `true`, and the report must have a `Sounds:` line.

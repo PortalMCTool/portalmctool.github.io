@@ -58,8 +58,8 @@ diagnostics.all().forEach(System.out::println); // (7)!
    `pack_format`, or the release you pass as the second argument (`"1.21.4"`), or a format as the third.
    `version.describe()` says which, for a report. A release that is not a version number throws
    `IllegalArgumentException`.
-2. `null` (the `LATEST` case) takes the latest release. The client jar is downloaded once and cached as
-   `cache/<version>.v2.zip`.
+2. `null` (the `LATEST` case) takes the latest release. The converter downloads the client jar and
+   caches the assets it needs, including vanilla font definitions, in `cache/<version>.v3.zip`.
 3. The `portal.json` of the pack, or `ContentConfig.EMPTY`. Use `ContentConfig.ofFile(path, diagnostics)` for
    a file the user names instead (never both), and `ContentConfig.pathOf(folder, name)` to turn a name into a
    path safely. `withFallback(other)` consults another config (a provider's) when this one has no entry. A
@@ -103,7 +103,7 @@ output/
 ├── items_mapping.json   # Geyser item mapping, format 2
 ├── blocks_mapping.json  # Geyser block mapping, format 1 (only when the pack has custom blocks)
 ├── locales/             # Geyser <locale>.json overrides (only when the pack has language files)
-├── font_remap.json      # glyph changes and named tooltip markers
+├── font_remap.json      # glyph changes, optional HEX layout and named tooltip markers
 └── portal_pack.mcpack
 ```
 
